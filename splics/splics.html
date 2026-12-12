@@ -2322,28 +2322,34 @@
 
 		<table>
 		<thead>
-			<tr><th scope="col">Table</th><th scope="col">Columns</th><th scope="col">Comes from</th></tr>
+			<tr><th scope="col">Table</th><th scope="col">Columns and their types</th><th scope="col">Comes from</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>MODULE</td><td><u>module</u>, name, description</td><td>The class MODULE</td></tr>
-			<tr><td>ACTIVITY</td><td><u>activity</u>, name, description, content, module</td><td>The class ACTIVITY, and R1</td></tr>
-			<tr><td>PATHWAY</td><td><u>pathway</u>, title, description, language, level</td><td>The class PATHWAY, and R5, R7</td></tr>
-			<tr><td>PATHWAY STEP</td><td><u>pathway</u>, <u>rank</u>, activity, choice</td><td>The class PATHWAY STEP, and R3, R27</td></tr>
-			<tr><td>SKILL</td><td><u>skill</u>, label, description</td><td>The class SKILL</td></tr>
-			<tr><td>LEVEL</td><td><u>level</u>, label</td><td>The class LEVEL</td></tr>
-			<tr><td>RESOURCE</td><td><u>resource</u>, title, content</td><td>The class RESOURCE</td></tr>
-			<tr><td>ACTIVITY RESOURCE</td><td><u>activity</u>, <u>resource</u></td><td>R15, which is many to many</td></tr>
-			<tr><td>ACTIVITY LANGUAGE</td><td><u>activity</u>, <u>language</u></td><td>R4, which is many to many</td></tr>
-			<tr><td>ACTIVITY LEVEL</td><td><u>activity</u>, <u>level</u></td><td>R6, which is many to many</td></tr>
-			<tr><td>ACTIVITY REQUIREMENT</td><td><u>activity</u>, <u>skill</u>, minimum level</td><td>The class ACTIVITY REQUIREMENT, and R8, R9, R10</td></tr>
-			<tr><td>PATHWAY REQUIREMENT</td><td><u>pathway</u>, <u>skill</u>, minimum level, maximum level</td><td>The class PATHWAY REQUIREMENT, and R11 to R14</td></tr>
-			<tr><td>LANGUAGE</td><td><u>language</u></td><td>The class LANGUAGE</td></tr>
-			<tr><td>ACCOUNT</td><td><u>account</u>, identifier, password, creation date, last connection date, consent</td><td>The class ACCOUNT</td></tr>
-			<tr><td>PREFERENCES</td><td><u>account</u>, learning language, language of the application, score display, default level, reminders</td><td>The class PREFERENCES, and R16, R17, R23</td></tr>
-			<tr><td>SESSION</td><td><u>session</u>, account, start time, pathway</td><td>The class SESSION, and R18, R24</td></tr>
-			<tr><td>ACTIVITY CARRIED OUT</td><td><u>activity carried out</u>, account, activity, pathway, language, level, date, score</td><td>The class ACTIVITY CARRIED OUT, and R19 to R21, R25, R26</td></tr>
+			<tr><td>MODULE</td><td><u>module</u>: INTEGER, name: VARCHAR(255), description: TEXT</td><td>The class MODULE</td></tr>
+			<tr><td>ACTIVITY</td><td><u>activity</u>: INTEGER, name: VARCHAR(255), description: TEXT, content: TEXT, module: INTEGER</td><td>The class ACTIVITY, and R1</td></tr>
+			<tr><td>PATHWAY</td><td><u>pathway</u>: INTEGER, title: VARCHAR(255), description: TEXT, language: CHAR(3), level: INTEGER</td><td>The class PATHWAY, and R5, R7</td></tr>
+			<tr><td>PATHWAY STEP</td><td><u>pathway</u>: INTEGER, <u>rank</u>: INTEGER, activity: INTEGER, choice</td><td>The class PATHWAY STEP, and R3, R27</td></tr>
+			<tr><td>SKILL</td><td><u>skill</u>: INTEGER, label: VARCHAR(255), description: TEXT</td><td>The class SKILL</td></tr>
+			<tr><td>LEVEL</td><td><u>level</u>: INTEGER, label: ENUM('piece of cake', 'easy', 'medium', 'hard', 'brain-buster')</td><td>The class LEVEL</td></tr>
+			<tr><td>RESOURCE</td><td><u>resource</u>: INTEGER, title: VARCHAR(255), content: TEXT</td><td>The class RESOURCE</td></tr>
+			<tr><td>ACTIVITY RESOURCE</td><td><u>activity</u>: INTEGER, <u>resource</u>: INTEGER</td><td>R15, which is many to many</td></tr>
+			<tr><td>ACTIVITY LANGUAGE</td><td><u>activity</u>: INTEGER, <u>language</u>: CHAR(3)</td><td>R4, which is many to many</td></tr>
+			<tr><td>ACTIVITY LEVEL</td><td><u>activity</u>: INTEGER, <u>level</u>: INTEGER</td><td>R6, which is many to many</td></tr>
+			<tr><td>ACTIVITY REQUIREMENT</td><td><u>activity</u>: INTEGER, <u>skill</u>: INTEGER, minimum level: INTEGER</td><td>The class ACTIVITY REQUIREMENT, and R8, R9, R10</td></tr>
+			<tr><td>PATHWAY REQUIREMENT</td><td><u>pathway</u>: INTEGER, <u>skill</u>: INTEGER, minimum level: INTEGER, maximum level: INTEGER</td><td>The class PATHWAY REQUIREMENT, and R11 to R14</td></tr>
+			<tr><td>LANGUAGE</td><td><u>language</u>: CHAR(3), its ISO 639-3 code</td><td>The class LANGUAGE</td></tr>
+			<tr><td>ACCOUNT</td><td><u>account</u>: INTEGER, identifier: VARCHAR(255), password: VARCHAR(255), creation date: DATE, last connection date: DATE, consent: BOOLEAN</td><td>The class ACCOUNT</td></tr>
+			<tr><td>PREFERENCES</td><td><u>account</u>: INTEGER, learning language: CHAR(3), language of the application: VARCHAR(50), score display: ENUM('numerical value', 'progress bar', 'smiley'), default level: INTEGER, reminders: BOOLEAN</td><td>The class PREFERENCES, and R16, R17, R23</td></tr>
+			<tr><td>SESSION</td><td><u>session</u>: INTEGER, account: INTEGER, start time: TIMESTAMP, pathway: INTEGER</td><td>The class SESSION, and R18, R24</td></tr>
+			<tr><td>ACTIVITY CARRIED OUT</td><td><u>activity carried out</u>: INTEGER, account: INTEGER, activity: INTEGER, pathway: INTEGER, language: CHAR(3), level: INTEGER, date: TIMESTAMP, score: INTEGER</td><td>The class ACTIVITY CARRIED OUT, and R19 to R21, R25, R26</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+		<b>The password is kept hashed</b>, never as the user entered it. The choice of a
+		step has no type yet: it follows the open question of the choices of an activity
+		[322.5].
+		</p>
 
 		<p>
 		<b>R3 is an aggregation.</b> A pathway is a sequence (D28): PATHWAY STEP takes the key of
@@ -2687,8 +2693,8 @@
 			<tr><th scope="col">Table</th><th scope="col">Where it stands</th><th scope="col">What the user sees</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>MODULE</td><td>The code of spli:cs, in <code>src/</code> and <code>ui/</code> (1.14)</td><td>One page per module, reached from the home page</td></tr>
-			<tr><td>ACTIVITY</td><td>The code of spli:cs, in <code>src/</code> and <code>ui/</code> (1.14)</td><td>The application</td></tr>
+			<tr><td>MODULE</td><td>The code of spli:cs, in <code>src/</code> and <code>modules/</code> (1.14)</td><td>One page per module, reached from the home page</td></tr>
+			<tr><td>ACTIVITY</td><td>The code of spli:cs, in <code>src/</code> and <code>modules/</code> (1.14)</td><td>The application</td></tr>
 			<tr><td>PATHWAY, PATHWAY STEP, SKILL, LEVEL, ACTIVITY REQUIREMENT, PATHWAY REQUIREMENT, ACTIVITY LANGUAGE, ACTIVITY LEVEL</td><td>The code of spli:cs: Python structures, translated with gettext</td><td>The pathways, what an activity requires, the languages it works in, and the difficulty levels it suits</td></tr>
 			<tr><td>RESOURCE, ACTIVITY RESOURCE</td><td>The code of spli:cs: Python structures, translated with gettext, with the files of the resources provided with the application; the others are read online, when they are needed</td><td>The resources that the activities use, and the corrections and the solutions [323]</td></tr>
 			<tr><td>LANGUAGE</td><td>The API of SPPAS, read when an activity needs it, and when the learning language is chosen</td><td>The languages offered</td></tr>
@@ -2839,10 +2845,10 @@
 
 		<p>
 		spli:cs is an application of its own, which relies on sppas through
-		<code>import sppas</code>. Its code follows the layout of Auto-CS: what does not
+		<code>import sppas</code>. What does not
 		depend on the interface stands apart from the interface. Inside, it follows sppas:
 		<code>src/</code> has one package per functional domain, as <code>sppas/src</code>, and
-		<code>ui/</code> is built as <code>sppas/ui/swapp</code>.
+		<code>modules/</code> is built as <code>sppas/ui/swapp</code>.
 		</p>
 
 		<table>
@@ -2857,13 +2863,15 @@
 			<tr><td><code>src/history/</code></td><td>The domain History: the activities carried out, and the statistics [330]</td></tr>
 			<tr><td><code>src/pathways/</code></td><td>The domain Pathways: the pathways, and the suggestions [322]</td></tr>
 			<tr><td><code>src/utils/</code></td><td>The utilities, as in sppas</td></tr>
-			<tr><td><code>ui/</code></td><td>The interface: the home page, one page per module, the pages of the activities, the HTML nodes</td></tr>
-			<tr><td><code>ui/app_home/</code></td><td>The home page</td></tr>
-			<tr><td><code>ui/discovery/</code>, <code>ui/exploration/</code>, <code>ui/recreation/</code>, <code>ui/curiosity/</code></td><td>One <code>app_*</code> package per activity of the module</td></tr>
+			<tr><td><code>modules/</code></td><td>The interface: the home page, one page per module, the pages of the activities, the HTML nodes</td></tr>
+			<tr><td><code>modules/app_home/</code></td><td>The home page</td></tr>
+			<tr><td><code>modules/discovery/</code>, <code>modules/exploration/</code>, <code>modules/recreation/</code>, <code>modules/curiosity/</code></td><td>One <code>app_*</code> package per activity of the module</td></tr>
+			<tr><td><code>statics/</code></td><td>The statics of the client: the CSS, the JavaScript, the logos and the images</td></tr>
+			<tr><td><code>whakerexa/</code></td><td>Whakerexa, which styles the client, and provides the color scheme and the contrast (RO2, C21)</td></tr>
 			<tr><td><code>core/</code></td><td>All the settings of spli:cs, among them the locale</td></tr>
 			<tr><td><code>bin/</code></td><td>The command-line entry points: the program that starts spli:cs, and the computation of the statistics by the administrator (T20, RO4)</td></tr>
 			<tr><td><code>etc/</code></td><td>The configuration files</td></tr>
-			<tr><td><code>resources/</code></td><td>The resources of sppas that the Cued Speech annotation of Auto-CS needs: a configuration file per language, and the pictures and the coordinates of the hands. They are provided with spli:cs. sppas finds them in <code>$SPPAS/resources</code>, because spli:cs defines <code>$SPPAS</code></td></tr>
+			<tr><td><code>resources/</code></td><td>The resources of sppas that the Cued Speech annotation needs: a configuration file per language, and the pictures and the coordinates of the hands. They are provided with spli:cs. sppas finds them in <code>$SPPAS/resources</code>, because spli:cs defines <code>$SPPAS</code></td></tr>
 			<tr><td><code>users/</code></td><td>The accounts, the preferences, the sessions and the progression</td></tr>
 			<tr><td><code>tmp/</code></td><td>The temporary data</td></tr>
 		</tbody>
@@ -2872,7 +2880,7 @@
 		<p>
 		<b>What is shared goes up, and nothing else.</b> An activity keeps what is
 		specific to it; only what several activities use goes up, in <code>src/</code> or in
-		<code>ui/</code>.
+		<code>modules/</code>.
 		</p>
 
 		<p>
@@ -3015,7 +3023,7 @@
 
 		<p>Each page has one view, which builds it from what its controller transmits, with
 		the nodes of the interface. A node is a block of interface, a subclass of
-		<code>HTMLNode</code>; a node that several pages show goes up, in <code>ui/</code>
+		<code>HTMLNode</code>; a node that several pages show goes up, in <code>modules/</code>
 		(1.14). The page of an activity is built by <code>ActivityView</code>, which the
 		<code>app_*</code> package of each activity extends with what is specific to
 		it.</p>
@@ -3063,7 +3071,7 @@
 		  <tr><td><code>PathwayRequirement</code></td><td><code>src/pathways/</code></td><td>PATHWAY REQUIREMENT</td><td>T24</td><td>skill, minimum level, maximum level</td><td>&mdash;</td></tr>
 		  <tr><td><code>PathwayStep</code></td><td><code>src/pathways/</code></td><td>PATHWAY STEP</td><td>T08, T09, T10</td><td>rank, activity, choice</td><td>&mdash;</td></tr>
 		  <tr><td><code>Resource</code></td><td><code>src/teaching/</code></td><td>RESOURCE</td><td>T14</td><td>resource, title, content</td><td>&mdash;</td></tr>
-		  <tr><td><code>Account</code></td><td><code>src/accounts/</code></td><td>ACCOUNT</td><td>T01 to T05, T07, T16, T19</td><td>account, identifier, password, creation date, last connection date, consent, preferences</td><td>has_password(), matches(password)</td></tr>
+		  <tr><td><code>Account</code></td><td><code>src/accounts/</code></td><td>ACCOUNT</td><td>T01 to T05, T07, T16, T19</td><td>account, identifier, password, creation date, last connection date, consent, preferences</td><td>has_password(), matches(password), set_password(password), set_last_connection_date(date), set_consent(consent)</td></tr>
 		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07, T13</td><td>learning language, language of the application, score display, default level, reminders</td><td>set(preference, value)</td></tr>
 		  <tr><td><code>Session</code></td><td><code>src/accounts/</code></td><td>SESSION</td><td>T02, T05, T06, T08, T15</td><td>session, account, start time, pathway, /expiry</td><td>reset(), is_expired(period), follow(pathway)</td></tr>
 		  <tr><td><code>ActivityCarriedOut</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T10 to T12, T16 to T20</td><td>activity carried out, account, activity, pathway, language, level, date, score</td><td>&mdash;</td></tr>
@@ -3139,6 +3147,60 @@
 			of the online server which answers the local servers (1.18)?</p>
 		</blockquote>
 
+		<h4>How each class is built</h4>
+
+		<p>Each attribute is private, and read through the function <code>property</code>,
+		as the code style guide asks. The types are those of the tables (1.10): INTEGER is
+		an <code>int</code>; VARCHAR, TEXT, CHAR and ENUM are a <code>str</code>, an ENUM
+		among its values; BOOLEAN is a <code>bool</code>; DATE is a
+		<code>datetime.date</code>, and TIMESTAMP a <code>datetime.datetime</code>. A column
+		that may be empty is <code>None</code> when it is.</p>
+
+		<p>The classes of the fixed knowledge receive all their attributes. A class refers
+		to another by its identifier, as a module holds the identifiers of its activities;
+		an activity holds the labels of its languages and of its difficulty levels (above).
+		The key of an account, of a session and of an activity carried out is given to its
+		constructor by the sub-model that holds its table: an object alone does not know
+		which keys are already taken.</p>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Constructor</th><th scope="col">What the construction sets</th></tr></thead>
+		<tbody>
+			<tr><td><code>Account</code></td><td><code>Account(account, identifier, password)</code></td><td>The password is optional (C3): <code>None</code> when the user gives none, its hash otherwise. The creation date is the current date; the last connection date is <code>None</code> until the first login (T02); the consent is <code>False</code>, since the collection takes place only with the explicit consent of the user (1.3); the preferences are a new <code>Preferences</code> (T01, R16).</td></tr>
+			<tr><td><code>Preferences</code></td><td><code>Preferences()</code></td><td>No account: a user who is not logged in has preferences too (C6). No value is set at its construction: <code>set()</code> sets one preference at a time, and refuses a preference it does not know.</td></tr>
+			<tr><td><code>Session</code></td><td><code>Session(session, account)</code></td><td>A session exists only with an account (R18). Its start time is the current time [222.4]; its pathway is <code>None</code> until one is selected (R24).</td></tr>
+			<tr><td><code>ActivityCarriedOut</code></td><td><code>ActivityCarriedOut(activity_carried_out, account, activity, pathway, language)</code></td><td>As T10 creates it: the pathway is <code>None</code> outside any pathway (R21); the date is the current time; the level and the score are <code>None</code> until T11 sets them.</td></tr>
+			<tr><td><code>Module</code></td><td><code>Module(module, name, description, activities)</code></td><td><code>activities</code>: the list of the identifiers of its activities.</td></tr>
+			<tr><td><code>Activity</code></td><td><code>Activity(activity, name, description, content, module, levels, languages, requirements, resources)</code></td><td><code>levels</code> and <code>languages</code>: lists of labels; <code>requirements</code>: a list of <code>ActivityRequirement</code>; <code>resources</code>: the list of the identifiers of its resources.</td></tr>
+			<tr><td><code>ActivityRequirement</code></td><td><code>ActivityRequirement(skill, minimum_level)</code></td><td>The identifiers of a skill and of a level.</td></tr>
+			<tr><td><code>Skill</code></td><td><code>Skill(skill, label, description)</code></td><td>&mdash;</td></tr>
+			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The label is one of the five difficulty levels (D21).</td></tr>
+			<tr><td><code>Pathway</code></td><td><code>Pathway(pathway, title, description, language, level, steps, requirements)</code></td><td><code>steps</code>: a list of <code>PathwayStep</code>, in their rank; <code>requirements</code>: a list of <code>PathwayRequirement</code>.</td></tr>
+			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>The identifiers of a skill and of two levels.</td></tr>
+			<tr><td><code>PathwayStep</code></td><td><code>PathwayStep(rank, activity, choice)</code></td><td>The choice follows its open question [322.5].</td></tr>
+			<tr><td><code>Resource</code></td><td><code>Resource(resource, title, content)</code></td><td>&mdash;</td></tr>
+		</tbody>
+		</table>
+
+		<p><code>Account</code> also has the operations that T02, T04, T05 and T07 need:
+		<code>set_password(password)</code>, which keeps its hash;
+		<code>set_last_connection_date(date)</code>; and <code>set_consent(consent)</code>.
+		<code>matches(password)</code> compares the hash of the password entered with the
+		one kept.</p>
+
+		<blockquote role="region" aria-label="Open question" class="info">
+			<p><b>Open question — the preferences of a new account</b></p>
+			<p>Which values do the preferences of a new account take: the score display and
+			the reminders? The default level is piece of cake (D21); the learning language and
+			the language of the application depend on the languages installed (A5).</p>
+		</blockquote>
+
+		<blockquote role="region" aria-label="Open question" class="info">
+			<p><b>Open question — the unit of the period of inactivity</b></p>
+			<p>In which unit is the period of inactivity expressed, which
+			<code>Session.is_expired(period)</code> receives?</p>
+		</blockquote>
+
 		<h4>What is tied to what</h4>
 
 		<table>
@@ -3172,7 +3234,7 @@
 		<p>To be read at <a href="https://yuml.me" class="external-link">yuml.me</a>,
 		class diagram.</p>
 
-		<pre class="dark"><code>[ModelAccounts|create();log_in();account_of();change_password();log_out();reset();set_preference();follow();expire();delete();delete_inactive()]-.-&gt;[Account|account;identifier;password;creation_date;last_connection_date;consent;preferences|has_password();matches()]
+		<pre class="dark"><code>[ModelAccounts|create();log_in();account_of();change_password();log_out();reset();set_preference();follow();expire();delete();delete_inactive()]-.-&gt;[Account|account;identifier;password;creation_date;last_connection_date;consent;preferences|has_password();matches();set_password();set_last_connection_date();set_consent()]
 [ModelAccounts]-.-&gt;[Session|session;account;start_time;pathway;/expiry|reset();is_expired();follow()]
 [Account]++1-1&gt;[Preferences|learning_language;application_language;score_display;default_level;reminders|set()]
 [Session]0..*-1&gt;[Account]
@@ -3934,7 +3996,7 @@
 
 		<h4>The activities</h4>
 		<p>
-		The logos of the activities stand in <code>statics/spinoff/splics/logos/</code>.
+		The logos of the activities stand in <code>statics/logos/</code>.
 		</p>
 		<p>
 		TextCueS, ListCueS and TwinCueS are drawn with the palette and the components
@@ -4026,7 +4088,14 @@
 	Version control is done with Git, an essential tool of collaborative development. The
 	Python unit tests are written with the standard module unittest, which suits an
 	object-oriented architecture. The coverage of the tests is measured with coverage, to
-	follow the robustness of the code.
+	follow the robustness of the code. The tests are
+	checked with mutmut.
+	</p>
+
+	<p>
+	The tests stand in <code>tests/</code>, at the root of the repository. A class is tested
+	once no open question touches it: the classes that depend on an open question (1.16)
+	are tested when it is answered.
 	</p>
 
 	<p>
