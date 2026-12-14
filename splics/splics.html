@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="whakerexa/wexa_statics/css/button.css" type="text/css" />
         <link rel="stylesheet" href="whakerexa/wexa_statics/css/menu.css" type="text/css" />
         <link rel="stylesheet" href="whakerexa/wexa_statics/css/print.css" type="text/css" media="print"></link>
-        <script src="whakerexa/wexa_statics/js/wexa.loader.js" data-base="whakerexa/wexa_statics/" data-icons="grounds:icons/grounds/:diagonals.svg,dots.svg,grid.svg" data-icons-default="grounds" data-themes="splics:statics/css/splics_theme.css" data-default="splics"></script>
+        <script src="whakerexa/wexa_statics/js/wexa.loader.js" data-base="whakerexa/wexa_statics/" data-icons="grounds:icons/grounds/:diagonals.svg,dots.svg,grid.svg" data-icons-default="grounds" data-themes="splics:./statics/css/splics_theme.css" data-default="splics"></script>
         <link id="wexa-theme" rel="stylesheet" href="statics/css/splics_theme.css" type="text/css"></link>
         <link rel="stylesheet" href="statics/css/splics.css" type="text/css" />
         <link rel="stylesheet" href="whakerexa/wexa_statics/css/extras/book.css" type="text/css" />
@@ -305,8 +305,8 @@
 			</p>
 
 			<p>
-				<b>The installed version</b> holds part of the resources, and it is used with an account
-				only; it can hold several
+				<b>The installed version</b> holds part of the resources, and it is used with an account,
+				or without logging in, exactly as the online version is; it can hold several
 				accounts. The activities that need
 				the resources it does not hold are used when the network is open, and the data of the
 				user is synchronized online when the network is open. An
@@ -792,8 +792,9 @@
 			<h5>[160] User preferences</h5>
 			<ul class="req">
 			<li>[161] Modified preferences are kept, and applied persistently, for logged-in users.
-			Those of a user who is not logged in apply while they use the application, and are
-			not kept.</li>
+			A user who is not logged in has no preferences: the language of the application, the learning
+			language and the difficulty level they set apply while they use the application, and are not
+			kept.</li>
 			<li>[162] The user can choose the default difficulty level of the activities.</li>
 			<li>[163] The user can choose the learning language.</li>
 			<li>[164] The logged-in user can choose the pathway they want to follow, according
@@ -827,8 +828,9 @@
 			</p>
 
 			<p>
-				The use without an account is that of the online version, and the use with an
-				account that of the installed version (On every device).
+				The use without an account is that of the online version, which the installed version
+				offers too, without logging in; the use with an account is that of the installed version
+				(On every device).
 			</p>
 
 			<p>
@@ -941,7 +943,8 @@
 				The application lets the user choose the target learning language at any time.
 				This choice is kept in the account of the user, so that the teaching content is
 				adapted to the selected language. If the user is not logged in, the selected
-				language applies while they use the application, and is not kept.
+				language applies while they use the application, and is not kept: it is not a preference
+				[161].
 			</p>
 
 			<p>
@@ -1187,21 +1190,16 @@
 			and the pathways.</li>
 			<li><b>A4. The child</b> — a deaf or hard-of-hearing child, and a supervised user. They
 			carry out the activities that their supervisor selects for them.</li>
-			<li><b>A5. The API of SPPAS</b> — it gives the languages it supports and, for each of
-			them, the Cued Speech rules — the phonemes coded by each handshape and each hand
-			position — and the pronunciation dictionary. It turns a text into tokens, gives the
-			pronunciations of the tokens, turns a pronunciation into a coding sequence, and
-			predicts when and where the hand is placed, to put it on a video of the face.</li>
-			<li><b>A6. A video converter</b> — the program that converts a video.</li>
+			<li><b>A5. The API of SPPAS</b> — it gives the languages it supports.</li>
 			</ul>
 
 			<h5>Functional domains</h5>
 
 			<ul>
 			<li><b>Accounts and sessions</b> — the anonymous accounts, the login, the session and
-			the user preferences of the account [211] to [235].</li>
+			the user preferences of the account [161] to [168], [211] to [235].</li>
 			<li><b>Activities</b> — the missions, the adventures, the games and the nuggets, with
-			the skills they require [321], [401] to [603], [801] to [803].</li>
+			the skills they require [321], [324], [325], [401] to [603], [801] to [803].</li>
 			<li><b>Resources</b> — the resources that the activities use, and the
 			corrections and the solutions of the activities [323].</li>
 			<li><b>History</b> — the activities carried out, with their dates, their scores and
@@ -1217,15 +1215,17 @@
 			<li><b>F2. A2, A3 &rarr; Accounts and sessions</b> — the anonymous account creation,
 			the login with an identifier, and a password when the account has one, the logout,
 			the consultation of the account, the password change, the data erasure, the account
-			deletion, and the preferences to change or to consult [161] to [168], [221], [222],
-			[233], [234].</li>
-			<li><b>F3. A2 &rarr; Activities</b> — the module to open; the difficulty level and the
+			deletion, and the preferences to change or to consult; each action of the user [161] to
+			[168], [221], [222], [232.1], [233], [234].</li>
+			<li><b>F3. A2 &rarr; Activities</b> — when A2 is not logged in, the language of the application,
+			the learning language and the difficulty level of the use; the module to open; the difficulty level and the
 			language by which to filter the adventures; the mission, the adventure, the game or the
-			nugget to start, chosen from the list or suggested, then what they do in it [401],
-			[402], [501], [502], [504], [601], [602], [801], [802].</li>
-			<li><b>F4. A3, A4 &rarr; Activities</b> — from A3, the module to open, and the
+			nugget to start, chosen from the list or suggested, then what they do in it [161], [165],
+			[401], [402], [501], [502], [504], [601], [602], [801], [802].</li>
+			<li><b>F4. A3, A4 &rarr; Activities</b> — from A3, when they are not logged in, the language of the
+			application, the learning language and the difficulty level of the use; from A3, the module to open, and the
 			mission, the adventure, the game or the nugget to start for the child;
-			from A4, what they do in it [401], [501], [601], [801].</li>
+			from A4, what they do in it [161], [165], [401], [501], [601], [801].</li>
 			<li><b>F5. A2, A3 &rarr; Resources</b> — the correction or the solution of an
 			activity to consult [323].</li>
 			<li><b>F6. A2, A3 &rarr; History</b> — the filters of the history: date, module,
@@ -1237,15 +1237,13 @@
 
 			<p>Between the domains:</p>
 			<ul>
-			<li><b>F8. Accounts and sessions &rarr; History</b> — the logged-in user, and whether
-			they allowed anonymous data collection [311]; the erasure of the history, and the
-			deletion of the account [234.2], [234.3].</li>
+			<li><b>F8. Accounts and sessions &rarr; History</b> — the logged-in user; whether each
+			account allowed anonymous data collection [311], [331]; the erasure of the history, and the
+			deletion of the account [234.2], [234.3], [235].</li>
 			<li><b>F9. Accounts and sessions &rarr; Pathways</b> — the logged-in user, and the
 			language they selected [322].</li>
 			<li><b>F10. Activities &rarr; History</b> — the activity carried out, with its date, its score once it is completed, its difficulty level when it has one, the language in which it
 			is carried out, and the step of the pathway at which it was carried out [311], [322.1].</li>
-			<li><b>F11. Activities &rarr; Resources</b> — a request for the resources the
-			activity uses.</li>
 			<li><b>F12. Pathways &rarr; Activities</b> — the steps of the pathway, each with its activity and the
 			choice it names,
 			and the one suggested [322.3], [322.5], [402], [502], [602], [802].</li>
@@ -1256,42 +1254,32 @@
 			<li><b>F25. Pathways &rarr; History</b> — the deletion of the history of a pathway
 			[322.2].</li>
 			<li><b>F28. Accounts and sessions &rarr; Activities</b> — the logged-in user, whether they allowed
-			anonymous data collection, and the learning language [311], [163].</li>
+			anonymous data collection, the learning language, the default difficulty level and the
+			display of the scores [311], [162], [163], [168].</li>
 			<li><b>F29. Pathways &rarr; Accounts and sessions</b> — the pathway followed [164].</li>
 			</ul>
 
 			<p>From the domains to the actors:</p>
 			<ul>
 			<li><b>F13. History &rarr; A1</b> — the statistics computed from the accounts [330].</li>
-			<li><b>F14. Accounts and sessions &rarr; A2, A3</b> — the session opened, with the user
-			preferences of the account applied; a reminder when the session expires; the information
-			of the account; the current preferences [161] to [168], [222.4], [222.5], [232.4],
-			[234].</li>
+			<li><b>F14. Accounts and sessions &rarr; A2, A3</b> — the account created, or refused [221];
+			the session opened, with the user preferences of the account applied, or the login refused
+			[222]; the end of the session, and a reminder when the session expires [232.3], [232.4], [233];
+			the information of the account; the password changed, or the change refused [234.1]; the
+			warning before a deletion, and the deletion refused [234.2.1], [234.3.1]; the current
+			preferences [161] to [168], [222.4], [222.5], [234].</li>
 			<li><b>F15. Activities &rarr; A2, A3, A4</b> — the activities of a module, or those of
 			Exploration that suit one difficulty level and work in one language; the activity, with
 			the information
 			that
 			comes with it: skills, instruction or rules, difficulty levels; then the score obtained
-			[401], [501], [601], [801], [403], [503], [603], [803], [168].</li>
-			<li><b>F16. Resources &rarr; A2, A3</b> — the resource consulted.</li>
+			[401], [501], [504], [601], [801], [403], [503], [603], [803], [168].</li>
+			<li><b>F16. Resources &rarr; A2, A3</b> — the correction or the solution consulted [323].</li>
 			<li><b>F17. Pathways &rarr; A2, A3</b> — the pathways of the language in use, the
 			activities carried out in each, the requirements of each, and the suggestions [322],
 			[322.1], [322.3], [322.4].</li>
 			<li><b>F18. History &rarr; A2, A3</b> — the history of the activities carried out, for
 			each language [312].</li>
-			</ul>
-
-			<p>With the neighboring systems:</p>
-			<ul>
-			<li><b>F19. Activities &rarr; A5</b> — the language; a text, to be turned into
-			tokens; tokens, to be phonetized; a pronunciation, to be turned into a coding
-			sequence; a coding sequence and its phonemes, to be put on a video of the
-			face.</li>
-			<li><b>F20. A5 &rarr; Activities</b> — the Cued Speech rules
-			and the pronunciation dictionary of the language; the tokens; their pronunciations;
-			the coding sequence; the video of the face, with the hand placed.</li>
-			<li><b>F21. Activities &rarr; A6</b> — the video to convert.</li>
-			<li><b>F22. A6 &rarr; Activities</b> — the converted video.</li>
 			</ul>
 
 		</section>
@@ -1325,8 +1313,8 @@
 				<tr><td>PATHWAY STEP</td><td># pathway, # rank, choice</td><td>A step of a pathway: the activity it names, at its rank in the sequence, with the choice to make when the activity offers choices [322.5]</td></tr>
 				<tr><td>LANGUAGE</td><td># language</td><td>A language A5 supports, identified by its ISO 639-3 code</td></tr>
 				<tr><td>ACCOUNT</td><td># account, identifier, password, creation date, last connection date, consent</td><td>An anonymous account (D40). The identifier is a nickname [221.1], and the password is optional [221.2]. The consent to anonymous data collection is permanent, and belongs to the account [166]</td></tr>
-				<tr><td>PREFERENCES</td><td># preferences, language of the application, score display, reminders</td><td>The user preferences of an account (D38) [161] to [163], [165], [167], [168]</td></tr>
-				<tr><td>SESSION</td><td># session, last action time</td><td>The period during which a user uses the application with their account (D44). Each action resets its last action time [222.4], [232.1]. The pathway followed is contextual: it belongs to the session (R24) [164]</td></tr>
+				<tr><td>PREFERENCES</td><td># preferences, language of the application, score display, reminders</td><td>The user preferences of an account (D38) [161] to [165], [167], [168]</td></tr>
+				<tr><td>SESSION</td><td># session, last action time</td><td>The period during which a user uses the application with their account (D44). Each action resets its last action time [222.4], [232.1]</td></tr>
 				<tr><td>ACTIVITY CARRIED OUT</td><td># activity carried out, date, score</td><td>An activity carried out by an account (D27) [311], [322.1]. The score (D25) is set when the activity is completed; how it is computed is an open question</td></tr>
 			</tbody>
 			</table>
@@ -1359,7 +1347,7 @@
 				<tr><td>R20</td><td>concerns</td><td>ACTIVITY CARRIED OUT (1,1)</td><td>ACTIVITY (0,n)</td><td></td></tr>
 				<tr><td>R21</td><td>is carried out in</td><td>ACTIVITY CARRIED OUT (0,1)</td><td>PATHWAY STEP (0,n)</td><td></td></tr>
 				<tr><td>R23</td><td>has for learning language</td><td>PREFERENCES (1,1)</td><td>LANGUAGE (0,n)</td><td></td></tr>
-				<tr><td>R24</td><td>follows</td><td>SESSION (0,1)</td><td>PATHWAY (0,n)</td><td></td></tr>
+				<tr><td>R24</td><td>follows</td><td>PREFERENCES (0,1)</td><td>PATHWAY (0,n)</td><td></td></tr>
 				<tr><td>R25</td><td>is carried out in</td><td>ACTIVITY CARRIED OUT (1,1)</td><td>LANGUAGE (0,n)</td><td></td></tr>
 				<tr><td>R26</td><td>is carried out at</td><td>ACTIVITY CARRIED OUT (0,1)</td><td>LEVEL (0,n)</td><td></td></tr>
 				<tr><td>R27</td><td>names</td><td>PATHWAY STEP (1,1)</td><td>ACTIVITY (0,n)</td><td></td></tr>
@@ -1435,9 +1423,9 @@
 			<p>
 				<b>A session exists only with an account</b> (D44): R18 reads (1,1) on the side
 				of the session. The preferences belong to the account, and not to the session
-				[222.5]. The pathway followed belongs to the session, and not to the preferences:
-				R24 reads (0,1) on the side of the session, which follows no pathway until one is
-				selected [164].
+				[222.5]. The pathway followed is a preference, kept for the account [161], [164]:
+				R24 reads (0,1) on the side of the preferences, which follow no pathway until one is
+				selected.
 			</p>
 
 			<h5>Computed, and never held</h5>
@@ -1463,10 +1451,10 @@
 			<ul>
 			<li>A session without an account: a session exists only with an account (D44), and
 			the use without an account (D45) records no history [212].</li>
+			<li>The language of the application, the learning language and the difficulty level that a user
+			who is not logged in sets: they apply while they use the application, and are not kept [161].</li>
 			<li>The bug reports and the comments of the users, which are sent through the Feedback
 			page of swapp [141].</li>
-			<li>The tokens, the pronunciations, the coding sequences and the Cued Speech rules,
-			which are A5's: an activity asks for them when it needs them.</li>
 			<li>What a logged-in user entered or modified in an activity: it is kept as any
 			application keeps the data of its user, in a hidden folder that spli:cs creates at its
 			first launch (T22, 1.12).</li>
@@ -1480,7 +1468,7 @@
 		<h4>Conceptual model of treatments</h4>
 
 			<p>
-				Twenty-eight treatments. Each one says on which event it runs, what it does, and
+				Twenty-seven treatments. Each one says on which event it runs, what it does, and
 				under which condition each of its results is emitted.
 			</p>
 
@@ -1496,7 +1484,7 @@
 				<tr><td>E3</td><td>The user consults their account</td><td>external</td><td>F2</td></tr>
 				<tr><td>E4</td><td>The user changes their password</td><td>external</td><td>F2</td></tr>
 				<tr><td>E5</td><td>The user logs out</td><td>external</td><td>F2</td></tr>
-				<tr><td>E6</td><td>The user acts in the application</td><td>external</td><td>F2 to F7</td></tr>
+				<tr><td>E6</td><td>The user acts in the application</td><td>external</td><td>F2</td></tr>
 				<tr><td>E7</td><td>The user changes a preference</td><td>external</td><td>F2</td></tr>
 				<tr><td>E8</td><td>The user selects a pathway</td><td>external</td><td>F7</td></tr>
 				<tr><td>E9</td><td>The user asks for a suggestion</td><td>external</td><td>F7</td></tr>
@@ -1516,8 +1504,7 @@
 				<tr><td>E23</td><td>The user filters the activities of Exploration</td><td>external</td><td>F3</td></tr>
 				<tr><td>E24</td><td>The user consults the requirements of a pathway</td><td>external</td><td>F7</td></tr>
 				<tr><td>E25</td><td>The user acts in an activity</td><td>external</td><td>F3, F4</td></tr>
-				<tr><td>E27</td><td>A5 answers</td><td>external</td><td>F20</td></tr>
-				<tr><td>E28</td><td>A6 sends back the converted video</td><td>external</td><td>F22</td></tr>
+				<tr><td>E27</td><td>The user who is not logged in sets the language of the application, the learning language or the difficulty level of the use</td><td>external</td><td>F3, F4</td></tr>
 				<tr><td>E29</td><td>The user consults the pathways</td><td>external</td><td>F7</td></tr>
 			</tbody>
 			</table>
@@ -1542,11 +1529,21 @@
 				<li>the identifier is a nickname [221.1];</li>
 				<li>the identifier is not used by another account: the login finds the account by
 				it (T02);</li>
-				<li>the password is optional [221.2].</li>
+				<li>the password is optional [221.2];</li>
+				<li>the values that the preferences of the new account take are those of the open question
+				below.</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: ACCOUNT and its PREFERENCES, when no other account uses the identifier; a refusal otherwise.</li>
+			<li><strong>Emission</strong>: ACCOUNT, its PREFERENCES and F14, when no other account uses the
+			identifier; F14 with a refusal otherwise.</li>
 			</ul>
+
+			<blockquote role="region" aria-label="Open question" class="info">
+				<p><b>Open question — the preferences of a new account</b></p>
+				<p>Which values do the preferences of a new account take: the score display and
+				the reminders? The default level is piece of cake; the learning language and
+				the language of the application depend on the languages installed (A5).</p>
+			</blockquote>
 
 			<h5>T02 — Log in</h5>
 			<ul class="mct">
@@ -1568,8 +1565,8 @@
 			</li>
 			<li><strong>Emission</strong>: SESSION, ACCOUNT and F14, when the identifier matches an
 			account
-			and, if the account has a password, the password matches it; a refusal
-			otherwise.</li>
+			and, if the account has a password, the password matches it; F14 with a
+			refusal otherwise.</li>
 			</ul>
 
 			<h5>T03 — Show the account</h5>
@@ -1599,8 +1596,8 @@
 				it.</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: ACCOUNT, when the old password matches or the account
-			has none; a refusal otherwise.</li>
+			<li><strong>Emission</strong>: ACCOUNT and F14, when the old password matches or the
+			account has none; F14 with a refusal otherwise.</li>
 			</ul>
 
 			<h5>T05 — Log out</h5>
@@ -1617,7 +1614,7 @@
 				<li>the logout deletes none of the data of the account (D43).</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the end of the session, always.</li>
+			<li><strong>Emission</strong>: ACCOUNT, SESSION, and F14 with the end of the session, always.</li>
 			</ul>
 
 			<h5>T06 — Reset the last action time of the session</h5>
@@ -1643,16 +1640,12 @@
 			<li><strong>Inputs</strong>: one preference, and its new value; for the learning
 			language, the languages A5 supports [163].</li>
 			<li><strong>Outputs</strong>: PREFERENCES; ACCOUNT, for the consent [166].</li>
-			<li><strong>Preconditions</strong>: none.</li>
+			<li><strong>Preconditions</strong>: the user is logged in [161].</li>
 			<li><strong>Postconditions</strong>: the new value applies.</li>
 			<li><strong>Rules</strong>:
 				<ul>
 				<li>the preferences of a logged-in user are held in PREFERENCES, and applied at each of
 				their sessions [161];</li>
-				<li>the preferences of a user who is not logged in are not held in PREFERENCES: they
-				apply while the user uses the application, and are not kept [161];</li>
-				<li>the consent to anonymous data collection and the reminders are set by a logged-in
-				user only [166], [167];</li>
 				<li>the consent is held by the account, and the reminders by the preferences [166],
 				[167];</li>
 				<li>the pathway to follow is chosen by T08 [164];</li>
@@ -1661,8 +1654,8 @@
 				[163].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: PREFERENCES, or ACCOUNT for the consent, when the user is
-			logged in; the new value, always.</li>
+			<li><strong>Emission</strong>: PREFERENCES, or ACCOUNT for the consent, and F14 with the new
+			value, always.</li>
 			</ul>
 
 			<h5>T08 — Select a pathway</h5>
@@ -1671,7 +1664,7 @@
 			<li><strong>Purpose</strong>: select the pathway to follow, and load its activities [164].</li>
 			<li><strong>Inputs</strong>: a pathway of the learning language [322]; the logged-in user, and the language they selected,
 			by F9.</li>
-			<li><strong>Outputs</strong>: SESSION: the pathway followed (R24) [164].</li>
+			<li><strong>Outputs</strong>: PREFERENCES: the pathway followed (R24) [164].</li>
 			<li><strong>Preconditions</strong>: the user is logged in [213].</li>
 			<li><strong>Postconditions</strong>: the activities of the pathway are available to
 			T10.</li>
@@ -1680,15 +1673,15 @@
 				<li>the pathways offered are those of the learning language [322].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: SESSION, F12, F17 and F29, always.</li>
+			<li><strong>Emission</strong>: PREFERENCES, F17 and F29, always.</li>
 			</ul>
 
 			<h5>T09 — Make a suggestion</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E9.</li>
 			<li><strong>Purpose</strong>: propose to the user what to do next [322.3].</li>
-			<li><strong>Inputs</strong>: the pathways, and the activities carried out by the
-			account, by F24.</li>
+			<li><strong>Inputs</strong>: the logged-in user, and the language they selected, by F9; the
+			pathways of that language [322]; the activities carried out by the account, by F24.</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: the user is logged in.</li>
 			<li><strong>Postconditions</strong>: the suggestion can be accepted: a pathway is then
@@ -1703,8 +1696,7 @@
 				[322.3.1].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: F17, always; F12, when the suggestion is an activity of a
-			pathway.</li>
+			<li><strong>Emission</strong>: F17, always.</li>
 			</ul>
 
 			<h5>T10 — Start an activity</h5>
@@ -1712,7 +1704,9 @@
 			<li><strong>Event</strong>: E10.</li>
 			<li><strong>Purpose</strong>: present the activity chosen or suggested.</li>
 			<li><strong>Inputs</strong>: a mission, an adventure, a game or a nugget [401], [402],
-			[501], [502], [601], [602], [801], [802]; the logged-in user, their consent and the learning language, by F28;
+			[501], [502], [601], [602], [801], [802]; the logged-in user, their consent, the learning language and
+			the default difficulty level, by F28; for a user who is not logged in, the learning language and the
+			difficulty level of the use, by F3 or F4 [161];
 			the resources the activity uses, by F23 (R15); in a pathway, the choice
 			that its step names, by F12 [322.5].</li>
 			<li><strong>Outputs</strong>: ACTIVITY CARRIED OUT.</li>
@@ -1727,6 +1721,10 @@
 				[802];</li>
 				<li>in a pathway, the activity is presented with the choice that its step names
 				[322.5];</li>
+				<li>the activity is carried out in the learning language [163], or in the language of the use for
+				a user who is not logged in [161];</li>
+				<li>an activity that offers a choice of difficulty levels starts at the default difficulty level
+				[162], [325], or at the level of the use for a user who is not logged in [161];</li>
 				<li>the activity started is recorded in the history: an ACTIVITY CARRIED OUT is created,
 				with its date, with the language in which the
 				activity is carried out (R25), and with the step of the pathway at which the activity is started (R21); its score is set when the activity is completed (T11);</li>
@@ -1734,9 +1732,8 @@
 				collection [311].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: F15, always; F11, when the activity uses resources (R15);
-			ACTIVITY CARRIED OUT and F10, when the user is logged in and allowed anonymous data
-			collection.</li>
+			<li><strong>Emission</strong>: F15, always; ACTIVITY CARRIED OUT and F10, when the user is logged
+			in and allowed anonymous data collection.</li>
 			</ul>
 
 			<h5>T11 — Complete an activity</h5>
@@ -1744,7 +1741,7 @@
 			<li><strong>Event</strong>: E11.</li>
 			<li><strong>Purpose</strong>: evaluate the activity carried out, and record its
 			score.</li>
-			<li><strong>Inputs</strong>: what the user did in the activity; the logged-in user, and their consent, by F28.</li>
+			<li><strong>Inputs</strong>: what the user did in the activity; the logged-in user, their consent and the display of the scores, by F28.</li>
 			<li><strong>Outputs</strong>: ACTIVITY CARRIED OUT.</li>
 			<li><strong>Preconditions</strong>: the activity was started (T10).</li>
 			<li><strong>Postconditions</strong>: the activity is completed, and its score is
@@ -1771,8 +1768,8 @@
 			<li><strong>Event</strong>: E12.</li>
 			<li><strong>Purpose</strong>: show the activities carried out, for each language
 			[312].</li>
-			<li><strong>Inputs</strong>: the filters: date, module, activity, skill [312.1] to
-			[312.4].</li>
+			<li><strong>Inputs</strong>: the logged-in user, by F8; the activities carried out by the account;
+			the filters: date, module, activity, skill [312.1] to [312.4].</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: the user is logged in [212].</li>
 			<li><strong>Postconditions</strong>: none.</li>
@@ -1790,11 +1787,11 @@
 			<h5>T13 — Show the preferences</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E13.</li>
-			<li><strong>Purpose</strong>: show the current preferences of the user.</li>
-			<li><strong>Inputs</strong>: the preferences of the user; the languages A5 supports, among
+			<li><strong>Purpose</strong>: show the current preferences of the account.</li>
+			<li><strong>Inputs</strong>: the preferences of the account; the languages A5 supports, among
 			which the learning language is chosen [163].</li>
 			<li><strong>Outputs</strong>: none.</li>
-			<li><strong>Preconditions</strong>: none.</li>
+			<li><strong>Preconditions</strong>: the user is logged in [161].</li>
 			<li><strong>Postconditions</strong>: none.</li>
 			<li><strong>Emission</strong>: F14, always.</li>
 			</ul>
@@ -1804,7 +1801,8 @@
 			<li><strong>Event</strong>: E14.</li>
 			<li><strong>Purpose</strong>: load the correction or the solution of an activity
 			[323].</li>
-			<li><strong>Inputs</strong>: a resource.</li>
+			<li><strong>Inputs</strong>: the activity; its correction or its solution follows the open
+			question of how an activity is built.</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: none.</li>
 			<li><strong>Postconditions</strong>: none.</li>
@@ -1815,7 +1813,8 @@
 			<ul class="mct">
 			<li><strong>Event</strong>: E15.</li>
 			<li><strong>Purpose</strong>: end a session left without action.</li>
-			<li><strong>Inputs</strong>: the session, and the period of inactivity.</li>
+			<li><strong>Inputs</strong>: the session, the period of inactivity, and the reminders of the
+			preferences [167].</li>
 			<li><strong>Outputs</strong>: SESSION.</li>
 			<li><strong>Preconditions</strong>: a session is open.</li>
 			<li><strong>Postconditions</strong>: the session is ended.</li>
@@ -1825,15 +1824,15 @@
 				<li>a reminder is sent when the user enabled it [232.4].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the end of the session, always; F14 with a reminder,
-			when the user enabled reminders.</li>
+			<li><strong>Emission</strong>: SESSION, and F14 with the end of the session, always; a reminder
+			in F14, when the user enabled reminders.</li>
 			</ul>
 
 			<h5>T16 — Delete the account</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E16.</li>
 			<li><strong>Purpose</strong>: delete the account and all its data [234.2].</li>
-			<li><strong>Inputs</strong>: the password of the account when it has one, the
+			<li><strong>Inputs</strong>: once given, the password of the account when it has one, the
 			confirmation of the user otherwise [234.2.2].</li>
 			<li><strong>Outputs</strong>: ACCOUNT, PREFERENCES, SESSION, ACTIVITY CARRIED OUT.</li>
 			<li><strong>Preconditions</strong>: the user is logged in.</li>
@@ -1847,9 +1846,10 @@
 				history [234.3.2].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the deletion of the account, when the password matches
-			or, for an account without a password, when the user confirms; a refusal
-			otherwise.</li>
+			<li><strong>Emission</strong>: F14 with the warning that the deletion is irreversible, when
+			neither the password nor the confirmation is given [234.2.1]; the deletion of the account, by F8,
+			when the password matches or, for an account without a password, when the user confirms; F14
+			with a refusal when the password does not match.</li>
 			</ul>
 
 			<h5>T17 — Erase the history</h5>
@@ -1857,7 +1857,7 @@
 			<li><strong>Event</strong>: E17.</li>
 			<li><strong>Purpose</strong>: delete the history of the account, and keep the account
 			(D48) [234.3].</li>
-			<li><strong>Inputs</strong>: the confirmation of the user [234.3.2].</li>
+			<li><strong>Inputs</strong>: once given, the confirmation of the user [234.3.2].</li>
 			<li><strong>Outputs</strong>: ACTIVITY CARRIED OUT.</li>
 			<li><strong>Preconditions</strong>: the user is logged in.</li>
 			<li><strong>Postconditions</strong>: the history of the account is empty.</li>
@@ -1868,7 +1868,8 @@
 				<li>the deletion takes effect once the user confirms [234.3.2].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the erasure, when the user confirms.</li>
+			<li><strong>Emission</strong>: F14 with the warning that the whole history is deleted irreversibly,
+			when the user has not confirmed [234.3.1]; the erasure, by F8, when the user confirms.</li>
 			</ul>
 
 			<h5>T18 — Delete the history of a pathway</h5>
@@ -1904,7 +1905,7 @@
 				<li>the duration without a connection after which an account is deleted is to be defined [235].</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the deletion of the account, when it is inactive.</li>
+			<li><strong>Emission</strong>: the deletion of the account, by F8, when it is inactive.</li>
 			</ul>
 
 			<blockquote role="region" aria-label="Open question" class="info">
@@ -1917,8 +1918,8 @@
 			<ul class="mct">
 			<li><strong>Event</strong>: E20.</li>
 			<li><strong>Purpose</strong>: give the administrator the statistics of use [331].</li>
-			<li><strong>Inputs</strong>: the activities carried out by the accounts that allowed
-			anonymous data collection.</li>
+			<li><strong>Inputs</strong>: whether each account allowed anonymous data collection, by F8;
+			the activities carried out by the accounts that allowed it.</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: none.</li>
 			<li><strong>Postconditions</strong>: none.</li>
@@ -1954,19 +1955,19 @@
 			<h5>T22 — Leave an activity</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E22.</li>
-			<li><strong>Purpose</strong>: leave the activity started, and go back to the
-			navigation.</li>
+			<li><strong>Purpose</strong>: leave the activity started, without completing it.</li>
 			<li><strong>Inputs</strong>: the activity started.</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: the activity was started (T10).</li>
-			<li><strong>Postconditions</strong>: the user is back to the navigation.</li>
+			<li><strong>Postconditions</strong>: the activity is no longer carried out.</li>
 			<li><strong>Rules</strong>:
 				<ul>
 				<li>the data entered or modified in the activity by a logged-in user is kept
 				[232.2]; that of a user who is not logged in is not kept.</li>
 				</ul>
 			</li>
-			<li><strong>Emission</strong>: the return to the navigation, always.</li>
+			<li><strong>Emission</strong>: none; the ACTIVITY CARRIED OUT that T10 created, when there is one,
+			stays without a score [232.2].</li>
 			</ul>
 
 			<h5>T23 — Filter the activities of Exploration</h5>
@@ -2016,38 +2017,24 @@
 			<li><strong>Preconditions</strong>: the activity was started (T10).</li>
 			<li><strong>Postconditions</strong>: the activity can be finished (T11), or left
 			(T22).</li>
-			<li><strong>Rules</strong>:
-				<ul>
-				<li>the activity asks A5 for the tokens, the pronunciations, the coding sequences
-				and the Cued Speech rules when it needs them;</li>
-				<li>a video to convert is sent to A6; what A5 and A6 answer is taken by T27 and T28.</li>
-				</ul>
-			</li>
-			<li><strong>Emission</strong>: F19, when the activity needs A5; F21, when the activity
-			has a video to convert; F15, always.</li>
-			</ul>
-			
-			<h5>T27 — Show the answer of A5</h5>
-			<ul class="mct">
-			<li><strong>Event</strong>: E27.</li>
-			<li><strong>Purpose</strong>: show in the activity what A5 answered.</li>
-			<li><strong>Inputs</strong>: what A5 answers, by F20.</li>
-			<li><strong>Outputs</strong>: none.</li>
-			<li><strong>Preconditions</strong>: the activity asked A5 (T25).</li>
-			<li><strong>Postconditions</strong>: the activity can be carried out further (T25), finished (T11),
-			or left (T22).</li>
 			<li><strong>Emission</strong>: F15, always.</li>
 			</ul>
 			
-			<h5>T28 — Show the converted video</h5>
+			<h5>T27 — Set the use</h5>
 			<ul class="mct">
-			<li><strong>Event</strong>: E28.</li>
-			<li><strong>Purpose</strong>: show in the activity the video that A6 converted.</li>
-			<li><strong>Inputs</strong>: the converted video, by F22.</li>
+			<li><strong>Event</strong>: E27.</li>
+			<li><strong>Purpose</strong>: set the language of the application, the learning language or the
+			difficulty level of the use, for a user who is not logged in [161], [165].</li>
+			<li><strong>Inputs</strong>: the language of the application, the learning language among the
+			languages A5 supports, or the difficulty level, by F3 or F4.</li>
 			<li><strong>Outputs</strong>: none.</li>
-			<li><strong>Preconditions</strong>: a video of the activity was sent to A6 (T25).</li>
-			<li><strong>Postconditions</strong>: the activity can be carried out further (T25), finished (T11),
-			or left (T22).</li>
+			<li><strong>Preconditions</strong>: the user is not logged in.</li>
+			<li><strong>Postconditions</strong>: the setting applies while the user uses the application.</li>
+			<li><strong>Rules</strong>:
+				<ul>
+				<li>the setting is not kept: it is not a preference [161].</li>
+				</ul>
+			</li>
 			<li><strong>Emission</strong>: F15, always.</li>
 			</ul>
 			
@@ -2092,21 +2079,21 @@
 	<h3>Organizational model of data</h3>
 
 		<p>
-		Who is in charge of each class, when it is written, and how it is reached. Where the
-		data of a user is kept is said by RO3.
+		Who is in charge of each class, when it is written, how it is reached, and where it is
+		held.
 		</p>
 
 		<table>
 		<thead>
-			<tr><th scope="col">Class</th><th scope="col">In charge</th><th scope="col">When it is written</th><th scope="col">Access</th><th scope="col">Update</th></tr>
+			<tr><th scope="col">Class</th><th scope="col">In charge</th><th scope="col">When it is written</th><th scope="col">Access</th><th scope="col">Update</th><th scope="col">Where it is held</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>MODULE, ACTIVITY, PATHWAY, SKILL, LEVEL, RESOURCE, ACTIVITY REQUIREMENT, PATHWAY REQUIREMENT, PATHWAY STEP</td><td>the designers</td><td>when the application is released</td><td>internal</td><td>reference: read, never written by a user</td></tr>
-			<tr><td>LANGUAGE</td><td>A5</td><td>never: read when an activity needs it, and when the learning language is chosen</td><td>A5</td><td>read</td></tr>
-			<tr><td>ACCOUNT</td><td>the user; the system, for the last connection date</td><td>at creation, at login, at a password change, at a change of the consent, at logout; deleted by the user, or when inactive</td><td>a form</td><td>written, updated, deleted (T01, T02, T04, T05, T07, T16, T19)</td></tr>
-			<tr><td>PREFERENCES</td><td>the user</td><td>at the creation of the account, then at each change; deleted with the account</td><td>a form</td><td>written, updated, deleted (T01, T07, T16, T19)</td></tr>
-			<tr><td>SESSION</td><td>the system</td><td>at login, at each action, at the selection of a pathway, at logout and at expiry; deleted with the account</td><td>internal</td><td>written, deleted (T02, T05, T06, T08, T15, T16, T19)</td></tr>
-			<tr><td>ACTIVITY CARRIED OUT</td><td>the system</td><td>when an activity starts and when it is completed, for a logged-in user who allowed anonymous data collection</td><td>internal</td><td>written, deleted (T10, T11, T16 to T19)</td></tr>
+			<tr><td>MODULE, ACTIVITY, PATHWAY, SKILL, LEVEL, RESOURCE, ACTIVITY REQUIREMENT, PATHWAY REQUIREMENT, PATHWAY STEP</td><td>the designers</td><td>when the application is released</td><td>internal</td><td>reference: read, never written by a user</td><td>the online server; the local server holds part of the resources, and reads the others online (RO6)</td></tr>
+			<tr><td>LANGUAGE</td><td>A5</td><td>never: read when an activity needs it, and when the learning language is chosen</td><td>A5</td><td>read</td><td>A5</td></tr>
+			<tr><td>ACCOUNT</td><td>the user; the system, for the last connection date</td><td>at creation, at login, at a password change, at a change of the consent, at logout; deleted by the user, or when inactive</td><td>a form</td><td>written, updated, deleted (T01, T02, T04, T05, T07, T16, T19)</td><td>the local server, then the online server (RO3)</td></tr>
+			<tr><td>PREFERENCES</td><td>the user</td><td>at the creation of the account, at the selection of a pathway, then at each change; deleted with the account</td><td>a form</td><td>written, updated, deleted (T01, T07, T08, T16, T19)</td><td>the local server, then the online server (RO3)</td></tr>
+			<tr><td>SESSION</td><td>the system</td><td>at login, at each action, at logout and at expiry; deleted with the account</td><td>internal</td><td>written, deleted (T02, T05, T06, T15, T16, T19)</td><td>the local server, then the online server (RO3)</td></tr>
+			<tr><td>ACTIVITY CARRIED OUT</td><td>the system</td><td>when an activity starts and when it is completed, for a logged-in user who allowed anonymous data collection</td><td>internal</td><td>written, deleted (T10, T11, T16 to T19)</td><td>the local server, then the online server (RO3)</td></tr>
 		</tbody>
 		</table>
 
@@ -2137,36 +2124,36 @@
 			<tr><td>PF4 (T04)</td><td>Changes the password</td><td>E4</td><td>the user</td><td>the local server, then the online server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF5 (T05)</td><td>Logs out</td><td>E5</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF6 (T06)</td><td>Resets the last action time of the session</td><td>E6</td><td>the system</td><td>the local server</td><td>at each action of the user</td><td>automated</td><td>installed</td></tr>
-			<tr><td>PF7 (T07)</td><td>Sets a preference</td><td>E7</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
+			<tr><td>PF7 (T07)</td><td>Sets a preference</td><td>E7</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF8 (T08)</td><td>Selects a pathway</td><td>E8</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
-			<tr><td>PF9 (T09)</td><td>Makes a suggestion</td><td>E9</td><td>the system</td><td>the local server</td><td>when the user asks</td><td>automated</td><td>installed</td></tr>
+			<tr><td>PF9 (T09)</td><td>Makes a suggestion</td><td>E9</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF10 (T10)</td><td>Starts an activity</td><td>E10</td><td>the adult learner; for a child, the supervisor, who chooses the activity</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
-			<tr><td>PF11 (T11)</td><td>Completes an activity</td><td>E11</td><td>the system</td><td>the server of the version</td><td>when the user finishes the activity</td><td>automated</td><td>both</td></tr>
+			<tr><td>PF11 (T11)</td><td>Completes an activity</td><td>E11</td><td>the user</td><td>the server of the version</td><td>when the user finishes the activity</td><td>conversational</td><td>both</td></tr>
 			<tr><td>PF12 (T12)</td><td>Shows the history</td><td>E12</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
-			<tr><td>PF13 (T13)</td><td>Shows the preferences</td><td>E13</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
+			<tr><td>PF13 (T13)</td><td>Shows the preferences</td><td>E13</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF14 (T14)</td><td>Consults the correction or the solution of an activity</td><td>E14</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
 			<tr><td>PF15 (T15)</td><td>Expires a session</td><td>E15</td><td>the system</td><td>the local server</td><td>at the first request after the period of inactivity</td><td>automated</td><td>installed</td></tr>
 			<tr><td>PF16 (T16)</td><td>Deletes the account</td><td>E16</td><td>the user</td><td>the local server, then the online server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF17 (T17)</td><td>Erases the history</td><td>E17</td><td>the user</td><td>the local server, then the online server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF18 (T18)</td><td>Deletes the history of a pathway</td><td>E18</td><td>the user</td><td>the local server, then the online server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
-			<tr><td>PF19 (T19)</td><td>Deletes an inactive account</td><td>E19</td><td>the system</td><td>the online server, then the local server</td><td>after a duration to be defined [235]</td><td>automated</td><td>online</td></tr>
+			<tr><td>PF19 (T19)</td><td>Deletes an inactive account</td><td>E19</td><td>the system</td><td>the online server</td><td>after a duration to be defined [235]</td><td>automated</td><td>online</td></tr>
 			<tr><td>PF20 (T20)</td><td>Computes the statistics</td><td>E20</td><td>the administrator</td><td>the online server, outside the interface of the application</td><td>whenever the administrator asks</td><td>automated</td><td>online</td></tr>
 			<tr><td>PF21 (T21)</td><td>Opens a module</td><td>E21</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
 			<tr><td>PF22 (T22)</td><td>Leaves an activity</td><td>E22</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
 			<tr><td>PF23 (T23)</td><td>Filters the activities of Exploration</td><td>E23</td><td>the user</td><td>the server of the version</td><td>whenever the user asks</td><td>conversational</td><td>both</td></tr>
 			<tr><td>PF24 (T24)</td><td>Consults the requirements of a pathway</td><td>E24</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 			<tr><td>PF25 (T25)</td><td>Carries out an activity</td><td>E25</td><td>the user</td><td>the server of the version</td><td>whenever the user acts in the activity</td><td>conversational</td><td>both</td></tr>
-			<tr><td>PF26</td><td>Synchronizes the data of the local server with the online server</td><td>data sent by the user [701]</td><td>the system</td><td>the local server and the online server</td><td>each time the user sends data</td><td>automated</td><td>installed, and online</td></tr>
-			<tr><td>PF27 (T27)</td><td>Shows the answer of A5</td><td>E27</td><td>the system</td><td>the server of the version</td><td>when A5 answers</td><td>automated</td><td>both</td></tr>
-			<tr><td>PF28 (T28)</td><td>Shows the converted video</td><td>E28</td><td>the system</td><td>the server of the version</td><td>when A6 sends back the converted video</td><td>automated</td><td>both</td></tr>
+			<tr><td>PF26</td><td>Synchronizes the data of the local server with the online server</td><td>data sent by the user; the next session, when data is pending [701]</td><td>the system</td><td>the local server and the online server</td><td>each time the user sends data, and at the next session when data is pending</td><td>automated</td><td>installed, and online</td></tr>
+			<tr><td>PF27 (T27)</td><td>Sets the use</td><td>E27</td><td>the user</td><td>the online server</td><td>whenever the user asks</td><td>conversational</td><td>online</td></tr>
 			<tr><td>PF29 (T29)</td><td>Shows the pathways</td><td>E29</td><td>the user</td><td>the local server</td><td>whenever the user asks</td><td>conversational</td><td>installed</td></tr>
 		</tbody>
 		</table>
 
 		<p>
 		<b>What a user writes is kept on the local server first.</b> The activities carried
-		out and the preferences are saved by the local server, and reach the online server by
-		PF26 [161], [232.2]. PF1, PF4 and PF16 reach the online server at once: the identifier
+		out, the preferences, and in the account the consent and the last connection date, are
+		saved by the local server, and reach the online server by PF26 [161], [232.2], [235],
+		[331]. PF1, PF4 and PF16 reach the online server at once: the identifier
 		is checked against every account (T01), and the password against the account held by
 		the online server. PF17 and PF18 reach it at once too: a deletion does not wait for a
 		synchronization.
@@ -2219,6 +2206,8 @@
 		<li>Consulting the account, changing the password (PF3, PF4)</li>
 		<li>Deleting the account, erasing the history (PF16, PF17)</li>
 		<li>Changing or consulting a preference (PF7, PF13)</li>
+		<li>Setting the language of the application, the learning language or the difficulty level of the
+		use (PF27)</li>
 		<li>Consulting the pathways, selecting a pathway, asking for a suggestion, deleting the history of a
 		pathway, consulting the requirements of a pathway (PF29, PF8, PF9, PF18, PF24)</li>
 		<li>Opening a module, filtering the activities of Exploration (PF21, PF23)</li>
@@ -2229,10 +2218,11 @@
 		</ul>
 
 		<p>
-		PF6, PF15, PF19, PF20, PF26, PF27 and PF28 are not triggered by a request of the user: PF6 runs at
-		each action of the user, PF26 each time the user sends data, PF15 at the first request after the
-		period of inactivity, PF19 when a duration has elapsed, PF20 by the administrator, outside the
-		interface (RO4), PF27 and PF28 when A5 or A6 answers.
+		PF6, PF15, PF19, PF20 and PF26 are not triggered by a request of the user: PF6 runs at
+		each action of the user, PF26 each time the user sends data and at the next session when data is
+		pending, PF15 at the first request after the
+		period of inactivity, PF19 when a duration has elapsed, and PF20 by the administrator, outside
+		the interface (RO4).
 		</p>
 
 	</section>
@@ -2256,8 +2246,8 @@
 		<li><b>RO5</b> — A child does not choose the activity: the supervisor does.</li>
 		<li><b>RO6</b> — spli:cs comes in two versions. The online version holds all the
 		resources, and is used without an account only. The installed version is a local
-		server: it holds part of the resources, and is used with an account only, among the
-		several accounts it can hold; when the
+		server: it holds part of the resources, and is used with an account, among the
+		several accounts it can hold, or without logging in, exactly as the online version is; when the
 		network is open, it reads online the resources it does not hold, and synchronizes the
 		data of the user with the online server. An account is created when the network is
 		open; once it is created, the login works without the network, except the first login
@@ -2302,19 +2292,19 @@
 			<tr><td>C3</td><td>The password is optional, and it is asked only when the account has one.</td><td>[221.2], [222.2], T02, T04, T16</td></tr>
 			<tr><td>C4</td><td>A session exists only with an account.</td><td>D44</td></tr>
 			<tr><td>C5</td><td>Each action of the user resets the last action time of the session, and a session expires after the period of inactivity.</td><td>[232.1], [232.3], T06, T15</td></tr>
-			<tr><td>C6</td><td>The preferences of a logged-in user are held with their account, and applied at each of their sessions. Those of a user who is not logged in apply while they use the application, and are not kept.</td><td>[161], [222.5], T02, T07</td></tr>
+			<tr><td>C6</td><td>The preferences of a logged-in user are held with their account, and applied at each of their sessions. A user who is not logged in has no preferences: the language of the application, the learning language and the difficulty level they set apply while they use the application, and are not kept.</td><td>[161], [222.5], T02, T07, T13, T27</td></tr>
 			<tr><td>C7</td><td>An activity carried out is recorded only for a logged-in user who allowed anonymous data collection.</td><td>[311], T10, T11</td></tr>
 			<tr><td>C8</td><td>The history, the pathways and the suggestions are offered to a logged-in user only.</td><td>[212], [213], [402], [502], [602], [802], D29, T08, T09, T12, T24, T29</td></tr>
-			<tr><td>C9</td><td>An activity carried out at a step is the activity of that step.</td><td>R3, R21, R27</td></tr>
+			<tr><td>C9</td><td>An activity carried out at a step is the activity of that step.</td><td>R20, R21, R27</td></tr>
 			<tr><td>C11</td><td>The activities of a pathway work in its language, and suit its level.</td><td>R3, R4, R5, R6, R7, R27</td></tr>
 			<tr><td>C12</td><td>An activity has at most one requirement per skill, and so has a pathway.</td><td>R8, R9, R11, R12</td></tr>
-			<tr><td>C13</td><td>The pathways offered are those of the learning language.</td><td>[322], T08</td></tr>
-			<tr><td>C14</td><td>An irreversible deletion is announced, and takes effect only once confirmed: the deletion of an account by its password when it has one, by a confirmation otherwise; the erasure of the history, and the deletion of the history of a pathway, by a confirmation.</td><td>[234.2], [234.3], [322.2], T16, T17, T18</td></tr>
+			<tr><td>C13</td><td>The pathways offered are those of the learning language.</td><td>[322], T08, T09, T29</td></tr>
+			<tr><td>C14</td><td>The deletion of the account and the erasure of the history are announced as irreversible. The deletion of an account takes effect once its password is entered when it has one, once the user confirms otherwise; the erasure of the history and the deletion of the history of a pathway, once the user confirms.</td><td>[234.2], [234.3], [322.2], T16, T17, T18</td></tr>
 			<tr><td>C15</td><td>Deleting the history of a pathway deletes only the activities carried out in that pathway.</td><td>[322.2], T18</td></tr>
 			<tr><td>C16</td><td>The logout deletes none of the data of the account.</td><td>D43, T05</td></tr>
 			<tr><td>C17</td><td>The statistics count only the accounts that allowed anonymous data collection, and show no individual account.</td><td>[331], [334], T20</td></tr>
 			<tr><td>C18</td><td>The data of a logged-in user is written on the local server first, then synchronized with the online server. A conflict is resolved by keeping the most recent data.</td><td>[232.2], [701], [705], RO3</td></tr>
-			<tr><td>C19</td><td>A synchronization that fails leaves the data pending, and is tried again at the next session or at the next synchronization. The user sees the status of the synchronization.</td><td>[701], [706], PF26</td></tr>
+			<tr><td>C19</td><td>A synchronization that fails leaves the data pending, and is tried again at the next session or at the next synchronization. The user sees the status of the synchronization. The attempts are logged on the local server, and the data is synchronized by order of criticality.</td><td>[701], [706], [707], [708], PF26</td></tr>
 			<tr><td>C20</td><td>The bug reports and the comments are sent through the Feedback page of swapp.</td><td>[141], RO1</td></tr>
 			<tr><td>C21</td><td>The color scheme and the contrast are provided by Whakerexa.</td><td>[151], [152], RO2</td></tr>
 			<tr><td>C22</td><td>The administrator does not act through the interface of the application.</td><td>RO4</td></tr>
@@ -2322,8 +2312,10 @@
 			<tr><td>C24</td><td>The application complies, as far as possible, with the accessibility criteria of RGAA 4 and WCAG 2.1.</td><td>Accessibility</td></tr>
 			<tr><td>C25</td><td>The application complies, as far as possible, with the RGESN.</td><td>Eco-responsibility</td></tr>
 			<tr><td>C26</td><td>The online version works on computers, tablets and phones.</td><td>On every device</td></tr>
-			<tr><td>C27</td><td>The online version is used without an account only, and the installed version with an account only.</td><td>On every device, RO6</td></tr>
-			<tr><td>C28</td><td>In the installed version, an account is created when the network is open; once it is created, the login works without the network, except the first login on a machine that does not hold it yet.</td><td>On every device, RO6, PF1, PF2</td></tr>
+			<tr><td>C27</td><td>The online version is used without an account only. The installed version is used with an account, or without logging in, exactly as the online version is.</td><td>On every device, RO6</td></tr>
+			<tr><td>C28</td><td>In the installed version, the activities that need resources it does not hold are used when the network is open; an account is created when the network is open; once it is created, the login works without the network, except the first login on a machine that does not hold it yet.</td><td>On every device, RO6, PF1, PF2</td></tr>
+			<tr><td>C29</td><td>The same interface serves every profile: children, parents, professionals, and any adult who learns Cued Speech; it is clear and accessible.</td><td>One interface for every profile</td></tr>
+			<tr><td>C30</td><td>The architecture is modular, so that future extensions, such as other languages, can be integrated.</td><td>Extensions</td></tr>
 		</tbody>
 		</table>
 
@@ -2381,8 +2373,8 @@
 			<tr><td>PATHWAY REQUIREMENT</td><td><u>pathway</u>: INTEGER, <u>skill</u>: INTEGER, minimum level: INTEGER, maximum level: INTEGER</td><td>The class PATHWAY REQUIREMENT, and R11 to R14</td></tr>
 			<tr><td>LANGUAGE</td><td><u>language</u>: CHAR(3), its ISO 639-3 code</td><td>The class LANGUAGE</td></tr>
 			<tr><td>ACCOUNT</td><td><u>account</u>: INTEGER, identifier: VARCHAR(255), password: VARCHAR(255), creation date: DATE, last connection date: DATE, consent: BOOLEAN</td><td>The class ACCOUNT</td></tr>
-			<tr><td>PREFERENCES</td><td><u>account</u>: INTEGER, learning language: CHAR(3), language of the application: VARCHAR(50), score display: ENUM('numerical value', 'progress bar', 'smiley'), default level: INTEGER, reminders: BOOLEAN</td><td>The class PREFERENCES, and R16, R17, R23</td></tr>
-			<tr><td>SESSION</td><td><u>session</u>: INTEGER, account: INTEGER, last action time: TIMESTAMP, pathway: INTEGER</td><td>The class SESSION, and R18, R24</td></tr>
+			<tr><td>PREFERENCES</td><td><u>preferences</u>: INTEGER, account: INTEGER, learning language: CHAR(3), language of the application: VARCHAR(50), score display: ENUM('numerical value', 'progress bar', 'smiley'), default level: INTEGER, reminders: BOOLEAN, pathway: INTEGER</td><td>The class PREFERENCES, and R16, R17, R23, R24</td></tr>
+			<tr><td>SESSION</td><td><u>session</u>: INTEGER, account: INTEGER, last action time: TIMESTAMP</td><td>The class SESSION, and R18</td></tr>
 			<tr><td>ACTIVITY CARRIED OUT</td><td><u>activity carried out</u>: INTEGER, account: INTEGER, activity: INTEGER, pathway: INTEGER, rank: INTEGER, language: CHAR(3), level: INTEGER, date: TIMESTAMP, score: INTEGER</td><td>The class ACTIVITY CARRIED OUT, and R19 to R21, R25, R26</td></tr>
 		</tbody>
 		</table>
@@ -2408,8 +2400,8 @@
 		</p>
 
 		<p>
-		R16 is one to one: PREFERENCES takes the key of ACCOUNT as its own key. An account has
-		one set of preferences, and no more.
+		R16 is one to one: PREFERENCES takes the key of ACCOUNT as a column, held by one row only: an
+		account has one set of preferences, and no more.
 		</p>
 
 		<p>
@@ -2426,8 +2418,8 @@
 		</p>
 
 		<p>
-		<b>The pathway of a session is a column that may be empty.</b> R24 reads (0,1) on the
-		side of SESSION: a session follows no pathway until one is selected [164].
+		<b>The pathway followed is a column of PREFERENCES that may be empty.</b> R24 reads (0,1) on
+		the side of PREFERENCES: the preferences follow no pathway until one is selected [164].
 		</p>
 
 		<p>
@@ -2465,10 +2457,10 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>the nav</td><td>the About page</td><td>Show the About page</td><td></td><td>[110]</td></tr>
-			<tr><td>the nav</td><td>the legal notice page</td><td>Show the legal notice</td><td></td><td>[120]</td></tr>
-			<tr><td>the nav</td><td>the licenses page</td><td>Show the credits and the licenses</td><td></td><td>[123], [124]</td></tr>
-			<tr><td>the nav</td><td>the About page</td><td>Show the useful links</td><td></td><td>[130]</td></tr>
+			<tr><td>the application menu</td><td>the About page</td><td>Show the About page</td><td></td><td>[110]</td></tr>
+			<tr><td>the application menu</td><td>the legal notice page</td><td>Show the legal notice</td><td></td><td>[120]</td></tr>
+			<tr><td>the application menu</td><td>the licenses page</td><td>Show the credits and the licenses</td><td></td><td>[123], [124]</td></tr>
+			<tr><td>the application menu</td><td>the About page</td><td>Show the useful links</td><td></td><td>[130]</td></tr>
 		</tbody>
 		</table>
 
@@ -2479,7 +2471,7 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>the nav</td><td>the feedback page</td><td>Reach the feedback form</td><td>—</td><td>[140], RO1</td></tr>
+			<tr><td>the application menu</td><td>the feedback page</td><td>Reach the feedback form</td><td>—</td><td>[140], RO1</td></tr>
 			<tr><td>the feedback page</td><td>the feedback page</td><td>Send a comment or a bug report</td><td>—</td><td>[141], RO1</td></tr>
 		</tbody>
 		</table>
@@ -2491,17 +2483,23 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>the nav</td><td>—</td><td>Change the color scheme: light mode, dark mode</td><td>—</td><td>[151], RO2</td></tr>
-			<tr><td>the nav</td><td>—</td><td>Change the contrast</td><td>—</td><td>[152], RO2</td></tr>
-			<tr><td>the nav</td><td>the preferences page</td><td>Show the preferences</td><td>PF13</td><td>[160]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the default difficulty level</td><td>PF7</td><td>[162]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the learning language</td><td>PF7</td><td>[163]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the language of the application</td><td>PF7</td><td>[165]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Allow or refuse anonymous data collection</td><td>PF7</td><td>[166]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Turn the reminders on or off</td><td>PF7</td><td>[167]</td></tr>
-			<tr><td>the preferences page</td><td>the preferences page</td><td>Change how the scores are displayed</td><td>PF7</td><td>[168]</td></tr>
+			<tr><td>the user menu</td><td>—</td><td>Change the color scheme: light mode, dark mode</td><td>—</td><td>[151], RO2</td></tr>
+			<tr><td>the user menu</td><td>—</td><td>Change the contrast</td><td>—</td><td>[152], RO2</td></tr>
+			<tr><td>the user menu</td><td>the preferences page</td><td>Show the preferences</td><td>PF13, for a logged-in user</td><td>[160]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the default difficulty level</td><td>PF7; PF27 for a user who is not logged in</td><td>[162], [161]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the learning language</td><td>PF7; PF27 for a user who is not logged in</td><td>[163], [161]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the language of the application</td><td>PF7; PF27 for a user who is not logged in</td><td>[165], [161]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Allow or refuse anonymous data collection</td><td>PF7, for a logged-in user</td><td>[166]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Turn the reminders on or off</td><td>PF7, for a logged-in user</td><td>[167]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Change how the scores are displayed</td><td>PF7, for a logged-in user</td><td>[168]</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+		For a user who is not logged in, the preferences page sets the language of the application, the learning
+		language and the difficulty level of the use: these settings are local, apply while the user uses
+		the application, and are not kept (PF27) [161].
+		</p>
 
 		<h5>Accounts and authentication</h5>
 
@@ -2510,13 +2508,13 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>the home page</td><td>the home page</td><td>Create an anonymous account</td><td>PF1</td><td>[221]</td></tr>
-			<tr><td>the home page</td><td>the home page</td><td>Enter an identifier and a password</td><td>PF2</td><td>[222]</td></tr>
-			<tr><td>the home page</td><td>the home page</td><td>Log in</td><td>PF2</td><td>[222.4], [222.5]</td></tr>
-			<tr><td>the nav</td><td>the account page</td><td>Show the account</td><td>PF3</td><td>[234]</td></tr>
-			<tr><td>the account page</td><td>the home page</td><td>Log out</td><td>PF5</td><td>[233]</td></tr>
+			<tr><td>the login page</td><td>the login page</td><td>Create an anonymous account</td><td>PF1</td><td>[221]</td></tr>
+			<tr><td>the login page</td><td>the home page</td><td>Log in, with the identifier, and the password when the account has one</td><td>PF2</td><td>[222]</td></tr>
+			<tr><td>the login page</td><td>the home page</td><td>Use spli:cs without logging in</td><td>—</td><td>[210], D45</td></tr>
+			<tr><td>the user menu</td><td>the account page</td><td>Show the account</td><td>PF3</td><td>[234]</td></tr>
+			<tr><td>the account page</td><td>the login page</td><td>Log out</td><td>PF5</td><td>[233]</td></tr>
 			<tr><td>the account page</td><td>the account page</td><td>Change the password</td><td>PF4</td><td>[234.1]</td></tr>
-			<tr><td>the account page</td><td>the home page</td><td>Delete the account</td><td>PF16</td><td>[234.2]</td></tr>
+			<tr><td>the account page</td><td>the login page</td><td>Delete the account</td><td>PF16</td><td>[234.2]</td></tr>
 			<tr><td>the account page</td><td>the account page</td><td>Erase the history</td><td>PF17</td><td>[234.3]</td></tr>
 		</tbody>
 		</table>
@@ -2543,15 +2541,15 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-			<tr><td>the home page</td><td>the pathways page</td><td>Reach a pathway</td><td>PF29</td><td>[322]</td></tr>
+			<tr><td>the home page</td><td>the pathways page</td><td>Show the pathways</td><td>PF29</td><td>[322]</td></tr>
 			<tr><td>the pathways page</td><td>the pathways page</td><td>Select the pathway to follow</td><td>PF8</td><td>[164]</td></tr>
-			<tr><td>the pathways page</td><td>the pathways page</td><td>Show the activities of a pathway</td><td>PF29</td><td>[322.1]</td></tr>
-			<tr><td>the pathways page</td><td>the pathways page</td><td>Show the skills a pathway requires</td><td>PF24</td><td>[322.4]</td></tr>
+			<tr><td>the pathways page</td><td>the pathways page</td><td>Show the activities carried out in a pathway</td><td>PF29</td><td>[322.1]</td></tr>
+			<tr><td>the pathways page</td><td>the pathways page</td><td>Show the requirements of a pathway</td><td>PF24</td><td>[322.4]</td></tr>
 			<tr><td>the pathways page</td><td>the pathways page</td><td>Delete the history of a pathway</td><td>PF18</td><td>[322.2]</td></tr>
-			<tr><td>the pathways page</td><td>the pathways page</td><td>Receive a suggestion to resume</td><td>PF9</td><td>[322.3.1]</td></tr>
-			<tr><td>the pathways page</td><td>the pathways page</td><td>Receive a suggestion to continue</td><td>PF9</td><td>[322.3.2]</td></tr>
-			<tr><td>the pathways page</td><td>the page of the activity</td><td>Start a suggested activity</td><td>PF10</td><td>[322.5], [402], [502], [602], [802]</td></tr>
-			<tr><td>the page of the activity</td><td>the page of the activity</td><td>Show the skills of the activity</td><td>PF10</td><td>[321]</td></tr>
+			<tr><td>the home page</td><td>the home page</td><td>Ask for a suggestion</td><td>PF9</td><td>[322.3]</td></tr>
+			<tr><td>the home page</td><td>the page of the activity</td><td>Start a suggested activity</td><td>PF10</td><td>[322.5], [402], [502], [602], [802]</td></tr>
+			<tr><td>the home page</td><td>the pathways page</td><td>Select a suggested pathway</td><td>PF8</td><td>[322.3], [164]</td></tr>
+			<tr><td>the pathways page</td><td>the page of the activity</td><td>Start an activity of the pathway followed</td><td>PF10</td><td>[164], [322.5]</td></tr>
 		</tbody>
 		</table>
 
@@ -2573,7 +2571,7 @@
 			<tr><td>the page of the Curiosity module</td><td>the page of the activity</td><td>Start an activity of the Curiosity module</td><td>PF10</td><td>[801]</td></tr>
 			<tr><td>the page of the activity</td><td>the page of the activity</td><td>Carry out the activity</td><td>PF25</td><td>[401], [501], [601], [801]</td></tr>
 			<tr><td>the page of the activity</td><td>the page of the activity</td><td>Finish an activity</td><td>PF11</td><td>[311]</td></tr>
-			<tr><td>the page of the activity</td><td>the page of the activity</td><td>Show the correction</td><td>PF14</td><td>[323]</td></tr>
+			<tr><td>the page of the activity</td><td>the page of the activity</td><td>Show the correction or the solution</td><td>PF14</td><td>[323]</td></tr>
 			<tr><td>the page of the activity</td><td>the home page</td><td>Leave the activity</td><td>PF22</td><td>[232.2]</td></tr>
 		</tbody>
 		</table>
@@ -2581,12 +2579,16 @@
 		<h4>Navigation</h4>
 
 		<p>
-		In the installed version, the home page offers to log in, with an identifier, and a
-		password when the account has one, and to create an account: the installed version
-		is used with an account only (C27), so the page it opens on offers both (PF1, PF2).
-		In the online version, the user enters without an
-		account (D45), and the home page offers no login. The account page, the history page
-		and the pathways page belong to the installed version only. RO6, [212], [213]
+		In the installed version, the application opens on the login page, which offers to log in,
+		with an identifier, and a password when the account has one, and to create an account (PF1,
+		PF2), or to use it without logging in, exactly as the online version is used (C27, D45). Once
+		logged in, or without logging in, the user reaches the home page. In the online version, the user enters without an
+		account (D45), and the home page offers no login. The login page, the account page, the
+		history page and the pathways page belong to the installed version only. RO6, [212], [213]
+		</p>
+
+		<p>
+		In the installed version, every page shows the status of the synchronization [706], C19.
 		</p>
 
 		<p>
@@ -2594,34 +2596,51 @@
 		Curiosity.
 		Each module has a page of its own, which shows its activities: opening a module is an
 		event of its own (E21), with its treatment (T21) and its procedure (PF21). The color
-		scheme and the contrast are set in the nav, on every page [151], [152]. Bug reports and
+		scheme and the contrast are set in a nav, on every page [151], [152]. Bug reports and
 		comments are sent
 		from the feedback page. RO1, RO2
 		</p>
 
 		<p>
 		The navigation is simple and intuitive, designed for the different profiles of
-		users: children, adults, professionals. It is structured around the nav. What follows
-		gives, for each page, the pages it leads
+		users: children, adults, professionals. It is structured around two menus: the application
+		menu, and the user menu. What
+		follows gives, for each page, the pages it leads
 		to, from the triggers above: a synthetic view of the navigation, independent of any
-		technology. The nav is reached from every page (RO2).
+		technology. The two menus are reached from every page; the color scheme and the contrast are
+		set on every page (RO2).
 		</p>
+
+		<p>From the login page, in the installed version:</p>
+		<ul>
+			<li>one stays on the page, to create an account;</li>
+			<li>once logged in, one reaches the home page;</li>
+			<li>without logging in, one reaches the home page, as in the online version.</li>
+		</ul>
 
 		<p>From the home page:</p>
 		<ul>
-			<li>in the installed version, one stays on the page, to create an account and to
-			log in;</li>
 			<li>one can reach the page of the Discovery module, of the Exploration module, of the
 			Recreation module, or of the Curiosity
 			module;</li>
-			<li>in the installed version, one can reach the pathways page;</li>
-			<li>in the installed version, one can reach the history page.</li>
+			<li>a logged-in user can reach the pathways page;</li>
+			<li>a logged-in user can reach the history page;</li>
+			<li>a logged-in user can ask for a suggestion, and reach the page of the suggested
+			activity;</li>
+			<li>a logged-in user can select a suggested pathway as the pathway to follow, and
+			reach the pathways page.</li>
 		</ul>
 
-		<p>From the nav:</p>
+		<p>From the application menu:</p>
 		<ul>
-			<li>one can reach the About page, the feedback page, the legal notice
-			page, the licenses page, the preferences page and, in the installed version, the account page.</li>
+			<li>one can reach the About page, the feedback page, the legal notice page and the licenses
+			page.</li>
+		</ul>
+
+		<p>From the user menu:</p>
+		<ul>
+			<li>one sets the color scheme and the contrast;</li>
+			<li>one can reach the preferences page and, for a logged-in user, the account page.</li>
 		</ul>
 
 		<p>From the page of a module — Discovery, Exploration, Recreation or Curiosity:</p>
@@ -2632,28 +2651,29 @@
 
 		<p>From the pathways page:</p>
 		<ul>
-			<li>one can reach the page of a suggested activity;</li>
+			<li>one can reach the page of an activity of the pathway followed;</li>
 			<li>one can go back to the home page.</li>
 		</ul>
 
 		<p>From the page of an activity:</p>
 		<ul>
-			<li>one stays on the page: validation, feedback, end of the exercise;</li>
-			<li>at the end of an activity, one goes back to the home page.</li>
+			<li>one stays on the page, to carry out the activity, to finish it, and to see its correction
+			or its solution (PF25, PF11, PF14);</li>
+			<li>when one leaves it, one goes back to the home page (PF22).</li>
 		</ul>
 
 		<p>From the preferences page:</p>
 		<ul>
 			<li>one stays on the page, to change the preferences;</li>
-			<li>one goes back to the nav.</li>
+			<li>one goes back to the page from which it was reached.</li>
 		</ul>
 
 		<p>From the account page:</p>
 		<ul>
 			<li>one stays on the page, to change the password or to erase the history;</li>
-			<li>after logging out, or after deleting the account, one goes back to the home
+			<li>after logging out, or after deleting the account, one goes back to the login
 			page;</li>
-			<li>one goes back to the nav.</li>
+			<li>one goes back to the page from which it was reached.</li>
 		</ul>
 
 		<p>From the history page:</p>
@@ -2723,13 +2743,8 @@
 		minimum of complexity: it provides CSS components and JavaScript scripts, favors a
 		readable HTML little cluttered with classes, and holds its main properties — colors,
 		fonts, borders, and so on — in variables, which lets the graphic style be adapted
-		quickly to different needs. The navigation relies on fixed buttons of the nav, and on a
-		simplified routing. The web browser keeps nothing: no cookie, no local storage (C1).
-		</p>
-
-		<p>
-		<b>The video converter is ffmpeg.</b> It converts into the WebM format the videos
-		that the activities send to it (A6, F21, F22).
+		quickly to different needs. The navigation relies on fixed buttons of the application menu and of
+		the user menu, and on a simplified routing. The web browser keeps nothing: no cookie, no local storage (C1).
 		</p>
 
 		<table>
@@ -2748,7 +2763,7 @@
 
 		<p>
 		<b>There is no database.</b> Only the accesses that associate several tables could
-		justify a relational database, and there are ten of them. None needs a relational
+		justify a relational database, and there are twelve of them. None needs a relational
 		query engine: a storage in files is enough.
 		</p>
 
@@ -2759,14 +2774,16 @@
 		<tbody>
 			<tr><td>Show the scores of a user</td><td>ACTIVITY CARRIED OUT, ACCOUNT, ACTIVITY, MODULE, ACTIVITY REQUIREMENT, SKILL, LEVEL, LANGUAGE</td><td>ACTIVITY CARRIED OUT.account → ACCOUNT; ACTIVITY CARRIED OUT.activity → ACTIVITY; ACTIVITY.module → MODULE; ACTIVITY REQUIREMENT.activity → ACTIVITY; ACTIVITY REQUIREMENT.skill → SKILL; ACTIVITY CARRIED OUT.level → LEVEL; ACTIVITY CARRIED OUT.language → LANGUAGE</td><td>The personal history</td><td>PF12</td></tr>
 			<tr><td>Show the activities of a pathway</td><td>PATHWAY, PATHWAY STEP, ACTIVITY</td><td>PATHWAY STEP.pathway → PATHWAY; PATHWAY STEP.activity → ACTIVITY</td><td>Show the content of a pathway</td><td>PF8, PF29</td></tr>
-			<tr><td>Show the activities carried out in a pathway</td><td>ACTIVITY CARRIED OUT, ACCOUNT, PATHWAY STEP, PATHWAY</td><td>ACTIVITY CARRIED OUT.account → ACCOUNT; ACTIVITY CARRIED OUT.pathway and ACTIVITY CARRIED OUT.rank → PATHWAY STEP; PATHWAY STEP.pathway → PATHWAY</td><td>Show, for a pathway, the activities the user carried out at its steps, and suggest what to do next</td><td>PF29, PF9</td></tr>
+			<tr><td>Show the activities carried out in a pathway</td><td>ACTIVITY CARRIED OUT, ACCOUNT, PATHWAY STEP, PATHWAY</td><td>ACTIVITY CARRIED OUT.account → ACCOUNT; ACTIVITY CARRIED OUT.pathway and ACTIVITY CARRIED OUT.rank → PATHWAY STEP; PATHWAY STEP.pathway → PATHWAY</td><td>Show, for a pathway, the activities the user carried out at its steps, and suggest what to do next</td><td>PF29, PF9, PF18</td></tr>
 			<tr><td>Show the skills an activity requires</td><td>ACTIVITY, ACTIVITY REQUIREMENT, SKILL, LEVEL</td><td>ACTIVITY REQUIREMENT.activity → ACTIVITY; ACTIVITY REQUIREMENT.skill → SKILL; ACTIVITY REQUIREMENT.minimum level → LEVEL</td><td>Show, for an activity, the skills it requires and the level required in each</td><td>PF10</td></tr>
-			<tr><td>Show the skills a pathway requires</td><td>PATHWAY, PATHWAY REQUIREMENT, SKILL, LEVEL</td><td>PATHWAY REQUIREMENT.pathway → PATHWAY; PATHWAY REQUIREMENT.skill → SKILL; PATHWAY REQUIREMENT.minimum level → LEVEL; PATHWAY REQUIREMENT.maximum level → LEVEL</td><td>Show, for a pathway, the skills it requires and the range of levels expected in each</td><td>PF24</td></tr>
-			<tr><td>Show the resources of an activity</td><td>ACTIVITY, ACTIVITY RESOURCE, RESOURCE</td><td>ACTIVITY RESOURCE.activity → ACTIVITY; ACTIVITY RESOURCE.resource → RESOURCE</td><td>Enrich an activity with documents or helps</td><td>PF10, PF14</td></tr>
-			<tr><td>Show the preferences of a logged-in user</td><td>ACCOUNT, SESSION, PREFERENCES</td><td>SESSION.account → ACCOUNT; PREFERENCES.account → ACCOUNT</td><td>Customize the interface</td><td>PF2</td></tr>
+			<tr><td>Show the requirements of a pathway</td><td>PATHWAY, PATHWAY REQUIREMENT, SKILL, LEVEL</td><td>PATHWAY REQUIREMENT.pathway → PATHWAY; PATHWAY REQUIREMENT.skill → SKILL; PATHWAY REQUIREMENT.minimum level → LEVEL; PATHWAY REQUIREMENT.maximum level → LEVEL</td><td>Show, for a pathway, the skills it requires and the range of levels expected in each</td><td>PF24</td></tr>
+			<tr><td>Show the resources of an activity</td><td>ACTIVITY, ACTIVITY RESOURCE, RESOURCE</td><td>ACTIVITY RESOURCE.activity → ACTIVITY; ACTIVITY RESOURCE.resource → RESOURCE</td><td>Enrich an activity with documents or helps</td><td>PF10; PF14, as the open question of how an activity is built will say</td></tr>
+			<tr><td>Read the preferences of a logged-in user</td><td>ACCOUNT, SESSION, PREFERENCES</td><td>SESSION.account → ACCOUNT; PREFERENCES.account → ACCOUNT</td><td>Apply the preferences of the account [222.5]</td><td>PF2, PF7 to PF11, PF13, PF15, PF29</td></tr>
 			<tr><td>Show all the activities of a module</td><td>ACTIVITY, MODULE</td><td>ACTIVITY.module → MODULE</td><td>Navigation, exploration, teaching filters</td><td>PF21</td></tr>
 			<tr><td>Show the pathways by language and level</td><td>PATHWAY, LANGUAGE, LEVEL</td><td>PATHWAY.language → LANGUAGE; PATHWAY.level → LEVEL</td><td>Offer a pathway suited to a profile</td><td>PF8, PF29</td></tr>
 			<tr><td>Show the activities by difficulty level and language</td><td>ACTIVITY, ACTIVITY LEVEL, ACTIVITY LANGUAGE, LANGUAGE, LEVEL</td><td>ACTIVITY LEVEL.activity → ACTIVITY; ACTIVITY LEVEL.level → LEVEL; ACTIVITY LANGUAGE.activity → ACTIVITY; ACTIVITY LANGUAGE.language → LANGUAGE</td><td>Filter the activities in Exploration</td><td>PF23</td></tr>
+			<tr><td>Compute the statistics</td><td>ACTIVITY CARRIED OUT, ACCOUNT</td><td>ACTIVITY CARRIED OUT.account → ACCOUNT</td><td>Count the activities carried out by the accounts that allowed anonymous data collection, and show no individual account</td><td>PF20</td></tr>
+			<tr><td>Delete an account with all its data</td><td>ACCOUNT, PREFERENCES, SESSION, ACTIVITY CARRIED OUT</td><td>PREFERENCES.account → ACCOUNT; SESSION.account → ACCOUNT; ACTIVITY CARRIED OUT.account → ACCOUNT</td><td>Delete the account, and all that belongs to it</td><td>PF16, PF19, PF26</td></tr>
 		</tbody>
 		</table>
 
@@ -2774,23 +2791,29 @@
 		<b>The fixed knowledge of the application stands in Python structures.</b> The pathways,
 		the skills, the levels, the requirements, the languages of
 		the activities and the resources are Python structures, translated with
-		gettext.
+		gettext. Their relations are written nested or redundant: lists of identifiers held directly, as
+		the activities of a module, the activity of each step of a pathway, or the difficulty levels of an
+		activity; labels repeated, as the languages of an activity.
 		</p>
 
 		<p>
 		<b>The data that the user, or the use of the application, changes is kept in JSON
-		files:</b> <code>accounts.json</code> for the accounts — nickname, password, dates —
+		files</b>, in the hidden folder of spli:cs, which it creates in the home directory at
+		its first launch:
+		<code>accounts.json</code> for the accounts — nickname, password, dates —
 		and <code>user_&lt;pseudo&gt;.json</code> for the data of one user — preferences,
-		activities carried out, consent. The relations are written nested or redundant:
-		lists of identifiers held directly, as the activities of a module, the activity of each step of a
-		pathway, or the difficulty levels of an activity; labels repeated, as the languages of an activity; sub-objects
-		merged, as
-		the preferences in the data of the user.
+		activities carried out, consent. The relations are written nested: sub-objects
+		merged, as the preferences in the data of the user.
 		</p>
 
 		<p>
 		What a logged-in user entered or modified in an activity is kept, at the exit, in a
 		hidden folder that spli:cs creates at its first launch (T22).
+		</p>
+
+		<p>
+		<b>The temporary data stands in the hidden folder of spli:cs too</b>, never in the
+		folder of the code.
 		</p>
 
 		<p>
@@ -2801,10 +2824,10 @@
 		</p>
 
 		<p>
-		<b>The preferences of a user who is not logged in travel with the page</b>, the
-		learning language among them: the page sends them with each request, and the server
-		sends them back in the page it returns; neither the web browser nor the server keeps
-		them (C6).
+		<b>The setting of the use of a user who is not logged in travels with the page</b>: the
+		language of the application, the learning language and the difficulty level. The page
+		sends them with each request, and the server sends them back in the page it returns;
+		neither the web browser nor the server keeps them (C6, PF27).
 		</p>
 
 		<p>
@@ -2845,31 +2868,30 @@
 		  <tr><td>PF1</td><td>On the local server: take the identifier, and the password when one is given. On the online server: verify that no other account uses the identifier (C2); write the account and its preferences. On the local server: write the account and its preferences</td><td>The account and its preferences: written on both servers, or on neither (R16)</td></tr>
 		  <tr><td>PF2</td><td>Find the account by its identifier, on the local server, or on the online server when the local server does not hold it yet; when it has a password, verify it; when it came from the online server, write it on the local server with all its data; open the session with its last action time; update the last connection date of the account; apply the preferences of the account</td><td>The account that came from the online server: written with all its data, or not written. The session: opened with its last action time, or not opened. A refusal writes nothing</td></tr>
 		  <tr><td>PF3</td><td>Read the account, and show it</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF4</td><td>When the account has a password, verify the old one; write the new one</td><td>The password: replaced, or left as it was</td></tr>
+		  <tr><td>PF4</td><td>When the account has a password, verify the old one against the account held by the online server; write the new one, on the local server, then on the online server</td><td>The password: replaced on both servers, or left as it was</td></tr>
 		  <tr><td>PF5</td><td>Update the last connection date of the account; end the session</td><td>Nothing: no data of the account is deleted (C16)</td></tr>
 		  <tr><td>PF6</td><td>At each action of the user: reset the last action time of the session</td><td>Nothing: one value is written</td></tr>
-		  <tr><td>PF7</td><td>Change the value; for a logged-in user, write it in the preferences, or in the account for the consent; for a user who is not logged in, send it back in the page (C6)</td><td>One preference: changed, or left as it was</td></tr>
-		  <tr><td>PF8</td><td>Load the pathway chosen, with its activities; write it in the session (R24)</td><td>The pathway followed: written in the session, or left as it was</td></tr>
+		  <tr><td>PF7</td><td>Change the value; write it in the preferences, or in the account for the consent</td><td>One preference: changed, or left as it was</td></tr>
+		  <tr><td>PF8</td><td>Load the pathway chosen, with its activities; write it in the preferences (R24)</td><td>The pathway followed: written in the preferences, or left as it was</td></tr>
 		  <tr><td>PF9</td><td>Read the pathways and the activities carried out by the account; analyze them; propose a pathway to resume or to continue, or an activity to start, with the choice that its step names in a pathway [322.5]</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF10</td><td>Show the activity with its skills, its instruction or its rules, and its difficulty levels; in a pathway, with the choice that its step names [322.5]. For a logged-in user who allowed anonymous data collection: create the activity carried out, with its date, with the language in which it is carried out, and with the step of the pathway at which it is started</td><td>The activity carried out: created whole, or not created</td></tr>
+		  <tr><td>PF10</td><td>Read the learning language and the default difficulty level of the preferences, or the setting of the use that travels with the page; show the activity with its skills, its instruction or its rules, and its difficulty levels; in a pathway, with the choice that its step names [322.5]. For a logged-in user who allowed anonymous data collection: create the activity carried out, with its date, with the language in which it is carried out, and with the step of the pathway at which it is started</td><td>The activity carried out: created whole, or not created</td></tr>
 		  <tr><td>PF11</td><td>Evaluate what the user did; for a logged-in user who allowed anonymous data collection, set the score of the activity carried out, and the difficulty level at which it was carried out, when there is one (R26); show the score as the preferences say</td><td>The score and the difficulty level: set on the activity carried out, or not set</td></tr>
 		  <tr><td>PF12</td><td>Read the activities carried out by the account, keep those the filters select, and show them</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF13</td><td>Read the preferences, and the languages A5 supports; show them</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF14</td><td>Load the content of the resource, from the application, or online when it is not provided with it; show it</td><td>Nothing: nothing is written</td></tr>
+		  <tr><td>PF14</td><td>Show the correction or the solution of the activity, as the open question of how an activity is built will say</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF15</td><td>When the period of inactivity of the session has elapsed without action: end the session; send a reminder when the user enabled it</td><td>Nothing: no data of the account is deleted</td></tr>
-		  <tr><td>PF16</td><td>Tell the user that the deletion is irreversible; take the password, or the confirmation for an account without one; delete the activities carried out, the sessions, the preferences and the account; on the local server, then on the online server</td><td>The deletion: all the data of the account, or none (C14)</td></tr>
-		  <tr><td>PF17</td><td>Tell the user that the deletion is irreversible; take the confirmation; delete all the activities carried out by the account, and keep the account; on the local server, then on the online server</td><td>The erasure: the whole history, or none (C14)</td></tr>
-		  <tr><td>PF18</td><td>Take the confirmation; delete the activities carried out in that pathway, and those only (C15); on the local server, then on the online server</td><td>The deletion: the whole history of that pathway, or none (C14, C15)</td></tr>
-		  <tr><td>PF19</td><td>On the online server: find the accounts whose last connection date, or creation date when they have never logged in, is older than the duration to be defined [235]; delete each of them with all its data. On each local server that holds one of them, at its next synchronization: delete it with all its data, unless it was used there after its deletion (C18)</td><td>The deletion of one account: all its data, or none. Not the set of the inactive accounts: each account is one unit</td></tr>
+		  <tr><td>PF16</td><td>Tell the user that the deletion is irreversible; take the password, or the confirmation for an account without one; delete the activities carried out, the sessions, the preferences and the account; on the local server, then on the online server</td><td>The deletion: all the data of the account, or none [234.2]</td></tr>
+		  <tr><td>PF17</td><td>Tell the user that the deletion is irreversible; take the confirmation; delete all the activities carried out by the account, and keep the account; on the local server, then on the online server</td><td>The erasure: the whole history, or none [234.3]</td></tr>
+		  <tr><td>PF18</td><td>Take the confirmation; delete the activities carried out in that pathway, and those only (C15); on the local server, then on the online server</td><td>The deletion: the whole history of that pathway, or none [322.2], C15</td></tr>
+		  <tr><td>PF19</td><td>On the online server: find the accounts whose last connection date, or creation date when they have never logged in, is older than the duration to be defined [235]; delete each of them with all its data</td><td>The deletion of one account: all its data, or none. Not the set of the inactive accounts: each account is one unit</td></tr>
 		  <tr><td>PF20</td><td>Outside the interface: read the activities carried out by the accounts that allowed anonymous data collection; compute the statistics; show no individual account (C17)</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF21</td><td>Read the activities of the module, and show them as the list from which one is started</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF22</td><td>For a logged-in user, at the exit, keep what they entered or modified in the activity, on the local server only [232.2]; show the navigation again</td><td>What the user entered in the activity: kept at the exit, on the local server only; what T10 and T11 wrote stays as they wrote it</td></tr>
+		  <tr><td>PF22</td><td>For a logged-in user, at the exit, keep what they entered or modified in the activity, on the local server only [232.2]; show the home page</td><td>What the user entered in the activity: kept at the exit, on the local server only; what T10 and T11 wrote stays as they wrote it</td></tr>
 		  <tr><td>PF23</td><td>Read the activities of the Exploration module that suit the difficulty level chosen and work in the language chosen, and show them</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF24</td><td>Read the requirements of the pathway: for each skill, its minimum and its maximum level; show them</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF25</td><td>Take what the user does in the activity, which travels with the page at each exchange: the server keeps nothing between two exchanges; when the activity needs them, ask A5 for the tokens, the pronunciations, the coding sequence, the Cued Speech rules and the pronunciation dictionary of the language, or the video of the face with the hand placed; when the activity has a video to convert, send it to A6; show the activity</td><td>Nothing: what the user entered in the activity travels with the page</td></tr>
-		  <tr><td>PF26</td><td>On the local server: rank the data to send by criticality [708]; when the user sends data and the connection allows it, send them; receive the answers of the online server, among them the accounts deleted by PF19; resolve a conflict by keeping the most recent data (C18); log the attempt; show the status of the synchronization (C19)</td><td>The sending of one piece of data: acknowledged by the online server, or left pending and tried again (C19)</td></tr>
-		  <tr><td>PF27</td><td>Take what A5 answered: the tokens, the pronunciations, the coding sequence, the Cued Speech rules and the pronunciation dictionary of the language, or the video of the face with the hand placed; show it in the activity</td><td>Nothing: nothing is written</td></tr>
-		  <tr><td>PF28</td><td>Take the converted video; show it in the activity</td><td>Nothing: nothing is written</td></tr>
+		  <tr><td>PF25</td><td>Take what the user does in the activity, which travels with the page at each exchange: the server keeps nothing between two exchanges; show the activity</td><td>Nothing: what the user entered in the activity travels with the page</td></tr>
+		  <tr><td>PF26</td><td>On the local server: rank the data to send by criticality [708]; when the user sends data, and at the next session when data is pending, and when the connection allows it, send them; receive the answers of the online server, among them the accounts deleted by PF19, and delete each of them with all its data, unless it was used there after its deletion (C18); resolve a conflict by keeping the most recent data (C18); log the attempt; show the status of the synchronization (C19)</td><td>The sending of one piece of data: acknowledged by the online server, or left pending and tried again (C19)</td></tr>
+		  <tr><td>PF27</td><td>Take the language of the application, the learning language or the difficulty level of the use; send it back in the page, which carries it with each request (C6)</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF29</td><td>Read the pathways of the learning language, and the activities carried out by the account at the steps of each (R21); show them</td><td>Nothing: nothing is written</td></tr>
 		</tbody>
 		</table>
@@ -2910,17 +2932,16 @@
 			<tr><td><code>src/history/</code></td><td>The domain History: the activities carried out, and the statistics [330]</td></tr>
 			<tr><td><code>src/pathways/</code></td><td>The domain Pathways: the pathways, and the suggestions [322]</td></tr>
 			<tr><td><code>src/utils/</code></td><td>The utilities, as in sppas</td></tr>
-			<tr><td><code>modules/</code></td><td>The interface: the home page, one page per module, the pages of the activities, the HTML nodes</td></tr>
+			<tr><td><code>modules/</code></td><td>The interface: the home page, the other pages, one page per module, the pages of the activities, the HTML nodes</td></tr>
 			<tr><td><code>modules/app_home/</code></td><td>The home page</td></tr>
+			<tr><td><code>modules/pages/</code></td><td>The other pages: the login page, the pathways page, the history page, the account page, the preferences page, and the About, legal notice and licenses pages</td></tr>
 			<tr><td><code>modules/discovery/</code>, <code>modules/exploration/</code>, <code>modules/recreation/</code>, <code>modules/curiosity/</code></td><td>One <code>app_*</code> package per activity of the module</td></tr>
 			<tr><td><code>statics/</code></td><td>The statics of the client: the CSS, the JavaScript, the logos and the images</td></tr>
 			<tr><td><code>whakerexa/</code></td><td>Whakerexa, which styles the client, and provides the color scheme and the contrast (RO2, C21)</td></tr>
 			<tr><td><code>core/</code></td><td>All the settings of spli:cs, among them the locale</td></tr>
 			<tr><td><code>bin/</code></td><td>The command-line entry points: the program that starts spli:cs, and the computation of the statistics by the administrator (T20, RO4)</td></tr>
 			<tr><td><code>etc/</code></td><td>The configuration files</td></tr>
-			<tr><td><code>resources/</code></td><td>The resources of sppas that the Cued Speech annotation needs: a configuration file per language, and the pictures and the coordinates of the hands. They are provided with spli:cs. sppas finds them in <code>$SPPAS/resources</code>, because spli:cs defines <code>$SPPAS</code></td></tr>
-			<tr><td><code>users/</code></td><td>The accounts, the preferences, the sessions and the progression</td></tr>
-			<tr><td><code>tmp/</code></td><td>The temporary data</td></tr>
+			<tr><td><code>resources/</code></td><td>The resources that the activities use, provided with spli:cs: for example, the file of the Cued Speech rules of a language, which Phonemi:cs uses, or what the automatic coding needs, which TextCueS, ListCueS and TwinCueS use. sppas finds them in <code>$SPPAS/resources</code>, because spli:cs defines <code>$SPPAS</code></td></tr>
 		</tbody>
 		</table>
 
@@ -2937,10 +2958,25 @@
 		</p>
 
 		<p>
-		<b>spli:cs uses sppas</b> for the languages, the tokens, the pronunciations and the
-		coding (A5), and for the Feedback page that swapp provides, ready to use (RO1). It
+		<b>spli:cs uses sppas</b> for the languages (A5), and for the Feedback page that swapp
+		provides, ready to use (RO1). It
 		never reaches into an application of swapp.
 		</p>
+
+		<p>The implementation model is written in UML. In Python, INTEGER is an
+		<code>int</code>; VARCHAR, TEXT, CHAR and ENUM are a <code>str</code>, an ENUM among
+		its values; BOOLEAN is a <code>bool</code>; DATE is a <code>datetime.date</code>, and
+		TIMESTAMP a <code>datetime.datetime</code>. An attribute that may be empty is
+		<code>None</code> when it is. A protected operation is named with <code>_</code>. The
+		fixed knowledge is Python structures. A class of the stereotype «utility» is a module of
+		its package, whose public functions are its operations; what only the module uses is
+		private to it. The parameters of PBKDF2 are private constants of the module of
+		<code>PasswordHash</code>.</p>
+
+		<p>In the code, a class refers to another by its identifier: a module holds the list of
+		the identifiers of its activities; a pathway holds its steps, in their rank, each with the
+		identifier of its activity and its choice (R3, R27) [322.5]; an activity holds the labels of
+		its languages and the identifiers of its difficulty levels (1.12).</p>
 
 	</section>
 
@@ -2955,25 +2991,34 @@
 			<li><strong>Model</strong>: the API of spli:cs, in <code>src/</code>. It holds
 			the fixed knowledge of the application and the data of the accounts, and performs
 			the treatments. It is the only one which reads and writes the files of
-			<code>users/</code>, which calls the API of SPPAS and the video converter, and which
+			the hidden folder of spli:cs, which calls the API of SPPAS, and which
 		calls the online server.</li>
-			<li><strong>Controller</strong>: one per page. It identifies the task requested,
+			<li><strong>Controller</strong>: one per dynamic page; a static page has none. It identifies
+			the task requested,
 			checks its preconditions, calls the model, and prepares the data for
 			display.</li>
 			<li><strong>View</strong>: one per page. It renders the state, collects the
 			decisions, triggers the events. No business logic.</li>
 		</ul>
 
+		<p><b>A page is static when its content, <code>body &gt; main</code>, needs no controller of
+		its own</b>: it runs no procedure. The About page, with the useful links, the legal notice page
+		and the licenses page are static [110] to [130]. A page is dynamic when its content needs a
+		controller of its own, because it runs a procedure (1.11): the login page, the home page, the
+		page of a module, the page of an activity, the preferences page, the account page, the history
+		page and the pathways page. The rest of every page, static or dynamic, comes from the main view
+		of spli:cs. The feedback page is that of swapp (RO1).</p>
+
 		<p>What receives a request is not the controller. Each page is reached by its
 		name, and has its own response: the WhakerPy response handles the URL, receives the
-		GET or POST and the events it carries, instantiates the view and the controller of
-		its page, calls the controller once for that request, and bakes the returned tree.
-		The tree is built with the nodes of the view, and adapted to the session and to the
-		preferences of the user. The controller is called; it does not listen.</p>
+		GET or POST and the events it carries, instantiates the view of
+		its page and, for a dynamic page, its controller, calls the controller once for that request, and bakes the returned tree.
+		The tree is built with the nodes of the view, and adapted to the session, and to the
+		preferences of the account or to the setting of the use (C6). The controller is called; it does not listen.</p>
 
 		<p>The task to run is carried by the request, as an event. Each action of the user
 		sends a request, and the server builds the page again from it (1.7). spli:cs has
-		one controller per page, and the name of the page says which one is called: nothing
+		one controller per dynamic page, and the name of the page says which one is called: nothing
 		dispatches.</p>
 
 		<h5>Model</h5>
@@ -2989,9 +3034,9 @@
 
 		<p>The fixed knowledge — the modules, the activities, the pathways,
 		the skills, the levels, the requirements and the resources — stands in
-		Python structures, translated with gettext (1.12): the sub-models read it, and never
+		the code, translated with gettext (1.12): the sub-models read it, and never
 		write it. The data that the user, or the use of the application, changes stands in
-		the JSON files of <code>users/</code>: <code>ModelAccounts</code> reads and writes
+		the JSON files of the hidden folder of spli:cs: <code>ModelAccounts</code> reads and writes
 		<code>accounts.json</code> and, in <code>user_&lt;pseudo&gt;.json</code>, the
 		preferences and the consent; <code>ModelHistory</code> reads and writes, in
 		<code>user_&lt;pseudo&gt;.json</code>, the activities carried out;
@@ -3008,8 +3053,9 @@
 		what the local server cannot decide alone — PF1, PF2, PF4 and PF16 to PF18 — and for
 		what it sends — PF26 (1.13). <code>Synchronization</code> performs PF26: it ranks
 		the data to send [708], sends them through <code>OnlineServer</code>, resolves a
-		conflict by keeping the most recent data (C18), logs the attempt [707], and gives
-		the status of the synchronization (C19).</p>
+		conflict by keeping the most recent data (C18), logs the attempt [707], deletes each
+		account that PF19 deleted, unless it was used there since (C18), and gives the status of the
+		synchronization (C19).</p>
 
 		<h5>Controller</h5>
 
@@ -3020,12 +3066,13 @@
 		nothing (C1): what the page carries from one request to the next, it carries in its
 		fields.</p>
 
-		<p>What every page does stands in one class, <code>MainController</code>, which
-		the controller of each page extends: what is shared goes up (1.14). At each request,
+		<p>What every dynamic page does stands in one class, <code>MainController</code>, which
+		the controller of each dynamic page extends: what is shared goes up (1.14). At each request,
 		it finds the session from the address; it ends it when the period of inactivity has
 		elapsed since its last action time (PF15), and resets its last action time otherwise (PF6). It
-		takes the preferences in effect: those of the account for a logged-in user, those
-		the page transmits otherwise (C6). It refuses to a user who is not logged in what is
+		takes the preferences of the account for a logged-in user, the setting of the use that the
+		page transmits otherwise (C6, PF27). In the installed version, it gives the page the status of
+		the synchronization (C19). It refuses to a user who is not logged in what is
 		offered to a logged-in user only (C8). It is the only one which reads the
 		configuration: the period of inactivity, set in the configuration of the web server
 		[232.3]. The model reads no configuration, and the view decides nothing.</p>
@@ -3035,41 +3082,44 @@
 		  <tr><th scope="col">Controller</th><th scope="col">Page</th><th scope="col">Procedures</th><th scope="col">Preconditions</th><th scope="col">Version</th></tr>
 		</thead>
 		<tbody>
-		  <tr><td><code>HomeController</code></td><td>the home page</td><td>PF1, PF2, in the installed version</td><td>none; a refusal is said (T02)</td><td>both</td></tr>
+		  <tr><td><code>LoginController</code></td><td>the login page</td><td>PF1, PF2</td><td>none; a refusal is said (T01, T02)</td><td>installed</td></tr>
+		  <tr><td><code>HomeController</code></td><td>the home page</td><td>PF9, for a logged-in user</td><td>PF9: a logged-in user (C8)</td><td>both</td></tr>
 		  <tr><td><code>ModuleController</code></td><td>the page of a module</td><td>PF21; PF23, on the page of Exploration [504]</td><td>none [211]</td><td>both</td></tr>
-		  <tr><td><code>ActivityController</code></td><td>the page of an activity</td><td>PF10, PF25, PF27, PF28, PF11, PF14, PF22</td><td>PF25, PF27, PF28, PF11 and PF22: the activity was started (T10)</td><td>both</td></tr>
-		  <tr><td><code>PreferencesController</code></td><td>the preferences page</td><td>PF13, PF7</td><td>the consent and the reminders: a logged-in user [166], [167]</td><td>both</td></tr>
-		  <tr><td><code>AccountController</code></td><td>the account page</td><td>PF3, PF4, PF5, PF16, PF17</td><td>a logged-in user (C8); PF16 and PF17: the password, or the confirmation (C14)</td><td>installed</td></tr>
+		  <tr><td><code>ActivityController</code></td><td>the page of an activity</td><td>PF10, PF25, PF11, PF14, PF22</td><td>PF25, PF11 and PF22: the activity was started (T10)</td><td>both</td></tr>
+		  <tr><td><code>PreferencesController</code></td><td>the preferences page</td><td>PF13, PF7, for a logged-in user; PF27, for a user who is not logged in</td><td>PF13 and PF7: a logged-in user [161]; PF27: a user who is not logged in</td><td>both</td></tr>
+		  <tr><td><code>AccountController</code></td><td>the account page</td><td>PF3, PF4, PF5, PF16, PF17</td><td>a logged-in user (T03, C27); PF16 and PF17: the password, or the confirmation (C14)</td><td>installed</td></tr>
 		  <tr><td><code>HistoryController</code></td><td>the history page</td><td>PF12</td><td>a logged-in user (C8)</td><td>installed</td></tr>
-		  <tr><td><code>PathwaysController</code></td><td>the pathways page</td><td>PF29, PF8, PF9, PF18, PF24</td><td>a logged-in user (C8); PF18: the confirmation (C14)</td><td>installed</td></tr>
+		  <tr><td><code>PathwaysController</code></td><td>the pathways page</td><td>PF29, PF8, PF18, PF24</td><td>a logged-in user (C8); PF18: the confirmation (C14)</td><td>installed</td></tr>
 		</tbody>
 		</table>
 
 		<p>Where a precondition is not satisfied, the controller runs no treatment and
-		states which decision is missing. The home page exists in both versions, and offers
-		PF1 and PF2 in the installed version only (1.11).</p>
+		states which decision is missing. The login page exists in the installed version only, and
+		offers PF1 and PF2 (1.11).</p>
 
 		<p>PF6, PF15, PF19, PF20 and PF26 are tasks of no page. PF6 and PF15 are run by
 		<code>MainController</code>, at each request of a logged-in user, before the task.
 		PF19 runs on the online server, and PF20 is run by the administrator, from
 		<code>bin/</code> (RO4). PF26 is run by <code>Synchronization</code>,
-		each time the local server receives a POST [701]. PF27 and PF28 are run by
-		<code>ActivityController</code>, in the request of PF25, in which A5 and A6 answer.</p>
+		each time the local server receives a POST, and at the next session when data is pending
+		[701].</p>
 
-		<p>The controller of each page is implemented by one class, exposing one entry
+		<p>The controller of each dynamic page is implemented by one class, exposing one entry
 		point, <code>handle(request_data)</code>, which it holds from
 		<code>MainController</code>.</p>
 
 		<h5>Views</h5>
 
 		<p>The WhakerPy response builds the whole HTML tree, and the structural elements
-		common to the application — head, header, nav, footer — are factored there. The views
+		common to the application — head, header, nav, footer — are built by the main view of
+		spli:cs, which the view of each page extends. The status of the
+		synchronization is shown with them, on every page of the installed version (C19). The views
 		build only the content of
 		<code>body &gt; main</code>, and of <code>body &gt; script</code> where support
 		scripts are required. They create no structural element, handle no navigation, take
 		no functional decision and perform no linguistic treatment.</p>
 
-		<p>Each page has one view, which builds it from what its controller transmits, with
+		<p>Each page has one view, which builds it, for a dynamic page from what its controller transmits, with
 		the nodes of the interface. A node is a block of interface, a subclass of
 		<code>HTMLNode</code>; a node that several pages show goes up, in <code>modules/</code>
 		(1.14). The page of an activity is built by <code>ActivityView</code>, which the
@@ -3084,8 +3134,8 @@
 		<p>The view carries the cross-cutting requirements: contrast, legibility, text
 		alternatives to any graphical encoding, keyboard and screen-reader operation,
 		consistent terminology between the interface and the concepts of the model, explicit
-		messages at every decision point (C24). An irreversible deletion is announced before
-		it is confirmed (C14).</p>
+		messages at every decision point (C24, C29). The deletion of the account and the erasure of the
+		history are announced as irreversible before they are confirmed (C14).</p>
 
 	</section>
 
@@ -3098,60 +3148,64 @@
 
 		<p><code>/</code> marks what is derived and held by nobody.</p>
 
+		<p>In the diagrams, <code>-</code> marks what is private, <code>+</code> what is public,
+		and <code>#</code> what is protected: what a class and the classes that extend it call.
+		In the tables, an operation is public unless it is marked <code>#</code>.</p>
+
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Tables</th><th scope="col">Treatments</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
 		<tbody>
-		  <tr><td><code>ModelAccounts</code></td><td><code>src/accounts/</code></td><td>ACCOUNT, PREFERENCES, SESSION</td><td>T01 to T08, T13, T15, T16, T19</td><td>&mdash;</td><td>create(identifier, password), log_in(identifier, password), account_of(session), change_password(account, old, new), log_out(session), reset(session), set_preference(account, preference, value), follow(session, pathway), expire(session), delete(account, password), delete_inactive(duration)</td></tr>
-		  <tr><td><code>ModelActivities</code></td><td><code>src/activities/</code></td><td>MODULE, ACTIVITY, SKILL, LEVEL, ACTIVITY REQUIREMENT, ACTIVITY LEVEL, ACTIVITY LANGUAGE; LANGUAGE, read</td><td>T10, T11, T21 to T23, T25, T27, T28</td><td>&mdash;</td><td>activities_of(module), filter(level, language), activity(activity), languages(), carry_out(activity, what the user does), evaluate(activity, what the user did), leave(account, activity, what the user entered)</td></tr>
-		  <tr><td><code>ModelTeaching</code></td><td><code>src/teaching/</code></td><td>RESOURCE, ACTIVITY RESOURCE</td><td>T14</td><td>&mdash;</td><td>resources_of(activity), content_of(resource)</td></tr>
-		  <tr><td><code>ModelHistory</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T09 to T12, T16 to T19, T29</td><td>&mdash;</td><td>record(account, activity, pathway, rank, language), complete(activity carried out, score, level), history_of(account, filters), carried_out_in(account, pathway), erase(account), erase_pathway(account, pathway)</td></tr>
+		  <tr><td><code>ModelAccounts</code></td><td><code>src/accounts/</code></td><td>ACCOUNT, PREFERENCES, SESSION</td><td>T01 to T08, T13, T15 to T17, T19</td><td>&mdash;</td><td>create(identifier, password), log_in(identifier, password), account_of(session), change_password(account, old, new), log_out(session), reset(session), set_preference(account, preference, value), follow(account, pathway), expire(session), delete(account, password), erase_history(account), delete_inactive(duration), apply_online_deletion(account)</td></tr>
+		  <tr><td><code>ModelActivities</code></td><td><code>src/activities/</code></td><td>MODULE, ACTIVITY, SKILL, LEVEL, ACTIVITY REQUIREMENT, ACTIVITY LEVEL, ACTIVITY LANGUAGE; LANGUAGE, read</td><td>T10, T11, T21 to T23, T25, T27</td><td>&mdash;</td><td>activities_of(module), filter(level, language), activity(activity), languages(), carry_out(activity, what the user does), evaluate(activity, what the user did), leave(account, activity, what the user entered)</td></tr>
+		  <tr><td><code>ModelTeaching</code></td><td><code>src/teaching/</code></td><td>RESOURCE, ACTIVITY RESOURCE</td><td>T10, T14</td><td>&mdash;</td><td>resources_of(activity), content_of(resource)</td></tr>
+		  <tr><td><code>ModelHistory</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T09 to T12, T16 to T19, T29</td><td>&mdash;</td><td>record(account, activity, pathway step, language), complete(activity carried out, score, level), history_of(account, filters), carried_out_in(account, pathway), erase(account), erase_pathway(account, pathway)</td></tr>
 		  <tr><td><code>ModelStatistics</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT, ACCOUNT</td><td>T20</td><td>&mdash;</td><td>compute()</td></tr>
-		  <tr><td><code>ModelPathways</code></td><td><code>src/pathways/</code></td><td>PATHWAY, PATHWAY STEP, PATHWAY REQUIREMENT</td><td>T08, T09, T24, T29</td><td>&mdash;</td><td>pathways_of(language), pathway(pathway), suggest(account)</td></tr>
+		  <tr><td><code>ModelPathways</code></td><td><code>src/pathways/</code></td><td>PATHWAY, PATHWAY STEP, PATHWAY REQUIREMENT</td><td>T08, T09, T18, T24, T29</td><td>&mdash;</td><td>pathways_of(language), pathway(pathway), suggest(account), delete_history(account, pathway)</td></tr>
 		  <tr><td><code>OnlineServer</code></td><td>&mdash;</td><td>ACCOUNT, PREFERENCES, ACTIVITY CARRIED OUT, as the online server holds them</td><td>PF1, PF2, PF4, PF16 to PF18, PF26</td><td>&mdash;</td><td>is_free(identifier), add(account), account_of(identifier), matches(account, password), set_password(account, password), delete(account), erase(account), erase_pathway(account, pathway), send(data)</td></tr>
 		  <tr><td><code>Synchronization</code></td><td>&mdash;</td><td>ACCOUNT, PREFERENCES, SESSION, ACTIVITY CARRIED OUT, as the local server holds them</td><td>PF26</td><td>pending, status</td><td>synchronize()</td></tr>
 		  <tr><td><code>Module</code></td><td><code>src/activities/</code></td><td>MODULE</td><td>T21</td><td>module, name, description, activities</td><td>&mdash;</td></tr>
-		  <tr><td><code>Activity</code></td><td><code>src/activities/</code></td><td>ACTIVITY, ACTIVITY LEVEL, ACTIVITY LANGUAGE, ACTIVITY RESOURCE</td><td>T10, T14, T21, T23, T25</td><td>activity, name, description, content, module, levels, languages, requirements, resources</td><td>works_in(language)</td></tr>
+		  <tr><td><code>Activity</code></td><td><code>src/activities/</code></td><td>ACTIVITY, ACTIVITY LEVEL, ACTIVITY LANGUAGE, ACTIVITY RESOURCE, ACTIVITY REQUIREMENT</td><td>T10, T14, T21, T23, T25</td><td>activity, name, description, content, module, levels, languages, requirements, resources</td><td>works_in(language)</td></tr>
 		  <tr><td><code>ActivityRequirement</code></td><td><code>src/activities/</code></td><td>ACTIVITY REQUIREMENT</td><td>T10</td><td>skill, minimum level</td><td>&mdash;</td></tr>
 		  <tr><td><code>Skill</code></td><td><code>src/activities/</code></td><td>SKILL</td><td>T10, T12, T24</td><td>skill, label, description</td><td>&mdash;</td></tr>
 		  <tr><td><code>Level</code></td><td><code>src/activities/</code></td><td>LEVEL</td><td>T07, T10 to T12, T23, T24</td><td>level, label</td><td>&mdash;</td></tr>
 		  <tr><td><code>ActivityRules</code></td><td><code>src/activities/</code></td><td>&mdash;</td><td>T11</td><td>&mdash;</td><td>evaluate(what the user did)</td></tr>
-		  <tr><td><code>Pathway</code></td><td><code>src/pathways/</code></td><td>PATHWAY, PATHWAY STEP</td><td>T08, T09, T18, T24, T29</td><td>pathway, title, description, language, level, steps, requirements</td><td>&mdash;</td></tr>
+		  <tr><td><code>Pathway</code></td><td><code>src/pathways/</code></td><td>PATHWAY, PATHWAY STEP, PATHWAY REQUIREMENT</td><td>T08, T09, T18, T24, T29</td><td>pathway, title, description, language, level, steps, requirements</td><td>&mdash;</td></tr>
 		  <tr><td><code>PathwayRequirement</code></td><td><code>src/pathways/</code></td><td>PATHWAY REQUIREMENT</td><td>T24</td><td>skill, minimum level, maximum level</td><td>&mdash;</td></tr>
 		  <tr><td><code>PathwayStep</code></td><td><code>src/pathways/</code></td><td>PATHWAY STEP</td><td>T08, T09, T10, T29</td><td>rank, activity, choice</td><td>&mdash;</td></tr>
-		  <tr><td><code>Resource</code></td><td><code>src/teaching/</code></td><td>RESOURCE</td><td>T14</td><td>resource, title, content</td><td>&mdash;</td></tr>
-		  <tr><td><code>Account</code></td><td><code>src/accounts/</code></td><td>ACCOUNT</td><td>T01 to T05, T07, T16, T19</td><td>account, identifier, password, creation date, last connection date, consent, preferences</td><td>has_password(), matches(password), set_password(password), set_last_connection_date(date), set_consent(consent)</td></tr>
-		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07, T13</td><td>learning language, language of the application, score display, default level, reminders</td><td>set(preference, value)</td></tr>
-		  <tr><td><code>Session</code></td><td><code>src/accounts/</code></td><td>SESSION</td><td>T02, T05, T06, T08, T15</td><td>session, account, last action time, pathway, /expiry</td><td>reset(), is_expired(period), follow(pathway)</td></tr>
-		  <tr><td><code>ActivityCarriedOut</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T10 to T12, T16 to T20</td><td>activity carried out, account, activity, pathway, rank, language, level, date, score</td><td>complete(score, level)</td></tr>
-		  <tr><td>none</td><td>&mdash;</td><td>LANGUAGE</td><td>T07, T08, T13, T23, T29</td><td colspan="2">Read from the API of SPPAS when it is needed, and held by nobody (A5)</td></tr>
+		  <tr><td><code>Resource</code></td><td><code>src/teaching/</code></td><td>RESOURCE</td><td>T10, T14</td><td>resource, title, content</td><td>&mdash;</td></tr>
+		  <tr><td><code>Account</code></td><td><code>src/accounts/</code></td><td>ACCOUNT</td><td>T01 to T05, T07, T10, T11, T16, T19, T20</td><td>account, identifier, password, creation date, last connection date, consent, preferences</td><td>has_password(), matches(password), set_password(password), set_last_connection_date(date), set_consent(consent), get_preference(preference), set_preference(preference, value)</td></tr>
+		  <tr><td><code>PasswordHash</code></td><td><code>src/accounts/</code></td><td>ACCOUNT, its password</td><td>T01, T02, T04, T16</td><td>salt, digest</td><td>matches(password)</td></tr>
+		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07 to T11, T13, T15, T16, T19, T29</td><td>preferences, learning language, language of the application, score display, default level, reminders, pathway</td><td>get(preference), set(preference, value)</td></tr>
+		  <tr><td><code>Session</code></td><td><code>src/accounts/</code></td><td>SESSION</td><td>T02, T05, T06, T15, T16, T19</td><td>session, account, last action time, /expiry</td><td>reset(), is_expired(period)</td></tr>
+		  <tr><td><code>ActivityCarriedOut</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T09 to T12, T16 to T20, T29</td><td>activity carried out, account, activity, pathway step, language, level, date, score</td><td>complete(score, level)</td></tr>
+		  <tr><td>none</td><td>&mdash;</td><td>LANGUAGE</td><td>T07, T08, T13, T23, T27, T29</td><td colspan="2">Read from the API of SPPAS when it is needed, and held by nobody (A5)</td></tr>
 		</tbody>
 		</table>
 
+		<p><code>ModelAccounts</code>, <code>ModelActivities</code>, <code>ModelTeaching</code>,
+		<code>ModelHistory</code>, <code>ModelStatistics</code> and <code>ModelPathways</code> hold no
+		state: they are classes of the stereotype «utility», which have no instance.</p>
+
 		<p><code>Module</code>, <code>Activity</code>, <code>Pathway</code>, <code>Skill</code>,
 		<code>Level</code>, <code>Resource</code>, <code>PathwayStep</code> and the two
-		requirements are the fixed knowledge of the application: Python structures, read and
-		never written. A module holds the list of the identifiers of its activities; a pathway
-		holds its steps, in their rank, each with the identifier of its activity and its choice
-		(R3, R27) [322.5]; an activity holds the labels of its languages and the identifiers of its difficulty
-		levels (1.12).</p>
+		requirements are the fixed knowledge of the application: held in the code, read and
+		never written.</p>
 
 		<p><code>Account</code>, <code>Preferences</code>, <code>Session</code> and
 		<code>ActivityCarriedOut</code> are the data of the accounts, written on the local
 		server first, then synchronized with the online server (RO3).
 		<code>Preferences</code> is held by <code>Account</code>: an account has one set of
-		preferences, and no more (R16). The preferences of a user who is not logged in are
-		a <code>Preferences</code> too, carried by the page in <code>Record</code>, and
-		held by nobody (C6).</p>
+		preferences, and no more (R16). A user who is not logged in has no preferences [161]: the setting of the use travels
+		with the page (C6, PF27), and is no class of the model.</p>
 
-		<p><code>Session</code> holds the pathway followed, and not the preferences: the
-		preferences belong to the account [222.5], and the pathway followed to the session
-		(R24). Its expiry is derived — its last action time, plus the period of inactivity — and
-		held by nobody [232.3].</p>
+		<p><code>Preferences</code> holds the pathway followed, empty until one is selected (R24)
+		[164]. The expiry of a session is derived — its last action time, plus the period of
+		inactivity — and held by nobody [232.3].</p>
 
 		<p>An <code>ActivityCarriedOut</code> is created by T10 with its language (R25), with no
 		score and no level, and its score and its level are set by T11, by <code>complete(score, level)</code>; its
 		level stays empty when the activity was carried out at no difficulty level (R26). Its pathway
-		and its rank are empty when the activity was carried out outside any pathway (R21).</p>
+		step is empty when the activity was carried out outside any pathway (R21).</p>
 
 		<p><code>ActivityRules</code> is what every activity answers to T11: given what the
 		user did, it gives the score, computed as the open question of the MCD will say.
@@ -3161,13 +3215,12 @@
 		<p><code>ModelAccounts.delete()</code> and <code>delete_inactive()</code> delete an
 		account with all its data: they ask <code>ModelHistory</code> to erase its
 		activities carried out, and the deletion is all the data of the account, or none
-		(C14, 1.13). <code>ModelHistory.record()</code> records nothing for a user who is not
+		(1.13). <code>ModelHistory.record()</code> records nothing for a user who is not
 		logged in, or who did not allow anonymous data collection (C7), and records an activity at a step of a pathway only if it is the activity of that step (C9).</p>
 
-		<p><b>What sppas already holds is not held again here.</b> The languages, the
-		tokens, the pronunciations and the coding are the API of SPPAS (A5); the conversion
-		of a video into the WebM format is the video converter's (A6), ffmpeg; the Feedback
-		page is swapp's (RO1). What spli:cs adds is the knowledge of its activities and of its
+		<p><b>What sppas already holds is not held again here.</b> The languages
+		are the API of SPPAS (A5); the Feedback page is swapp's (RO1). What spli:cs adds is the
+		knowledge of its activities and of its
 		pathways, and the data of its accounts.</p>
 
 		<blockquote role="region" aria-label="Open question" class="info">
@@ -3178,8 +3231,9 @@
 			shows: the choices of an activity [322.5];</li>
 			<li><code>ActivityRequirement</code>: the weight of a skill in an activity;</li>
 			<li><code>Activity</code> and its content, <code>ActivityRules</code>,
-			<code>ModelActivities.carry_out()</code> and <code>evaluate()</code>, and the
-			level that <code>ModelHistory.complete()</code> sets: how an activity is built;</li>
+			<code>ModelActivities.carry_out()</code> and <code>evaluate()</code>, the
+			level that <code>ModelHistory.complete()</code> sets, and T14 in <code>ModelTeaching</code> and
+			<code>Resource</code>: how an activity is built;</li>
 			<li><code>ModelAccounts.delete_inactive()</code>, and the states of an account on
 			the online server: the deletion of an inactive account [235].</li>
 			</ul>
@@ -3193,66 +3247,76 @@
 			of the online server which answers the local servers (1.18)?</p>
 		</blockquote>
 
+		<blockquote role="region" aria-label="Open question" class="info">
+			<p><b>Open question — the log</b></p>
+			<p>The log [707] is managed as the log of sppas. Do the actions of spli:cs go into the
+			log of sppas?</p>
+		</blockquote>
+
 		<h4>How each class is built</h4>
 
-		<p>Each attribute is private, and read through the function <code>property</code>,
-		as the code style guide asks. The types are those of the tables (1.10): INTEGER is
-		an <code>int</code>; VARCHAR, TEXT, CHAR and ENUM are a <code>str</code>, an ENUM
-		among its values; BOOLEAN is a <code>bool</code>; DATE is a
-		<code>datetime.date</code>, and TIMESTAMP a <code>datetime.datetime</code>. A column
-		that may be empty is <code>None</code> when it is.</p>
+		<p>Each attribute is private. An attribute that a caller reads is read through its get
+		function, unless it is mutable: a mutable attribute is never returned.
+		The types are those of the tables (1.10): INTEGER is
+		an <code>Integer</code>; VARCHAR, TEXT and CHAR are a <code>String</code>; ENUM is an
+		enumeration of its values; BOOLEAN is a <code>Boolean</code>; DATE is a
+		<code>Date</code>, and TIMESTAMP a <code>DateTime</code>. The columns that hold the key of
+		another table are not attributes: together, they are the end of the association toward the
+		class of that table, except for LANGUAGE, which has no class (A5). A column that may be
+		empty, attribute or end, is of multiplicity 0..1, empty when it is.</p>
 
-		<p>The classes of the fixed knowledge receive all their attributes. A class refers
-		to another by its identifier, as a module holds the identifiers of its activities;
-		an activity holds the labels of its languages and the identifiers of its difficulty levels
-		(above).
-		The key of an account, of a session and of an activity carried out is given to its
+		<p>The classes of the fixed knowledge receive all their attributes.
+		The key of an account, of its preferences, of a session and of an activity carried out is given to its
 		constructor by the sub-model that holds its table: an object alone does not know
 		which keys are already taken.</p>
 
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Constructor</th><th scope="col">What the construction sets</th></tr></thead>
 		<tbody>
-			<tr><td><code>Account</code></td><td><code>Account(account, identifier, password)</code></td><td>The password is optional (C3): <code>None</code> when the user gives none, its hash otherwise. The creation date is the current date; the last connection date is <code>None</code> until the first login (T02); the consent is <code>False</code>, since the collection takes place only with the explicit consent of the user (1.3); the preferences are a new <code>Preferences</code> (T01, R16).</td></tr>
-			<tr><td><code>Preferences</code></td><td><code>Preferences()</code></td><td>No account: a user who is not logged in has preferences too (C6). No value is set at its construction: <code>set()</code> sets one preference at a time, and refuses a preference it does not know.</td></tr>
-			<tr><td><code>Session</code></td><td><code>Session(session, account)</code></td><td>A session exists only with an account (R18). Its last action time is the current time [222.4]; its pathway is <code>None</code> until one is selected (R24).</td></tr>
-			<tr><td><code>ActivityCarriedOut</code></td><td><code>ActivityCarriedOut(activity_carried_out, account, activity, pathway, rank, language)</code></td><td>As T10 creates it: the pathway and the rank are <code>None</code> outside any pathway (R21); the date is the current time; the level and the score are <code>None</code> until T11 sets them.</td></tr>
-			<tr><td><code>Module</code></td><td><code>Module(module, name, description, activities)</code></td><td><code>activities</code>: the list of the identifiers of its activities.</td></tr>
-			<tr><td><code>Activity</code></td><td><code>Activity(activity, name, description, content, module, levels, languages, requirements, resources)</code></td><td><code>levels</code>: the list of the identifiers of its difficulty levels; <code>languages</code>: a list of labels; <code>requirements</code>: a list of <code>ActivityRequirement</code>; <code>resources</code>: the list of the identifiers of its resources.</td></tr>
-			<tr><td><code>ActivityRequirement</code></td><td><code>ActivityRequirement(skill, minimum_level)</code></td><td>The identifiers of a skill and of a level.</td></tr>
+			<tr><td><code>Account</code></td><td><code>Account(account, identifier, password, preferences)</code></td><td>The password is optional (C3): empty when the user gives none, its <code>PasswordHash</code> otherwise; <code>Account</code> hashes nothing itself. The creation date is the current date; the last connection date is empty until the first login (T02); the consent is <code>false</code>, since the collection takes place only with the explicit consent of the user (1.3); the preferences are a new <code>Preferences</code>, with the key given (T01, R16).</td></tr>
+			<tr><td><code>PasswordHash</code></td><td><code>PasswordHash(password)</code></td><td>The password as the user entered it, which is never kept: the salt is drawn at random, and the digest is computed by PBKDF2. Only <code>PasswordHash</code> knows PBKDF2, and no caller sees its parameters.</td></tr>
+			<tr><td><code>Preferences</code></td><td><code>Preferences(preferences)</code></td><td>The key is given by <code>ModelAccounts</code>, which holds the table. An account has one, created with it (T01, R16): the values it takes are those of the open question of T01. <code>set()</code> sets one preference at a time, and refuses a preference it does not know.</td></tr>
+			<tr><td><code>Session</code></td><td><code>Session(session, account)</code></td><td>A session exists only with an account (R18). Its last action time is the current time [222.4].</td></tr>
+			<tr><td><code>ActivityCarriedOut</code></td><td><code>ActivityCarriedOut(activity_carried_out, account, activity, pathway_step, language)</code></td><td>As T10 creates it: the pathway step is empty outside any pathway (R21); the date is the current time; the level and the score are empty until T11 sets them.</td></tr>
+			<tr><td><code>Module</code></td><td><code>Module(module, name, description, activities)</code></td><td><code>activities</code>: a list of <code>Activity</code>.</td></tr>
+			<tr><td><code>Activity</code></td><td><code>Activity(activity, name, description, content, module, levels, languages, requirements, resources)</code></td><td><code>levels</code>: a list of <code>Level</code>; <code>languages</code>: a list of labels; <code>requirements</code>: a list of <code>ActivityRequirement</code>; <code>resources</code>: a list of <code>Resource</code>.</td></tr>
+			<tr><td><code>ActivityRequirement</code></td><td><code>ActivityRequirement(skill, minimum_level)</code></td><td>A <code>Skill</code> and a <code>Level</code>.</td></tr>
 			<tr><td><code>Skill</code></td><td><code>Skill(skill, label, description)</code></td><td>&mdash;</td></tr>
 			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The label is one of the five difficulty levels (D21).</td></tr>
 			<tr><td><code>Pathway</code></td><td><code>Pathway(pathway, title, description, language, level, steps, requirements)</code></td><td><code>steps</code>: a list of <code>PathwayStep</code>, in their rank; <code>requirements</code>: a list of <code>PathwayRequirement</code>.</td></tr>
-			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>The identifiers of a skill and of two levels.</td></tr>
+			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>A <code>Skill</code>, a minimum <code>Level</code> and a maximum <code>Level</code>.</td></tr>
 			<tr><td><code>PathwayStep</code></td><td><code>PathwayStep(rank, activity, choice)</code></td><td>The choice follows its open question [322.5].</td></tr>
 			<tr><td><code>Resource</code></td><td><code>Resource(resource, title, content)</code></td><td>&mdash;</td></tr>
 		</tbody>
 		</table>
 
 		<p><code>Account</code> also has the operations that T02, T04, T05 and T07 need:
-		<code>set_password(password)</code>, which keeps its hash;
+		<code>set_password(password)</code>, which receives the <code>PasswordHash</code> of the new
+		password;
 		<code>set_last_connection_date(date)</code>; and <code>set_consent(consent)</code>.
-		<code>matches(password)</code> compares the hash of the password entered with the one kept.</p>
+		It reads and sets its preferences by <code>get_preference(preference)</code> and
+		<code>set_preference(preference, value)</code>, which go to its <code>Preferences</code>: a
+		<code>Preferences</code> is mutable, and never returned (T02, T07, T08, T10, T11, T13, T15).
+		<code>matches(password)</code> asks the <code>PasswordHash</code> kept whether the password
+		entered is the one hashed, and answers <code>false</code> for an account without a password.</p>
+
+		<p>A <code>PasswordHash</code> shows nothing of what it holds: it is not copied, it is not
+		compared with another, and neither its salt nor its digest is read. Its one operation is
+		<code>matches(password)</code>.</p>
 		
-		<p>The constructors of <code>Account</code> and of <code>ActivityCarriedOut</code> are those of
-		the creation (T01, T10). An account, or an activity carried out, read from <code>users/</code> is
+		<p>The constructors of <code>Account</code>, of <code>PasswordHash</code> and of
+		<code>ActivityCarriedOut</code> are those of the creation (T01, T04, T10). An account, or an activity carried out, read from the hidden folder of spli:cs is
 		rebuilt by the sub-model that reads it, with the values kept: the dates, the hash of the password
 		and the consent of an account; the date, the level and the score of an activity carried
 		out.</p>
 
 		<blockquote role="region" aria-label="Open question" class="info">
 			<p><b>Open question — rebuilding an account or an activity carried out</b></p>
-			<p>By which operation does the sub-model that reads <code>users/</code> rebuild an
-			<code>Account</code> or an <code>ActivityCarriedOut</code> with the values kept, since
-			their constructors set the current date, and the constructor of <code>Account</code>
-			hashes the password it receives?</p>
-		</blockquote>
-
-		<blockquote role="region" aria-label="Open question" class="info">
-			<p><b>Open question — the preferences of a new account</b></p>
-			<p>Which values do the preferences of a new account take: the score display and
-			the reminders? The default level is piece of cake; the learning language and
-			the language of the application depend on the languages installed (A5).</p>
+			<p>By which operation does the sub-model that reads the hidden folder of spli:cs rebuild an
+			<code>Account</code>, its <code>PasswordHash</code>, or an <code>ActivityCarriedOut</code>
+			with the values kept, since their constructors set the current date, and the constructor
+			of <code>PasswordHash</code> hashes the password it receives? By which operation is a
+			<code>PasswordHash</code> written in the hidden folder of spli:cs, since nothing of it is read?</p>
 		</blockquote>
 
 		<blockquote role="region" aria-label="Open question" class="info">
@@ -3266,7 +3330,8 @@
 		<table>
 		<thead><tr><th scope="col">Tie</th><th scope="col">Legs</th><th scope="col">What it is</th></tr></thead>
 		<tbody>
-		  <tr><td>holds</td><td><code>Account</code> 0..1 &mdash; 1 <code>Preferences</code></td><td>A composition: R16 is one to one; a <code>Preferences</code> has no account when it is that of a user who is not logged in (C6)</td></tr>
+		  <tr><td>holds</td><td><code>Account</code> 1 &mdash; 1 <code>Preferences</code></td><td>A composition: R16 is one to one</td></tr>
+		  <tr><td>holds</td><td><code>Account</code> 1 &mdash; 0..1 <code>PasswordHash</code></td><td>A composition: the password of an account is kept as its hash, and an account has none when the user gave none (C3)</td></tr>
 		  <tr><td>holds</td><td><code>Activity</code> 1 &mdash; 1..* <code>ActivityRequirement</code>; <code>Pathway</code> 1 &mdash; 1..* <code>PathwayRequirement</code></td><td>A composition: R8 and R11 are aggregations, and a requirement exists only inside what defines it; one per skill (C12)</td></tr>
 		  <tr><td>holds</td><td><code>Pathway</code> 1 &mdash; 1..* <code>PathwayStep</code>, ordered</td><td>A composition: R3 is an aggregation, and a step exists only inside its pathway; each step has its rank in the sequence, and the choice to make [322.5]</td></tr>
 		  <tr><td>refers to</td><td><code>Module</code> 1 &mdash; 1..* <code>Activity</code></td><td>R1</td></tr>
@@ -3274,14 +3339,15 @@
 		  <tr><td>refers to</td><td><code>Activity</code> 0..* &mdash; 1..* <code>Level</code>; <code>Pathway</code> 0..* &mdash; 1 <code>Level</code>; <code>Preferences</code> 0..* &mdash; 1 <code>Level</code></td><td>R6, R7, R17</td></tr>
 		  <tr><td>refers to</td><td><code>ActivityRequirement</code>, <code>PathwayRequirement</code> 0..* &mdash; 1 <code>Skill</code>, and 1 <code>Level</code> for each level they set</td><td>R9, R10, R12 to R14</td></tr>
 		  <tr><td>refers to</td><td><code>Activity</code> 0..* &mdash; 0..* <code>Resource</code></td><td>R15</td></tr>
-		  <tr><td>refers to</td><td><code>Session</code> 0..* &mdash; 1 <code>Account</code>; <code>Session</code> 0..* &mdash; 0..1 <code>Pathway</code></td><td>R18 and R24: a session exists only with an account (C4), and follows no pathway until one is selected</td></tr>
+		  <tr><td>refers to</td><td><code>Session</code> 0..* &mdash; 1 <code>Account</code></td><td>R18: a session exists only with an account (C4)</td></tr>
+		  <tr><td>refers to</td><td><code>Preferences</code> 0..* &mdash; 0..1 <code>Pathway</code></td><td>R24: the pathway followed, none until one is selected [164]</td></tr>
 		  <tr><td>refers to</td><td><code>ActivityCarriedOut</code> 0..* &mdash; 1 <code>Account</code>, 1 <code>Activity</code>, 0..1 <code>PathwayStep</code>, 0..1 <code>Level</code></td><td>R19 to R21, R26</td></tr>
 		  <tr><td>uses</td><td>each sub-model &rarr; the classes of its tables</td><td>A dependency: it reads them, or writes them</td></tr>
-		  <tr><td>uses</td><td><code>ModelAccounts</code> &rarr; <code>ModelHistory</code>; <code>ModelPathways</code> &rarr; <code>ModelHistory</code></td><td>A dependency: the deletion of an account erases its history (T16, T19); a pathway shows the activities carried out in it, and the suggestion reads them (T29, T09)</td></tr>
-		  <tr><td>uses</td><td><code>ModelActivities</code> &rarr; <code>ActivityRules</code>, the API of SPPAS, the video converter</td><td>A dependency: the rules of an activity evaluate what the user did; the API gives the languages, the tokens, the pronunciations and the coding (A5); the converter converts the videos (A6, T25)</td></tr>
+		  <tr><td>uses</td><td><code>ModelAccounts</code> &rarr; <code>ModelHistory</code>; <code>ModelPathways</code> &rarr; <code>ModelHistory</code></td><td>A dependency: the deletion of an account, and the erasure of its history, erase its activities carried out (T16, T17, T19); a pathway shows the activities carried out in it, the suggestion reads them, and the history of a pathway is deleted (T29, T09, T18)</td></tr>
+		  <tr><td>uses</td><td><code>ModelActivities</code> &rarr; <code>ActivityRules</code>, the API of SPPAS</td><td>A dependency: the rules of an activity evaluate what the user did; the API gives the languages (A5)</td></tr>
 		  <tr><td>uses</td><td><code>ModelAccounts</code>, <code>ModelHistory</code>, <code>Synchronization</code> &rarr; <code>OnlineServer</code></td><td>A dependency: what the local server cannot decide alone, and what it sends (1.13)</td></tr>
 		  <tr><td>uses</td><td><code>OnlineServer</code> &rarr; the online server</td><td>A dependency, and the only tie of the local server to the online server</td></tr>
-		  <tr><td>uses</td><td><code>Synchronization</code> &rarr; <code>ModelAccounts</code>, <code>ModelHistory</code></td><td>A dependency: it reads what they wrote on the local server, and writes what the online server answers</td></tr>
+		  <tr><td>uses</td><td><code>Synchronization</code> &rarr; <code>ModelAccounts</code>, <code>ModelHistory</code></td><td>A dependency: it reads what they wrote on the local server, writes what the online server answers, and deletes the accounts that PF19 deleted (C18)</td></tr>
 		</tbody>
 		</table>
 
@@ -3294,57 +3360,58 @@
 		<p>To be read at <a href="https://yuml.me" class="external-link">yuml.me</a>,
 		class diagram.</p>
 
-		<pre class="dark"><code>[ModelAccounts|create();log_in();account_of();change_password();log_out();reset();set_preference();follow();expire();delete();delete_inactive()]-.-&gt;[Account|account;identifier;password;creation_date;last_connection_date;consent;preferences|has_password();matches();set_password();set_last_connection_date();set_consent()]
-[ModelAccounts]-.-&gt;[Session|session;account;last_action_time;pathway;/expiry|reset();is_expired();follow()]
-[Account]++0..1-1&gt;[Preferences|learning_language;application_language;score_display;default_level;reminders|set()]
-[Session]0..*-1&gt;[Account]
-[Session]0..*-0..1&gt;[Pathway]
-[Preferences]0..*-1&gt;[Level]
-[ModelAccounts]-.-&gt;[Preferences]
+		<pre class="dark"><code>[&lt;&lt;utility&gt;&gt;;ModelAccounts||+create();+log_in();+account_of();+change_password();+log_out();+reset();+set_preference();+follow();+expire();+delete();+erase_history();+delete_inactive();+apply_online_deletion()]-.-&gt;[Account|-account;-identifier;-creation_date;-last_connection_date;-consent|+has_password();+matches();+set_password();+set_last_connection_date();+set_consent();+get_preference();+set_preference()]
+[&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[Session|-session;-last_action_time;-/expiry|+reset();+is_expired()]
+[Account]++1-preferences 1&gt;[Preferences|-preferences;-learning_language;-application_language;-score_display;-reminders|+get();+set()]
+[Account]++1-password 0..1&gt;[PasswordHash|-salt;-digest|+matches()]
+[Session]0..*-account 1&gt;[Account]
+[Preferences]0..*-pathway 0..1&gt;[Pathway]
+[Preferences]0..*-default_level 1&gt;[Level]
+[&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[Preferences]
+[&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[PasswordHash]
 
-[ModelActivities|activities_of();filter();activity();languages();carry_out();evaluate();leave()]-.-&gt;[Module|module;name;description;activities]
-[ModelActivities]-.-&gt;[Activity|activity;name;description;content;module;levels;languages;requirements;resources|works_in()]
-[ModelActivities]-.-&gt;[ActivityRules|evaluate()]
-[ModelActivities]-.-&gt;[API of SPPAS]
-[ModelActivities]-.-&gt;[video converter]
-[ModelActivities]-.-&gt;[Skill]
-[ModelActivities]-.-&gt;[Level]
-[ModelActivities]-.-&gt;[ActivityRequirement]
-[Module]1-1..*&gt;[Activity]
-[Activity]++1-1..*&gt;[ActivityRequirement|skill;minimum_level]
-[Activity]0..*-1..*&gt;[Level|level;label]
-[Activity]0..*-0..*&gt;[Resource|resource;title;content]
-[ActivityRequirement]0..*-1&gt;[Skill|skill;label;description]
-[ActivityRequirement]0..*-1&gt;[Level]
+[&lt;&lt;utility&gt;&gt;;ModelActivities||+activities_of();+filter();+activity();+languages();+carry_out();+evaluate();+leave()]-.-&gt;[Module|-module;-name;-description]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[Activity|-activity;-name;-description;-content;-languages|+works_in()]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[&lt;&lt;interface&gt;&gt;;ActivityRules||+evaluate()]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[API of SPPAS]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[Skill]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[Level]
+[&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[ActivityRequirement]
+[Module]module 1-activities 1..*[Activity]
+[Activity]++1-requirements 1..*&gt;[ActivityRequirement]
+[Activity]0..*-levels 1..*&gt;[Level|-level;-label]
+[Activity]0..*-resources 0..*&gt;[Resource|-resource;-title;-content]
+[ActivityRequirement]0..*-skill 1&gt;[Skill|-skill;-label;-description]
+[ActivityRequirement]0..*-minimum_level 1&gt;[Level]
 
-[ModelTeaching|resources_of();content_of()]-.-&gt;[Resource]
+[&lt;&lt;utility&gt;&gt;;ModelTeaching||+resources_of();+content_of()]-.-&gt;[Resource]
 
-[ModelPathways|pathways_of();pathway();suggest()]-.-&gt;[Pathway|pathway;title;description;language;level;steps;requirements]
-[ModelPathways]-.-&gt;[ModelHistory]
-[ModelPathways]-.-&gt;[PathwayStep]
-[ModelPathways]-.-&gt;[PathwayRequirement]
-[Pathway]++1-1..*&gt;[PathwayStep|rank;activity;choice]
-[PathwayStep]0..*-1&gt;[Activity]
-[Pathway]0..*-1&gt;[Level]
-[Pathway]++1-1..*&gt;[PathwayRequirement|skill;minimum_level;maximum_level]
-[PathwayRequirement]0..*-1&gt;[Skill]
+[&lt;&lt;utility&gt;&gt;;ModelPathways||+pathways_of();+pathway();+suggest();+delete_history()]-.-&gt;[Pathway|-pathway;-title;-description;-language]
+[&lt;&lt;utility&gt;&gt;;ModelPathways]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[&lt;&lt;utility&gt;&gt;;ModelPathways]-.-&gt;[PathwayStep]
+[&lt;&lt;utility&gt;&gt;;ModelPathways]-.-&gt;[PathwayRequirement]
+[Pathway]++1-steps 1..*&gt;[PathwayStep|-rank;-choice]
+[PathwayStep]0..*-activity 1&gt;[Activity]
+[Pathway]0..*-level 1&gt;[Level]
+[Pathway]++1-requirements 1..*&gt;[PathwayRequirement]
+[PathwayRequirement]0..*-skill 1&gt;[Skill]
 [PathwayRequirement]0..*-minimum_level 1&gt;[Level]
 [PathwayRequirement]0..*-maximum_level 1&gt;[Level]
 
-[ModelHistory|record();complete();history_of();carried_out_in();erase();erase_pathway()]-.-&gt;[ActivityCarriedOut|activity_carried_out;account;activity;pathway;rank;language;level;date;score|complete()]
-[ModelAccounts]-.-&gt;[ModelHistory]
-[ActivityCarriedOut]0..*-1&gt;[Account]
-[ActivityCarriedOut]0..*-1&gt;[Activity]
-[ActivityCarriedOut]0..*-0..1&gt;[PathwayStep]
-[ActivityCarriedOut]0..*-0..1&gt;[Level]
-[ModelStatistics|compute()]-.-&gt;[ActivityCarriedOut]
-[ModelStatistics]-.-&gt;[Account]
+[&lt;&lt;utility&gt;&gt;;ModelHistory||+record();+complete();+history_of();+carried_out_in();+erase();+erase_pathway()]-.-&gt;[ActivityCarriedOut|-activity_carried_out;-language;-date;-score|+complete()]
+[&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[ActivityCarriedOut]0..*-account 1&gt;[Account]
+[ActivityCarriedOut]0..*-activity 1&gt;[Activity]
+[ActivityCarriedOut]0..*-pathway_step 0..1&gt;[PathwayStep]
+[ActivityCarriedOut]0..*-level 0..1&gt;[Level]
+[&lt;&lt;utility&gt;&gt;;ModelStatistics||+compute()]-.-&gt;[ActivityCarriedOut]
+[&lt;&lt;utility&gt;&gt;;ModelStatistics]-.-&gt;[Account]
 
-[ModelAccounts]-.-&gt;[OnlineServer|is_free();add();account_of();matches();set_password();delete();erase();erase_pathway();send()]
-[ModelHistory]-.-&gt;[OnlineServer]
-[Synchronization|pending;status|synchronize()]-.-&gt;[OnlineServer]
-[Synchronization]-.-&gt;[ModelAccounts]
-[Synchronization]-.-&gt;[ModelHistory]
+[&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[OnlineServer||+is_free();+add();+account_of();+matches();+set_password();+delete();+erase();+erase_pathway();+send()]
+[&lt;&lt;utility&gt;&gt;;ModelHistory]-.-&gt;[OnlineServer]
+[Synchronization|-pending;-status|+synchronize()]-.-&gt;[OnlineServer]
+[Synchronization]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[Synchronization]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
 [OnlineServer]-.-&gt;[online server]</code></pre>
 
 	</section>
@@ -3359,13 +3426,18 @@
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Operations</th><th scope="col">What it shows</th></tr></thead>
 		<tbody>
-		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules; in the installed version, the pathways page, the history page, the login, with an identifier and a password when the account has one, and the creation of an account [221], [222]</td></tr>
+		  <tr><td><code>MainView</code></td><td>(1.18)</td><td>Every page, around <code>body &gt; main</code>: the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
+		  <tr><td><code>LoginView</code></td><td>populate_tree_content(record)</td><td>The login page, in the installed version: the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
+		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: an activity, with the choice its step names, or a pathway (D29) [322.3], [322.5]</td></tr>
 		  <tr><td><code>ModuleView</code></td><td>populate_tree_content(record)</td><td>The page of a module: its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
 		  <tr><td><code>ActivityView</code></td><td>populate_tree_content(record)</td><td>The page of an activity: the activity, with its skills, its instruction or its rules, and its difficulty levels [403], [503], [603], [803]; in a pathway, with the choice that its step names [322.5]; then its score [168]; the correction or the solution, when it has one [323]. Extended by the <code>app_*</code> package of each activity</td></tr>
-		  <tr><td><code>PreferencesView</code></td><td>populate_tree_content(record)</td><td>The preferences page: the preferences of the user; the consent and the reminders, to a logged-in user only [160]</td></tr>
+		  <tr><td><code>PreferencesView</code></td><td>populate_tree_content(record)</td><td>The preferences page: for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language and the difficulty level, which are not kept (PF27) [161]. The consent, the reminders and the score display are offered to a logged-in user only [166], [167], [168]</td></tr>
 		  <tr><td><code>AccountView</code></td><td>populate_tree_content(record)</td><td>The account page: the account, logging out [233], the change of the password, the deletion of the account and the erasure of the history, each deletion announced as irreversible before it is confirmed (C14) [234]</td></tr>
 		  <tr><td><code>HistoryView</code></td><td>populate_tree_content(record)</td><td>The history page: the activities carried out, for each language, and the filters by date, module, activity and skill [312]</td></tr>
-		  <tr><td><code>PathwaysView</code></td><td>populate_tree_content(record)</td><td>The pathways page: the pathways of the learning language, the selection of the pathway to follow [164], the activities carried out in each, the requirements of each, the suggestion, and the deletion of the history of a pathway, announced before it is confirmed (C14) [322]</td></tr>
+		  <tr><td><code>PathwaysView</code></td><td>populate_tree_content(record)</td><td>The pathways page: the pathways of the learning language, the selection of the pathway to follow [164], the activities carried out in each, the requirements of each, the start of an activity of the pathway followed [164], [322.5], and the deletion of the history of a pathway, taking effect once the user confirms (C14) [322.2]</td></tr>
+		  <tr><td><code>AboutView</code></td><td>populate_tree_content()</td><td>The About page: the objectives and the features of spli:cs, its authors and its copyright, the information on accessibility [110], and the useful links [130]</td></tr>
+		  <tr><td><code>LegalNoticeView</code></td><td>populate_tree_content()</td><td>The legal notice page: the legal information and the copyright [121], [122]</td></tr>
+		  <tr><td><code>LicensesView</code></td><td>populate_tree_content()</td><td>The licenses page: the information about licenses, and how to credit spli:cs [123], [124]</td></tr>
 		</tbody>
 		</table>
 
@@ -3373,12 +3445,17 @@
 		<code>body &gt; main</code> with the nodes below. The views and the nodes decide
 		nothing, count nothing and refuse nothing.</p>
 
+		<p>The view of each page extends <code>MainView</code>, the main view of spli:cs, which
+		builds what every page shows around <code>body &gt; main</code> (1.15). The view of a static
+		page is given no <code>Record</code>, since no controller transmits one: it builds
+		<code>body &gt; main</code> at each request, in the language of the application [165].</p>
+
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Operations</th><th scope="col">What it shows</th></tr></thead>
 		<tbody>
 		  <tr><td><code>ActivityNode</code></td><td>&mdash;</td><td>An activity, with its requirements: skill, level</td></tr>
 		  <tr><td><code>ScoreDisplayNode</code></td><td>&mdash;</td><td>A score, in the display chosen in the preferences: value, progress bar, smiley [168]</td></tr>
-		  <tr><td><code>PreferencesPanelNode</code></td><td>&mdash;</td><td>The editing of the user preferences: the learning language, the language of the application, the default difficulty level, the score display, the reminders, and the consent</td></tr>
+		  <tr><td><code>PreferencesPanelNode</code></td><td>&mdash;</td><td>The editing of the user preferences: the learning language, the language of the application, the default difficulty level, the score display, the reminders, and the consent; for a user who is not logged in, the first three only, as the setting of the use (PF27) [161]</td></tr>
 		  <tr><td><code>ProfileNode</code></td><td>&mdash;</td><td>The information of the logged-in account</td></tr>
 		  <tr><td><code>HistoryTableNode</code></td><td>&mdash;</td><td>The history of the activities carried out</td></tr>
 		</tbody>
@@ -3393,11 +3470,12 @@
 		<thead><tr><th scope="col">Tie</th><th scope="col">Legs</th><th scope="col">What it is</th></tr></thead>
 		<tbody>
 		  <tr><td>is a</td><td>each node &rarr; <code>HTMLNode</code></td><td>A generalization: the class is a node of the HTML tree of WhakerPy</td></tr>
+		  <tr><td>is a</td><td>the view of each page &rarr; <code>MainView</code></td><td>A generalization: the main view builds what every page shows around <code>body &gt; main</code>, and the view of the page builds <code>body &gt; main</code> (1.15)</td></tr>
 		  <tr><td>is a</td><td>the view of each activity &rarr; <code>ActivityView</code></td><td>A generalization: what is specific to an activity stays in its <code>app_*</code> package (1.14)</td></tr>
-		  <tr><td>holds</td><td><code>ModuleView</code>, <code>ActivityView</code>, <code>PathwaysView</code> 0..1 &mdash; 0..* <code>ActivityNode</code></td><td>A composition: an activity is shown in the list of its module, on its own page, and in a pathway</td></tr>
+		  <tr><td>holds</td><td><code>HomeView</code>, <code>ModuleView</code>, <code>ActivityView</code>, <code>PathwaysView</code> 0..1 &mdash; 0..* <code>ActivityNode</code></td><td>A composition: an activity is shown in the list of its module, on its own page, in a pathway, and as a suggestion</td></tr>
 		  <tr><td>holds</td><td><code>ActivityView</code> 0..1 &mdash; 0..1 <code>ScoreDisplayNode</code>; <code>HistoryTableNode</code> 0..1 &mdash; 0..* <code>ScoreDisplayNode</code></td><td>A composition: a score is shown as the preferences say, at the end of an activity and in the history [168]</td></tr>
 		  <tr><td>holds</td><td><code>PreferencesView</code> 1 &mdash; 1 <code>PreferencesPanelNode</code>; <code>AccountView</code> 1 &mdash; 1 <code>ProfileNode</code>; <code>HistoryView</code> 1 &mdash; 1 <code>HistoryTableNode</code></td><td>A composition: a node builds one part of one page, and exists for it</td></tr>
-		  <tr><td>uses</td><td>each view &rarr; <code>Record</code></td><td>A dependency: it is given it, and builds from it</td></tr>
+		  <tr><td>uses</td><td>the view of each dynamic page &rarr; <code>Record</code></td><td>A dependency: it is given it, and builds from it</td></tr>
 		</tbody>
 		</table>
 
@@ -3407,14 +3485,30 @@
 [HTMLNode]^-[PreferencesPanelNode]
 [HTMLNode]^-[ProfileNode]
 [HTMLNode]^-[HistoryTableNode]
-[HomeView|populate_tree_content()]-.-&gt;[Record]
-[ModuleView|populate_tree_content()]-.-&gt;[Record]
-[ActivityView|populate_tree_content()]-.-&gt;[Record]
-[PreferencesView|populate_tree_content()]-.-&gt;[Record]
-[AccountView|populate_tree_content()]-.-&gt;[Record]
-[HistoryView|populate_tree_content()]-.-&gt;[Record]
-[PathwaysView|populate_tree_content()]-.-&gt;[Record]
+[MainView]^-[LoginView]
+[MainView]^-[HomeView]
+[MainView]^-[ModuleView]
+[MainView]^-[ActivityView]
+[MainView]^-[PreferencesView]
+[MainView]^-[AccountView]
+[MainView]^-[HistoryView]
+[MainView]^-[PathwaysView]
+[MainView]^-[AboutView]
+[MainView]^-[LegalNoticeView]
+[MainView]^-[LicensesView]
+[LoginView||+populate_tree_content()]-.-&gt;[Record]
+[HomeView||+populate_tree_content()]-.-&gt;[Record]
+[ModuleView||+populate_tree_content()]-.-&gt;[Record]
+[ActivityView||+populate_tree_content()]-.-&gt;[Record]
+[PreferencesView||+populate_tree_content()]-.-&gt;[Record]
+[AccountView||+populate_tree_content()]-.-&gt;[Record]
+[HistoryView||+populate_tree_content()]-.-&gt;[Record]
+[PathwaysView||+populate_tree_content()]-.-&gt;[Record]
+[AboutView||+populate_tree_content()]
+[LegalNoticeView||+populate_tree_content()]
+[LicensesView||+populate_tree_content()]
 [ActivityView]^-[view of an activity]
+[HomeView]++0..1-0..*&gt;[ActivityNode]
 [ModuleView]++0..1-0..*&gt;[ActivityNode]
 [ActivityView]++0..1-0..*&gt;[ActivityNode]
 [PathwaysView]++0..1-0..*&gt;[ActivityNode]
@@ -3436,37 +3530,39 @@
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
 		<tbody>
-		  <tr><td><code>MainController</code></td><td>record, session, /preferences</td><td>handle(request_data), say_what_is_missing(), populate_view()</td></tr>
-		  <tr><td><code>Record</code></td><td>task, preferences, to_be_shown</td><td>serialize(), parse(data), show(key, value)</td></tr>
-		  <tr><td><code>HomeController</code></td><td>&mdash;</td><td>_create_account(), _log_in()</td></tr>
-		  <tr><td><code>ModuleController</code></td><td>&mdash;</td><td>_open_module(), _filter_activities()</td></tr>
-		  <tr><td><code>ActivityController</code></td><td>&mdash;</td><td>_start_activity(), _carry_out_activity(), _show_answer(), _show_converted_video(), _complete_activity(), _consult_correction(), _leave_activity()</td></tr>
-		  <tr><td><code>PreferencesController</code></td><td>&mdash;</td><td>_show_preferences(), _set_preference()</td></tr>
-		  <tr><td><code>AccountController</code></td><td>&mdash;</td><td>_show_account(), _change_password(), _log_out(), _delete_account(), _erase_history()</td></tr>
-		  <tr><td><code>HistoryController</code></td><td>&mdash;</td><td>_show_history()</td></tr>
-		  <tr><td><code>PathwaysController</code></td><td>&mdash;</td><td>_show_pathways(), _select_pathway(), _make_suggestion(), _delete_pathway_history(), _consult_requirements()</td></tr>
-		  <tr><td><code>HomeResponseRecipe</code>, <code>ModuleResponseRecipe</code>, <code>ActivityResponseRecipe</code>, <code>PreferencesResponseRecipe</code>, <code>AccountResponseRecipe</code>, <code>HistoryResponseRecipe</code>, <code>PathwaysResponseRecipe</code></td><td>&mdash;</td><td>bake(), _process_events()</td></tr>
-		  <tr><td><code>OnlineServerResponseRecipe</code></td><td>&mdash;</td><td>bake(), _process_events()</td></tr>
+		  <tr><td><code>MainController</code></td><td>record, session, /preferences</td><td>handle(request_data), #say_what_is_missing(), #populate_view()</td></tr>
+		  <tr><td><code>Record</code></td><td>task, use, to_be_shown</td><td>serialize(), parse(data), show(key, value)</td></tr>
+		  <tr><td><code>UseSetting</code></td><td>language of the application, learning language, difficulty level</td><td>get(setting), set(setting, value)</td></tr>
+		  <tr><td><code>LoginController</code></td><td>&mdash;</td><td>#create_account(), #log_in()</td></tr>
+		  <tr><td><code>HomeController</code></td><td>&mdash;</td><td>#make_suggestion()</td></tr>
+		  <tr><td><code>ModuleController</code></td><td>&mdash;</td><td>#open_module(), #filter_activities()</td></tr>
+		  <tr><td><code>ActivityController</code></td><td>&mdash;</td><td>#start_activity(), #carry_out_activity(), #complete_activity(), #consult_correction(), #leave_activity()</td></tr>
+		  <tr><td><code>PreferencesController</code></td><td>&mdash;</td><td>#show_preferences(), #set_preference(), #set_use()</td></tr>
+		  <tr><td><code>AccountController</code></td><td>&mdash;</td><td>#show_account(), #change_password(), #log_out(), #delete_account(), #erase_history()</td></tr>
+		  <tr><td><code>HistoryController</code></td><td>&mdash;</td><td>#show_history()</td></tr>
+		  <tr><td><code>PathwaysController</code></td><td>&mdash;</td><td>#show_pathways(), #select_pathway(), #delete_pathway_history(), #consult_requirements()</td></tr>
+		  <tr><td><code>LoginResponseRecipe</code>, <code>HomeResponseRecipe</code>, <code>ModuleResponseRecipe</code>, <code>ActivityResponseRecipe</code>, <code>PreferencesResponseRecipe</code>, <code>AccountResponseRecipe</code>, <code>HistoryResponseRecipe</code>, <code>PathwaysResponseRecipe</code>, <code>AboutResponseRecipe</code>, <code>LegalNoticeResponseRecipe</code>, <code>LicensesResponseRecipe</code></td><td>&mdash;</td><td>bake(), #process_events()</td></tr>
+		  <tr><td><code>OnlineServerResponseRecipe</code></td><td>&mdash;</td><td>bake(), #process_events()</td></tr>
 		</tbody>
 		</table>
 
 		<p>Each operation of the controller of a page is named after the treatment it
 		triggers, and is called by <code>handle()</code> only.</p>
 
-		<p><b><code>MainController</code> is what every page does</b>: the session, PF6
+		<p><b><code>MainController</code> is what every dynamic page does</b>: the session, PF6
 		and PF15, the preferences in effect, and the preconditions of C8. The controller of
-		each page extends it with the tasks of that page, and the <code>app_*</code> package
+		each dynamic page extends it with the tasks of that page, and the <code>app_*</code> package
 		of each activity extends <code>ActivityController</code> with what is specific to
 		it.</p>
 
-		<p><b><code>Record</code> is the class C6 asks for.</b> The preferences of a
-		user who is not logged in travel with the page: the view serializes them at each
-		action and the controller rebuilds them, and between the two there is an object,
+		<p><b><code>Record</code> is the class C6 asks for.</b> The setting of the use of a
+		user who is not logged in travels with the page (1.12): the view serializes it at each
+		action and the controller rebuilds it, and between the two there is an object,
 		better named than implied. It comes from no table. Its task is the action of the
 		user, which the request carries.</p>
 
-		<p>The response of WhakerPy handles the URL, builds the view and the controller of
-		its page, calls the controller once for that request, and bakes the tree it was
+		<p>The response of WhakerPy handles the URL, builds the view of
+		its page and, for a dynamic page, its controller, calls the controller once for that request, and bakes the tree it was
 		given. Each page has its own, named after the page. <b>The controller assembles
 		nothing</b>: it is built, it is called once, and it is dropped.</p>
 
@@ -3482,17 +3578,18 @@
 		<table>
 		<thead><tr><th scope="col">Tie</th><th scope="col">Legs</th><th scope="col">What it is</th></tr></thead>
 		<tbody>
-		  <tr><td>holds</td><td>each response 1 &mdash; 1 the view of its page, 1 the controller of its page</td><td>A composition: it builds them, and they go when it goes</td></tr>
+		  <tr><td>holds</td><td>each response 1 &mdash; 1 the view of its page; the response of each dynamic page 1 &mdash; 1 the controller of its page</td><td>A composition: it builds them, and they go when it goes</td></tr>
 		  <tr><td>holds</td><td><code>MainController</code> 1 &mdash; 1 <code>Record</code></td><td>A composition: one record per request, made by the controller and kept by nobody</td></tr>
-		  <tr><td>holds</td><td><code>Record</code> 0..1 &mdash; 0..1 <code>Preferences</code></td><td>A composition: the preferences of a user who is not logged in live inside what one request carries (C6)</td></tr>
+		  <tr><td>holds</td><td><code>Record</code> 0..1 &mdash; 0..1 <code>UseSetting</code></td><td>A composition: the setting of the use of a user who is not logged in lives inside what one request carries (C6)</td></tr>
 		  <tr><td>is a</td><td>each controller of a page &rarr; <code>MainController</code>; the controller of each activity &rarr; <code>ActivityController</code></td><td>A generalization: what is shared goes up (1.14)</td></tr>
 		  <tr><td>uses</td><td><code>MainController</code> &rarr; <code>ModelAccounts</code></td><td>A dependency: the session, PF6 and PF15</td></tr>
-		  <tr><td>uses</td><td><code>HomeController</code>, <code>PreferencesController</code> &rarr; <code>ModelAccounts</code>; <code>PreferencesController</code> &rarr; <code>ModelActivities</code></td><td>A dependency: the accounts and the preferences; the languages offered (A5)</td></tr>
+		  <tr><td>uses</td><td><code>LoginController</code>, <code>PreferencesController</code> &rarr; <code>ModelAccounts</code>; <code>PreferencesController</code> &rarr; <code>ModelActivities</code></td><td>A dependency: the accounts and the preferences; the languages offered (A5)</td></tr>
+		  <tr><td>uses</td><td><code>HomeController</code> &rarr; <code>ModelPathways</code></td><td>A dependency: the suggestion (T09)</td></tr>
 		  <tr><td>uses</td><td><code>ModuleController</code> &rarr; <code>ModelActivities</code></td><td>A dependency: the activities of a module, and those of Exploration that suit one difficulty level and work in one language</td></tr>
 		  <tr><td>uses</td><td><code>ActivityController</code> &rarr; <code>ModelActivities</code>, <code>ModelHistory</code>, <code>ModelTeaching</code></td><td>A dependency: the activity and its evaluation, the activity carried out, the resources</td></tr>
 		  <tr><td>uses</td><td><code>AccountController</code> &rarr; <code>ModelAccounts</code>, <code>ModelHistory</code></td><td>A dependency: the account, and the erasure of the history</td></tr>
 		  <tr><td>uses</td><td><code>HistoryController</code> &rarr; <code>ModelHistory</code></td><td>A dependency: the history</td></tr>
-		  <tr><td>uses</td><td><code>PathwaysController</code> &rarr; <code>ModelPathways</code>, <code>ModelHistory</code>, <code>ModelAccounts</code></td><td>A dependency: the pathways, the history of a pathway, the pathway followed by the session</td></tr>
+		  <tr><td>uses</td><td><code>PathwaysController</code> &rarr; <code>ModelPathways</code>, <code>ModelHistory</code>, <code>ModelAccounts</code></td><td>A dependency: the pathways, the history of a pathway, the pathway followed, in the preferences of the account (R24)</td></tr>
 		  <tr><td>uses</td><td><code>OnlineServerResponseRecipe</code> &rarr; <code>ModelAccounts</code>, <code>ModelHistory</code></td><td>A dependency: what the local servers ask of the online server</td></tr>
 		  <tr><td>uses</td><td>each controller &rarr; the view of its page</td><td>A dependency: it hands it what to build from</td></tr>
 		</tbody>
@@ -3500,22 +3597,28 @@
 
 		<h4>In yUML</h4>
 
-		<pre class="dark"><code>[HomeResponseRecipe|bake();_process_events()]++1-1&gt;[HomeController|_create_account();_log_in()]
+		<pre class="dark"><code>[LoginResponseRecipe||+bake();#process_events()]++1-1&gt;[LoginController||#create_account();#log_in()]
+[LoginResponseRecipe]++1-1&gt;[LoginView]
+[HomeResponseRecipe||+bake();#process_events()]++1-1&gt;[HomeController||#make_suggestion()]
 [HomeResponseRecipe]++1-1&gt;[HomeView]
-[ModuleResponseRecipe|bake();_process_events()]++1-1&gt;[ModuleController|_open_module();_filter_activities()]
+[ModuleResponseRecipe||+bake();#process_events()]++1-1&gt;[ModuleController||#open_module();#filter_activities()]
 [ModuleResponseRecipe]++1-1&gt;[ModuleView]
-[ActivityResponseRecipe|bake();_process_events()]++1-1&gt;[ActivityController|_start_activity();_carry_out_activity();_show_answer();_show_converted_video();_complete_activity();_consult_correction();_leave_activity()]
+[ActivityResponseRecipe||+bake();#process_events()]++1-1&gt;[ActivityController||#start_activity();#carry_out_activity();#complete_activity();#consult_correction();#leave_activity()]
 [ActivityResponseRecipe]++1-1&gt;[ActivityView]
-[PreferencesResponseRecipe|bake();_process_events()]++1-1&gt;[PreferencesController|_show_preferences();_set_preference()]
+[PreferencesResponseRecipe||+bake();#process_events()]++1-1&gt;[PreferencesController||#show_preferences();#set_preference();#set_use()]
 [PreferencesResponseRecipe]++1-1&gt;[PreferencesView]
-[AccountResponseRecipe|bake();_process_events()]++1-1&gt;[AccountController|_show_account();_change_password();_log_out();_delete_account();_erase_history()]
+[AccountResponseRecipe||+bake();#process_events()]++1-1&gt;[AccountController||#show_account();#change_password();#log_out();#delete_account();#erase_history()]
 [AccountResponseRecipe]++1-1&gt;[AccountView]
-[HistoryResponseRecipe|bake();_process_events()]++1-1&gt;[HistoryController|_show_history()]
+[HistoryResponseRecipe||+bake();#process_events()]++1-1&gt;[HistoryController||#show_history()]
 [HistoryResponseRecipe]++1-1&gt;[HistoryView]
-[PathwaysResponseRecipe|bake();_process_events()]++1-1&gt;[PathwaysController|_show_pathways();_select_pathway();_make_suggestion();_delete_pathway_history();_consult_requirements()]
+[PathwaysResponseRecipe||+bake();#process_events()]++1-1&gt;[PathwaysController||#show_pathways();#select_pathway();#delete_pathway_history();#consult_requirements()]
 [PathwaysResponseRecipe]++1-1&gt;[PathwaysView]
+[AboutResponseRecipe||+bake();#process_events()]++1-1&gt;[AboutView]
+[LegalNoticeResponseRecipe||+bake();#process_events()]++1-1&gt;[LegalNoticeView]
+[LicensesResponseRecipe||+bake();#process_events()]++1-1&gt;[LicensesView]
 
-[MainController|record;session;/preferences|handle();say_what_is_missing();populate_view()]^-[HomeController]
+[MainController|-session;-/preferences|+handle();#say_what_is_missing();#populate_view()]^-[LoginController]
+[MainController]^-[HomeController]
 [MainController]^-[ModuleController]
 [MainController]^-[ActivityController]
 [MainController]^-[PreferencesController]
@@ -3523,26 +3626,28 @@
 [MainController]^-[HistoryController]
 [MainController]^-[PathwaysController]
 [ActivityController]^-[controller of an activity]
-[MainController]++1-1&gt;[Record|task;preferences;to_be_shown|serialize();parse();show()]
-[Record]++0..1-0..1&gt;[Preferences]
+[MainController]++1-record 1&gt;[Record|-task;-to_be_shown|+serialize();+parse();+show()]
+[Record]++0..1-use 0..1&gt;[UseSetting|-application_language;-learning_language;-difficulty_level|+get();+set()]
 
-[MainController]-.-&gt;[ModelAccounts]
-[HomeController]-.-&gt;[ModelAccounts]
-[PreferencesController]-.-&gt;[ModelAccounts]
-[PreferencesController]-.-&gt;[ModelActivities]
-[ModuleController]-.-&gt;[ModelActivities]
-[ActivityController]-.-&gt;[ModelActivities]
-[ActivityController]-.-&gt;[ModelHistory]
-[ActivityController]-.-&gt;[ModelTeaching]
-[AccountController]-.-&gt;[ModelAccounts]
-[AccountController]-.-&gt;[ModelHistory]
-[HistoryController]-.-&gt;[ModelHistory]
-[PathwaysController]-.-&gt;[ModelPathways]
-[PathwaysController]-.-&gt;[ModelHistory]
-[PathwaysController]-.-&gt;[ModelAccounts]
-[OnlineServerResponseRecipe|bake();_process_events()]-.-&gt;[ModelAccounts]
-[OnlineServerResponseRecipe]-.-&gt;[ModelHistory]
+[MainController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[LoginController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[HomeController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelPathways]
+[PreferencesController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[PreferencesController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelActivities]
+[ModuleController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelActivities]
+[ActivityController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelActivities]
+[ActivityController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[ActivityController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelTeaching]
+[AccountController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[AccountController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[HistoryController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[PathwaysController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelPathways]
+[PathwaysController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
+[PathwaysController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[OnlineServerResponseRecipe||+bake();#process_events()]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+[OnlineServerResponseRecipe]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
 
+[LoginController]-.-&gt;[LoginView]
 [HomeController]-.-&gt;[HomeView]
 [ModuleController]-.-&gt;[ModuleView]
 [ActivityController]-.-&gt;[ActivityView]
@@ -3566,8 +3671,8 @@
 		<caption>A session</caption>
 		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
 		<tbody>
-		  <tr><td>open</td><td>The user logged in (T02). Each action resets its last action time (T06), and the selection of a pathway sets the pathway it follows (T08)</td></tr>
-		  <tr><td>ended</td><td>The user logged out (T05); the period of inactivity elapsed since its last action time without any action (T15); the account was deleted (T16, T19)</td></tr>
+		  <tr><td>open</td><td>The user logged in (T02). Each action resets its last action time (T06)</td></tr>
+		  <tr><td>ended</td><td>The user logged out (T05); the period of inactivity elapsed since its last action time without any action (T15); the account was deleted (T16, T19). The session is then deleted: SESSION holds no state (1.10), and a session kept after a logout would stay open by its last action time until the period of inactivity elapses</td></tr>
 		</tbody>
 		</table>
 
@@ -3579,7 +3684,7 @@
 		<caption>An activity carried out</caption>
 		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
 		<tbody>
-		  <tr><td>started</td><td>T10 created it, with its date, with the language in which the activity is carried out, and with the step of the pathway at which the activity was started; its score and its level are empty</td></tr>
+		  <tr><td>started</td><td>T10 created it, with its date, with the language in which the activity is carried out, and with the step of the pathway at which the activity was started, empty when it was started outside any pathway (R21); its score and its level are empty</td></tr>
 		  <tr><td>completed</td><td>T11 set its score, and its level when there is one (R26)</td></tr>
 		</tbody>
 		</table>
@@ -3623,42 +3728,46 @@
 	<!-- ----------------------------------------------------------- -->
 
 	<section class="subssection">
-	<h3>The sequence, from the home page to the score</h3>
+	<h3>The sequence, from the first page to the score</h3>
 
 		<ol>
-		<li>The home page is asked for. In the installed version, it offers to log in and to
-		create an account (C27); in the online version, the user enters without an account
-		(D45).</li>
+		<li>In the installed version, the application opens on the login page, which offers to log
+		in, to create an account, or to use spli:cs without logging in, exactly as the online version
+		is used (D45). Like every page, it offers the application menu — the About page, the legal
+		notice, the licenses, the feedback page — and the color scheme and the contrast (RO1,
+		RO2). In the online version, the user enters the home page without an account (D45).</li>
 		<li>The user logs in, with their identifier, and their password when the account has
 		one (C3). The local server finds the account, or asks the online server for it at
 		the first login on a machine (C28). The session is opened with its last action time, and
-		the preferences of the account apply [222.4], [222.5].</li>
-		<li>From there on, each request resets the last action time of the session (PF6); a
-		request which comes after the period of inactivity finds the session ended (PF15,
-		C5).</li>
+		the preferences of the account apply [222.4], [222.5]; the user reaches the home page.</li>
+		<li>From there on, each request to a dynamic page resets the last action time of the session
+		(PF6); a request which comes after the period of inactivity finds the session expired, and
+		the session is ended (PF15, C5).</li>
 		<li>The user opens a module: its activities are shown, as the list from which one is
 		started (PF21); on the page of Exploration, the user filters them by difficulty level
-		and by language (PF23).</li>
+		and by language (PF23). A logged-in user can also start an activity of the pathway followed,
+		from the pathways page (PF29, PF8), or a suggested activity, from the home page (PF9).</li>
 		<li>The user starts an activity: it is shown with its skills, its instruction or its
 		rules, and its difficulty levels; in a pathway, with the choice that its step names
 		(PF10, [322.5]). For a logged-in user who allowed anonymous
 		data collection, an activity carried out is created, with its date, with the language
-		in which it is carried out, and with the step of the pathway at which it is started (C7, C9).</li>
-		<li>The user carries out the activity: what they do travels with the page, and the activity asks A5, or sends a video to A6, when it needs them (PF25); what A5 or A6
-		answers is shown in the activity (PF27, PF28).</li>
+		in which it is carried out, and with the step of the pathway at which it is started, empty outside any pathway (C7,
+		C9, R21).</li>
+		<li>The user carries out the activity: what they do travels with the page (PF25).</li>
 		<li>The user finishes it: what they did is evaluated by the rules of the activity,
-		the score is set on the activity carried out, with the difficulty level at which it was
+		the score is set on the activity carried out, for a logged-in user who allowed anonymous
+		data collection (C7), with the difficulty level at which it was
 		carried out (R26), and shown as the preferences say (PF11)
 		[168].</li>
-		<li>The user leaves the activity, and is back to the navigation; what a logged-in user
+		<li>The user leaves the activity, and is back on the home page; what a logged-in user
 		entered or modified in it is kept in the hidden folder that spli:cs creates at its
 		first launch (PF22).</li>
 		<li>What the local server wrote reaches the online server at the next
 		synchronization; until then, it is pending (PF26, C18, C19).</li>
 		</ol>
 
-		<p>In the online version, steps 2, 3 and 9 do not happen, and nothing is recorded at
-		steps 5 and 7 (C7, C27). Steps 4 to 8 happen as many times as the user wants, and
+		<p>For a user who is not logged in, in either version, steps 2, 3 and 9 do not happen, and
+		nothing is recorded at steps 5 and 7 (C7). Steps 4 to 8 happen as many times as the user wants, and
 		step 9 happens each time the user sends data [701], whichever step the user is at.</p>
 
 	</section>
@@ -3673,10 +3782,10 @@
 		<table>
 		<thead><tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">What is done</th></tr></thead>
 		<tbody>
-		  <tr><td>1</td><td>A precondition is not met: a page offered to a logged-in user only, asked by a user who is not (C8); a deletion which is not confirmed (C14)</td><td>No treatment runs, and what is missing is said. It is not an error, and nothing is raised</td></tr>
-		  <tr><td>2</td><td>A refusal: an identifier used by another account (C2); a password which does not match (T02, T04, T16)</td><td>Nothing is written, and the refusal is said, in the words of the user</td></tr>
-		  <tr><td>3</td><td>The online server cannot be reached</td><td>For PF26, the data stays on the local server, pending, and is tried again at the next session or at the next synchronization; the user sees the status of the synchronization (C19). An account is not created, and an account that the local server does not hold yet is not logged in to; the cause is said (C28)</td></tr>
-		  <tr><td>4</td><td>A file of <code>users/</code> cannot be read or written; the API of SPPAS or the video converter fails</td><td>What cannot be half done is written whole, or not at all (1.13): the data stays as it was</td></tr>
+		  <tr><td>1</td><td>A precondition of 1.15 is not met: a page or a treatment offered to a logged-in user only, asked by a user who is not (C8, [161], T03); the setting of the use, asked by a logged-in user (T27); an action on an activity which was not started (T10); a deletion which is not confirmed, or whose password is not entered when the account has one (C14)</td><td>No treatment runs, and what is missing is said. It is not an error, and nothing is raised</td></tr>
+		  <tr><td>2</td><td>A refusal: an identifier used by another account (C2); an identifier which matches no account (T02); a password which does not match (T02, T04, T16)</td><td>Nothing is written, and the refusal is said, in the words of the user</td></tr>
+		  <tr><td>3</td><td>The online server cannot be reached</td><td>For PF26, the data stays on the local server, pending, and is tried again at the next session or at the next synchronization; the user sees the status of the synchronization (C19). An account is not created, an account that the local server does not hold yet is not logged in to, a password is not changed, and no deletion takes effect (PF1, PF2, PF4, PF16 to PF18); an activity that needs a resource the installed version does not hold is not used (C28); the cause is said (1.6, C28)</td></tr>
+		  <tr><td>4</td><td>A file of the hidden folder of spli:cs cannot be read or written; the API of SPPAS fails</td><td>What cannot be half done is written whole, or not at all (1.13): the data stays as it was</td></tr>
 		</tbody>
 		</table>
 
@@ -3821,6 +3930,16 @@
 		version and in an installed version (1.2).
 		</p>
 
+		<p>
+		Children learn with an adult beside them: the supervisor chooses the activity, and the
+		child carries it out (RO5). Parents follow a progressive and intuitive method;
+		professionals use spli:cs as a teaching aid, in the classroom or in therapy sessions; any
+		adult may learn alone. The environment is playful, and gamification motivates the learner
+		to progress (Motivation). spli:cs is used on computers, tablets and phones (On every
+		device). In the installed version, the user logs in, or uses spli:cs without logging in, as
+		in the online version (C27).
+		</p>
+
 	</section>
 
 	<!-- ------------------------------------------------------- -->
@@ -3835,7 +3954,8 @@
 		graphical encoding, keyboard and screen-reader operation, consistent terminology,
 		explicit messages at every decision point (1.15). The user changes the color scheme and
 		the contrast [151], [152]. The colors of YOYO were checked for the disorders of
-		color perception (YOYO, above).
+		color perception (YOYO, above). The About page holds the information on accessibility
+		[113]. The design complies, as far as possible, with the RGESN (Eco-responsibility).
 		</p>
 
 	</section>
@@ -3899,8 +4019,8 @@
 		</tbody>
 		</table>
 		<blockquote role="region" aria-label="Open question" class="info">
-			<p><b>Open question — the icons of an adventure and of the About page</b></p>
-			<p>Whakerexa has no icon of either name. Which icons do they take?</p>
+			<p><b>Open question — the icons of an adventure, of Curiosity and of the About page</b></p>
+			<p>Whakerexa has no icon of any of these names. Which icons do they take?</p>
 		</blockquote>
 
 		<h4>What is sought</h4>
@@ -3932,6 +4052,28 @@
 		<p>
 		The pages, and the actions that each one offers, are those of 1.11; what each view
 		shows is in 1.17. The page of an activity is extended by each activity (1.15).
+		</p>
+
+		<table>
+		<thead><tr><th scope="col">Page</th><th scope="col">For whom</th><th scope="col">What is drawn on it</th></tr></thead>
+		<tbody>
+			<tr><td>Every page, around <code>body &gt; main</code></td><td>every user</td><td>the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
+			<tr><td>The login page</td><td>a user of the installed version</td><td>the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
+			<tr><td>The home page</td><td>every user</td><td>the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: an activity, with the choice its step names, or a pathway (D29) [322.3], [322.5]</td></tr>
+			<tr><td>The page of a module</td><td>every user</td><td>its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
+			<tr><td>The page of an activity</td><td>every user</td><td>the activity, with its skills, its instruction or its rules, and its difficulty levels [403], [503], [603], [803]; in a pathway, with the choice that its step names [322.5]; then its score [168]; the correction or the solution, when it has one [323]</td></tr>
+			<tr><td>The preferences page</td><td>every user</td><td>for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language and the difficulty level, which are not kept (PF27) [161]. The consent, the reminders and the score display are offered to a logged-in user only [166], [167], [168]</td></tr>
+			<tr><td>The account page</td><td>a logged-in user</td><td>the account, logging out [233], the change of the password, the deletion of the account and the erasure of the history, each deletion announced as irreversible before it is confirmed (C14) [234]</td></tr>
+			<tr><td>The history page</td><td>a logged-in user</td><td>the activities carried out, for each language, and the filters by date, module, activity and skill [312]</td></tr>
+			<tr><td>The pathways page</td><td>a logged-in user</td><td>the pathways of the learning language, the selection of the pathway to follow [164], the activities carried out in each, the requirements of each, the start of an activity of the pathway followed [164], [322.5], and the deletion of the history of a pathway, taking effect once the user confirms (C14) [322.2]</td></tr>
+			<tr><td>The About page</td><td>every user</td><td>the objectives and the features of spli:cs, its authors and its copyright, the information on accessibility [110], and the useful links [130]</td></tr>
+			<tr><td>The legal notice page</td><td>every user</td><td>the legal information and the copyright [121], [122]</td></tr>
+			<tr><td>The licenses page</td><td>every user</td><td>the information about licenses, and how to credit spli:cs [123], [124]</td></tr>
+		</tbody>
+		</table>
+
+		<p>
+		The feedback page is that of swapp (RO1).
 		</p>
 
 	</section>
@@ -4128,10 +4270,18 @@
 	<section class="subssection">
 	<h3>What remains to draw</h3>
 
-		<p>
-		The adventures of Exploration, the games of Recreation and the nuggets of
-		Curiosity.
-		</p>
+		<ul>
+		<li>the adventures of Exploration, the games of Recreation and the nuggets of Curiosity;</li>
+		<li>the score, in its three displays: numerical value, progress bar, smiley [168];</li>
+		<li>the status of the synchronization, on every page of the installed version: success, failure, pending [706], C19;</li>
+		<li>the application menu and the user menu, on a phone as on a computer;</li>
+		<li>the login page: log in, create an account, use spli:cs without logging in;</li>
+		<li>the suggestion: an activity, with the choice its step names, or a pathway [322.3];</li>
+		<li>a pathway: its steps, the activities carried out in it, and the minimum and maximum level of each skill [322.1], [322.4];</li>
+		<li>the history, with its filters by date, module, activity and skill [312];</li>
+		<li>the announcement of an irreversible deletion, and its confirmation, or the password when the account has one (C14);</li>
+		<li>the cards of the four modules on the home page: Curiosity has neither an icon nor a logo.</li>
+		</ul>
 
 		<blockquote role="region" aria-label="Open question" class="info">
 		<p><b>Open question — the look of the activities</b></p>
@@ -4196,8 +4346,8 @@
 
 		<p>
 		The activities offered by the application are organized in four modules: Discovery,
-		Exploration, Recreation and Curiosity. Each activity of a module is suited to a language
-		and to a difficulty level, to help you progress at your own pace. These activities can
+		Exploration, Recreation and Curiosity. Each activity of a module works in one or more
+		languages, and suits one or more difficulty levels, to help you progress at your own pace. These activities can
 		also be grouped in pathways, to guide you through a structured and consistent learning.
 		Moreover, each activity helps you develop specific skills; and while the application
 		follows your results, it also gives you access to additional resources, such as
@@ -4286,7 +4436,7 @@
 			<li>the use without an account only (D45);</li>
 			<li>the existing activities: ListCueS, TextCueS and TwinCueS;</li>
 			<li>the nav;</li>
-			<li>accessibility: contrast, theme, navigation with the keyboard only, and so
+			<li>accessibility: contrast, color scheme, navigation with the keyboard only, and so
 			on;</li>
 			<li>no authentication and no account, hence no history and no pathway.</li>
 		</ul>
@@ -4326,7 +4476,7 @@
 		<h4>The static pages</h4>
 		<ul>
 			<li>Integrate the pages <code>/about</code>, <code>/legal_notices</code> and
-			<code>/licenses</code>, and the link to the Feedback page of SPPAS (RO1).</li>
+			<code>/licenses</code>, and the link to the Feedback page of swapp (RO1).</li>
 		</ul>
 
 	</section>
