@@ -2936,10 +2936,10 @@
 			<tr><td><code>src/history/</code></td><td>The domain History: the activities carried out, and the statistics [330]</td></tr>
 			<tr><td><code>src/pathways/</code></td><td>The domain Pathways: the pathways, and the suggestions [322]</td></tr>
 			<tr><td><code>src/utils/</code></td><td>The utilities, as in sppas</td></tr>
-			<tr><td><code>modules/</code></td><td>The interface: the home page, the other pages, one page per module, the pages of the activities, the HTML nodes</td></tr>
+			<tr><td><code>modules/</code></td><td>The interface, except the pages of <code>pages/</code>: the home page, one page per module, the pages of the activities, the HTML nodes</td></tr>
 			<tr><td><code>modules/app_home/</code></td><td>The home page</td></tr>
-			<tr><td><code>modules/pages/</code></td><td>The other pages: the login page, the pathways page, the history page, the account page, the preferences page, and the About, legal notice and licenses pages</td></tr>
 			<tr><td><code>modules/discovery/</code>, <code>modules/exploration/</code>, <code>modules/recreation/</code>, <code>modules/curiosity/</code></td><td>One <code>app_*</code> package per activity of the module</td></tr>
+			<tr><td><code>pages/</code></td><td>The static pages, as in sppas: the About page, the legal notice page and the licenses page; and the dynamic pages: the login page, the pathways page, the history page, the account page and the preferences page</td></tr>
 			<tr><td><code>statics/</code></td><td>The statics of the client: the CSS, the JavaScript, the logos and the images</td></tr>
 			<tr><td><code>whakerexa/</code></td><td>Whakerexa, which styles the client, and provides the color scheme and the contrast (RO2, C21)</td></tr>
 			<tr><td><code>core/</code></td><td>All the settings of spli:cs, among them the locale</td></tr>
@@ -2968,8 +2968,8 @@
 		</p>
 
 		<p>The implementation model is written in UML. In Python, INTEGER is an
-		<code>int</code>; VARCHAR, TEXT, CHAR and ENUM are a <code>str</code>, an ENUM among
-		its values; BOOLEAN is a <code>bool</code>; DATE is a <code>datetime.date</code>, and
+		<code>int</code>; VARCHAR, TEXT and CHAR are a <code>str</code>; an ENUM is an enumeration of
+		its values, which extends <code>Enum</code>; BOOLEAN is a <code>bool</code>; DATE is a <code>datetime.date</code>, and
 		TIMESTAMP a <code>datetime.datetime</code>. An attribute that may be empty is
 		<code>None</code> when it is. A protected operation is named with <code>_</code>. The
 		fixed knowledge is Python structures. A class of the stereotype «utility» is a module of
@@ -3180,7 +3180,7 @@
 		  <tr><td><code>Activity</code></td><td><code>src/activities/</code></td><td>ACTIVITY, ACTIVITY LEVEL, ACTIVITY LANGUAGE, ACTIVITY RESOURCE, ACTIVITY REQUIREMENT</td><td>T10, T14, T21, T23, T25</td><td>activity, name, description, content, languages</td><td>works_in(language)</td></tr>
 		  <tr><td><code>ActivityRequirement</code></td><td><code>src/activities/</code></td><td>ACTIVITY REQUIREMENT</td><td>T10</td><td>&mdash;</td><td>&mdash;</td></tr>
 		  <tr><td><code>Skill</code></td><td><code>src/activities/</code></td><td>SKILL</td><td>T10, T12, T24</td><td>skill, label, description</td><td>&mdash;</td></tr>
-		  <tr><td><code>Level</code></td><td><code>src/activities/</code></td><td>LEVEL</td><td>T07, T10 to T13, T23, T24, T27</td><td>level, label</td><td>&mdash;</td></tr>
+		  <tr><td><code>Level</code></td><td><code>src/activities/</code></td><td>LEVEL</td><td>T07, T10 to T13, T23, T24, T27</td><td>level, label</td><td>__lt__(other), __le__(other), __gt__(other), __ge__(other), __eq__(other), __hash__()</td></tr>
 		  <tr><td><code>ActivityRules</code></td><td><code>src/activities/</code></td><td>&mdash;</td><td>T11</td><td>&mdash;</td><td>evaluate(what the user did)</td></tr>
 		  <tr><td><code>Pathway</code></td><td><code>src/pathways/</code></td><td>PATHWAY, PATHWAY STEP, PATHWAY REQUIREMENT</td><td>T08, T09, T18, T24, T29</td><td>pathway, title, description, language</td><td>&mdash;</td></tr>
 		  <tr><td><code>PathwayRequirement</code></td><td><code>src/pathways/</code></td><td>PATHWAY REQUIREMENT</td><td>T24</td><td>&mdash;</td><td>&mdash;</td></tr>
@@ -3295,7 +3295,7 @@
 			<tr><td><code>Activity</code></td><td><code>Activity(activity, name, description, content, module, levels, languages, requirements, resources)</code></td><td><code>levels</code>: a list of <code>Level</code>; <code>languages</code>: a list of labels; <code>requirements</code>: a list of <code>ActivityRequirement</code>; <code>resources</code>: a list of <code>Resource</code>.</td></tr>
 			<tr><td><code>ActivityRequirement</code></td><td><code>ActivityRequirement(skill, minimum_level)</code></td><td>A <code>Skill</code> and a <code>Level</code>.</td></tr>
 			<tr><td><code>Skill</code></td><td><code>Skill(skill, label, description)</code></td><td>&mdash;</td></tr>
-			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The label is one of the five difficulty levels (D21).</td></tr>
+			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The key is a positive or zero integer, which orders the levels from the easiest to the hardest: two levels are compared by their keys, and two levels of the same key are equal. The label is one of the five difficulty levels (D21), and carries no order.</td></tr>
 			<tr><td><code>Pathway</code></td><td><code>Pathway(pathway, title, description, language, level, steps, requirements)</code></td><td><code>steps</code>: a list of <code>PathwayStep</code>, in their rank; <code>requirements</code>: a list of <code>PathwayRequirement</code>.</td></tr>
 			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>A <code>Skill</code>, a minimum <code>Level</code> and a maximum <code>Level</code>.</td></tr>
 			<tr><td><code>PathwayStep</code></td><td><code>PathwayStep(rank, activity, choice)</code></td><td>The choice follows its open question [322.5].</td></tr>
@@ -3392,7 +3392,7 @@
 [&lt;&lt;utility&gt;&gt;;ModelActivities]-.-&gt;[ActivityRequirement]
 [Module]module 1-activities 1..*[Activity]
 [Activity]++1-requirements 1..*&gt;[ActivityRequirement]
-[Activity]0..*-levels 1..*&gt;[Level|-level;-label]
+[Activity]0..*-levels 1..*&gt;[Level|-level;-label|+__lt__();+__le__();+__gt__();+__ge__();+__eq__();+__hash__()]
 [Activity]0..*-resources 0..*&gt;[Resource|-resource;-title;-content]
 [ActivityRequirement]0..*-skill 1&gt;[Skill|-skill;-label;-description]
 [ActivityRequirement]0..*-minimum_level 1&gt;[Level]
@@ -4539,7 +4539,13 @@
 			<tr><td><code>Activity</code></td><td><code>works_in(language)</code></td><td>True for each of the languages of the activity, false for any other (R4)</td></tr>
 			<tr><td><code>ActivityRequirement</code></td><td><code>ActivityRequirement(skill, minimum_level)</code></td><td>Waits for the open question of the weight of a skill in an activity. A <code>Skill</code> and a <code>Level</code></td></tr>
 			<tr><td><code>Skill</code></td><td><code>Skill(skill, label, description)</code></td><td>The skill is built with its label and its description</td></tr>
-			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The label is one of the five difficulty levels (D21)</td></tr>
+			<tr><td><code>Level</code></td><td><code>Level(level, label)</code></td><td>The key is a positive or zero integer, and the label is one of the five difficulty levels (D21): any other key or label is refused</td></tr>
+			<tr><td><code>Level</code></td><td><code>__lt__(other)</code></td><td>A level is easier than another one when its key is lower; a value which is not a level is not compared</td></tr>
+			<tr><td><code>Level</code></td><td><code>__le__(other)</code></td><td>A level is easier than another one, or as hard, when its key is lower or equal; a value which is not a level is not compared</td></tr>
+			<tr><td><code>Level</code></td><td><code>__gt__(other)</code></td><td>A level is harder than another one when its key is higher; a value which is not a level is not compared</td></tr>
+			<tr><td><code>Level</code></td><td><code>__ge__(other)</code></td><td>A level is harder than another one, or as hard, when its key is higher or equal; a value which is not a level is not compared</td></tr>
+			<tr><td><code>Level</code></td><td><code>__eq__(other)</code></td><td>Two levels are equal when they have the same key; a value which is not a level is never equal to a level</td></tr>
+			<tr><td><code>Level</code></td><td><code>__hash__()</code></td><td>Two equal levels have the same hash: they are one item of a set</td></tr>
 			<tr><td><code>ActivityRules</code></td><td><code>evaluate(what the user did)</code></td><td>Waits for the open question of how an activity is built: the score of what the user did</td></tr>
 			<tr><td><code>Pathway</code></td><td><code>Pathway(pathway, title, description, language, level, steps, requirements)</code></td><td>The steps are kept in their rank, as a list of <code>PathwayStep</code>; the requirements are a list of <code>PathwayRequirement</code></td></tr>
 			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>A <code>Skill</code>, a minimum <code>Level</code> and a maximum <code>Level</code> [322.4]</td></tr>

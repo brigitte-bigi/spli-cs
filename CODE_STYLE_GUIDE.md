@@ -50,6 +50,15 @@ There can never be too many comments in a program! However, tricky code should n
 commented on but rewritten! In general, the use of comments should be minimized through
 appropriate naming choices and an explicit logical structure.
 
+### Architecture
+
+A package is a folder of Python files; its `__init__.py` file makes it a package.
+
+- The documentation of a package is written in a `README.md` file, in the folder of the
+  package: it describes what the package holds. The `__init__.py` file never holds this
+  documentation.
+- A text file of fewer than 10 lines has no license header.
+
 
 ## Python Programming Language
 
