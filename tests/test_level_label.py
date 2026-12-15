@@ -33,6 +33,7 @@
 import unittest
 
 from splics.src.activities.level_label import splicsLevelLabel
+from splics.src.activities.level_label import splics_level_labels
 
 # ---------------------------------------------------------------------------
 
@@ -40,25 +41,76 @@ from splics.src.activities.level_label import splicsLevelLabel
 class TestLevelLabel(unittest.TestCase):
     """Test the labels of the difficulty levels of spli:cs."""
 
-    def test_members(self):
-        """The five difficulty levels are declared, and nothing else."""
+    def test_init(self):
+        """The five difficulty levels are created, with their values."""
         # The values of the ENUM of the table LEVEL.
-        expected = {"piece of cake", "easy", "medium", "hard", "brain-buster"}
-        self.assertEqual({label.value for label in splicsLevelLabel}, expected)
-        self.assertEqual(len(splicsLevelLabel), 5)
+        self.assertEqual(splics_level_labels.piece_of_cake, "piece of cake")
+        self.assertEqual(splics_level_labels.easy, "easy")
+        self.assertEqual(splics_level_labels.medium, "medium")
+        self.assertEqual(splics_level_labels.hard, "hard")
+        self.assertEqual(splics_level_labels.brain_buster, "brain-buster")
 
-        # Each label is found from its value.
-        self.assertIs(splicsLevelLabel("piece of cake"), splicsLevelLabel.PIECE_OF_CAKE)
-        self.assertIs(splicsLevelLabel("brain-buster"), splicsLevelLabel.BRAIN_BUSTER)
+        # The instance is frozen as soon as it is created.
+        labels = splicsLevelLabel()
+        with self.assertRaises(AttributeError):
+            labels.easy = "very easy"
 
-        # A value which is not one of the five difficulty levels has no label.
-        for value in ("", "Easy", " easy", "very easy", "piece-of-cake"):
-            with self.assertRaises(ValueError):
-                splicsLevelLabel(value)
+    # -----------------------------------------------------------------------
 
-        # A label carries no order: two labels are not compared.
-        with self.assertRaises(TypeError):
-            splicsLevelLabel.EASY < splicsLevelLabel.MEDIUM
+    def test_enter(self):
+        """A with statement gives the instance itself."""
+        labels = splicsLevelLabel()
+        with labels as entered:
+            self.assertIs(entered, labels)
+            self.assertEqual(entered.medium, "medium")
+
+    # -----------------------------------------------------------------------
+
+    def test_exit(self):
+        """Leaving a with statement leaves the labels as they were."""
+        with splicsLevelLabel() as labels:
+            pass
+        self.assertEqual(labels.hard, "hard")
+        self.assertTrue("hard" in labels)
+
+    # -----------------------------------------------------------------------
+
+    def test_contains(self):
+        """A value is one of the labels only if it is equal to one of the five."""
+        for value in ("piece of cake", "easy", "medium", "hard", "brain-buster"):
+            self.assertTrue(value in splics_level_labels)
+
+        # A string which is not one of the five difficulty levels is not a label,
+        # the name of a member included.
+        for value in ("", "Easy", " easy", "very easy", "piece-of-cake", "piece_of_cake"):
+            self.assertFalse(value in splics_level_labels)
+
+        # A value which is not a string is not a label, the frozen flag included.
+        for value in (True, False, 1, None, ["easy"], b"easy"):
+            self.assertFalse(value in splics_level_labels)
+
+    # -----------------------------------------------------------------------
+
+    def test_setattr(self):
+        """No label can be changed, and no attribute can be added."""
+        with self.assertRaises(AttributeError):
+            splics_level_labels.easy = "very easy"
+        with self.assertRaises(AttributeError):
+            splics_level_labels.very_easy = "very easy"
+        with self.assertRaises(AttributeError):
+            splics_level_labels._is_frozen = False
+        self.assertEqual(splics_level_labels.easy, "easy")
+        self.assertFalse("very easy" in splics_level_labels)
+
+    # -----------------------------------------------------------------------
+
+    def test_delattr(self):
+        """No label can be deleted."""
+        with self.assertRaises(AttributeError):
+            del splics_level_labels.easy
+        with self.assertRaises(AttributeError):
+            del splics_level_labels._is_frozen
+        self.assertEqual(splics_level_labels.easy, "easy")
 
 
 if __name__ == "__main__":

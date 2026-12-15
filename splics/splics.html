@@ -2968,8 +2968,8 @@
 		</p>
 
 		<p>The implementation model is written in UML. In Python, INTEGER is an
-		<code>int</code>; VARCHAR, TEXT and CHAR are a <code>str</code>; an ENUM is an enumeration of
-		its values, which extends <code>Enum</code>; BOOLEAN is a <code>bool</code>; DATE is a <code>datetime.date</code>, and
+		<code>int</code>; VARCHAR, TEXT and CHAR are a <code>str</code>; an ENUM is a <code>str</code>, one of
+		the members of a frozen class which holds its values; BOOLEAN is a <code>bool</code>; DATE is a <code>datetime.date</code>, and
 		TIMESTAMP a <code>datetime.datetime</code>. An attribute that may be empty is
 		<code>None</code> when it is. A protected operation is named with <code>_</code>. The
 		fixed knowledge is Python structures. A class of the stereotype «utility» is a module of

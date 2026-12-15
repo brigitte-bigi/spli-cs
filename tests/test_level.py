@@ -32,7 +32,7 @@
 
 import unittest
 
-from splics.src.activities.level_label import splicsLevelLabel
+from splics.src.activities.level_label import splics_level_labels
 from splics.src.activities.level import splicsLevel
 
 # ---------------------------------------------------------------------------
@@ -44,13 +44,18 @@ class TestLevel(unittest.TestCase):
     def test_init(self):
         """A level is created from a valid key and label, and refuses any other."""
         # Each of the five difficulty levels is created, and keeps what it was given.
-        for key, label in enumerate(splicsLevelLabel, start=1):
-            level = splicsLevel(key, label)
-            self.assertEqual(level.get_level(), key)
-            self.assertIs(level.get_label(), label)
+        labels = [splics_level_labels.piece_of_cake,
+                  splics_level_labels.easy,
+                  splics_level_labels.medium,
+                  splics_level_labels.hard,
+                  splics_level_labels.brain_buster]
+        for key in range(5):
+            level = splicsLevel(key + 1, labels[key])
+            self.assertEqual(level.get_level(), key + 1)
+            self.assertEqual(level.get_label(), labels[key])
 
         # Zero is a valid key.
-        level = splicsLevel(0, splicsLevelLabel.EASY)
+        level = splicsLevel(0, splics_level_labels.easy)
         self.assertEqual(level.get_level(), 0)
 
         # The attributes are private: nothing but the two get functions is public.
@@ -64,16 +69,21 @@ class TestLevel(unittest.TestCase):
         # A key which is not an integer is refused, a boolean included.
         for key in (1.0, True, False, "1", None, [1]):
             with self.assertRaises(TypeError):
-                splicsLevel(key, splicsLevelLabel.EASY)
+                splicsLevel(key, splics_level_labels.easy)
 
         # A negative key is refused.
         for key in (-1, -100):
             with self.assertRaises(ValueError):
-                splicsLevel(key, splicsLevelLabel.EASY)
+                splicsLevel(key, splics_level_labels.easy)
 
-        # A label which is not a splicsLevelLabel is refused, its value included.
-        for label in ("easy", "very easy", None, 1, ["easy"]):
+        # A label which is not a string is refused.
+        for label in (None, 1, True, ["easy"], b"easy"):
             with self.assertRaises(TypeError):
+                splicsLevel(1, label)
+
+        # A string which is not one of the five difficulty levels is refused.
+        for label in ("", "Easy", " easy", "very easy", "piece-of-cake", "_is_frozen"):
+            with self.assertRaises(ValueError):
                 splicsLevel(1, label)
 
         # The type of the key is checked before its value, and before the label.
@@ -84,23 +94,23 @@ class TestLevel(unittest.TestCase):
 
     def test_get_level(self):
         """The key of the level is returned, as an integer."""
-        level = splicsLevel(3, splicsLevelLabel.MEDIUM)
+        level = splicsLevel(3, splics_level_labels.medium)
         self.assertEqual(level.get_level(), 3)
         self.assertIs(type(level.get_level()), int)
 
-        level = splicsLevel(0, splicsLevelLabel.MEDIUM)
+        level = splicsLevel(0, splics_level_labels.medium)
         self.assertEqual(level.get_level(), 0)
 
     # -----------------------------------------------------------------------
 
     def test_get_label(self):
-        """The label of the level is returned, as a splicsLevelLabel."""
-        level = splicsLevel(5, splicsLevelLabel.BRAIN_BUSTER)
-        self.assertIs(level.get_label(), splicsLevelLabel.BRAIN_BUSTER)
-        self.assertIs(type(level.get_label()), splicsLevelLabel)
+        """The label of the level is returned, as a string."""
+        level = splicsLevel(5, splics_level_labels.brain_buster)
+        self.assertEqual(level.get_label(), "brain-buster")
+        self.assertIs(type(level.get_label()), str)
 
-        level = splicsLevel(1, splicsLevelLabel.PIECE_OF_CAKE)
-        self.assertIs(level.get_label(), splicsLevelLabel.PIECE_OF_CAKE)
+        level = splicsLevel(1, splics_level_labels.piece_of_cake)
+        self.assertEqual(level.get_label(), "piece of cake")
 
     # -----------------------------------------------------------------------
 
@@ -113,7 +123,7 @@ class TestLevel(unittest.TestCase):
 
         # A level is compared with a level only.
         with self.assertRaises(TypeError):
-            levels[0] < splicsLevelLabel.EASY
+            levels[0] < splics_level_labels.easy
         with self.assertRaises(TypeError):
             levels[0] < 0
 
@@ -127,11 +137,11 @@ class TestLevel(unittest.TestCase):
                 self.assertEqual(levels[i] <= levels[j], i <= j)
 
         # Two levels of the same key are as hard.
-        self.assertTrue(splicsLevel(4, splicsLevelLabel.HARD) <= splicsLevel(4, splicsLevelLabel.HARD))
+        self.assertTrue(splicsLevel(4, splics_level_labels.hard) <= splicsLevel(4, splics_level_labels.hard))
 
         # A level is compared with a level only.
         with self.assertRaises(TypeError):
-            levels[0] <= splicsLevelLabel.EASY
+            levels[0] <= splics_level_labels.easy
         with self.assertRaises(TypeError):
             levels[0] <= 0
 
@@ -146,7 +156,7 @@ class TestLevel(unittest.TestCase):
 
         # A level is compared with a level only.
         with self.assertRaises(TypeError):
-            levels[0] > splicsLevelLabel.EASY
+            levels[0] > splics_level_labels.easy
         with self.assertRaises(TypeError):
             levels[0] > 0
 
@@ -160,11 +170,11 @@ class TestLevel(unittest.TestCase):
                 self.assertEqual(levels[i] >= levels[j], i >= j)
 
         # Two levels of the same key are as hard.
-        self.assertTrue(splicsLevel(4, splicsLevelLabel.HARD) >= splicsLevel(4, splicsLevelLabel.HARD))
+        self.assertTrue(splicsLevel(4, splics_level_labels.hard) >= splicsLevel(4, splics_level_labels.hard))
 
         # A level is compared with a level only.
         with self.assertRaises(TypeError):
-            levels[0] >= splicsLevelLabel.EASY
+            levels[0] >= splics_level_labels.easy
         with self.assertRaises(TypeError):
             levels[0] >= 0
 
@@ -179,11 +189,11 @@ class TestLevel(unittest.TestCase):
                 self.assertEqual(levels[i] != levels[j], i != j)
 
         # Two distinct objects of the same key are equal.
-        self.assertTrue(splicsLevel(2, splicsLevelLabel.EASY) == splicsLevel(2, splicsLevelLabel.EASY))
+        self.assertTrue(splicsLevel(2, splics_level_labels.easy) == splicsLevel(2, splics_level_labels.easy))
 
         # A value which is not a level is never equal to a level, its key and its label included.
         self.assertFalse(levels[1] == 2)
-        self.assertFalse(levels[1] == splicsLevelLabel.EASY)
+        self.assertFalse(levels[1] == splics_level_labels.easy)
         self.assertFalse(levels[1] == None)
         self.assertTrue(levels[1] != 2)
 
@@ -191,8 +201,8 @@ class TestLevel(unittest.TestCase):
 
     def test_hash(self):
         """Two equal levels have the same hash, and a level can be an item of a set."""
-        first = splicsLevel(2, splicsLevelLabel.EASY)
-        second = splicsLevel(2, splicsLevelLabel.EASY)
+        first = splicsLevel(2, splics_level_labels.easy)
+        second = splicsLevel(2, splics_level_labels.easy)
         self.assertEqual(hash(first), hash(second))
 
         # Two equal levels are one item of a set, and one key of a dictionary.
@@ -210,11 +220,11 @@ class TestLevel(unittest.TestCase):
         :return: (list) The five splicsLevel, of keys 1 to 5
 
         """
-        return [splicsLevel(1, splicsLevelLabel.PIECE_OF_CAKE),
-                splicsLevel(2, splicsLevelLabel.EASY),
-                splicsLevel(3, splicsLevelLabel.MEDIUM),
-                splicsLevel(4, splicsLevelLabel.HARD),
-                splicsLevel(5, splicsLevelLabel.BRAIN_BUSTER)]
+        return [splicsLevel(1, splics_level_labels.piece_of_cake),
+                splicsLevel(2, splics_level_labels.easy),
+                splicsLevel(3, splics_level_labels.medium),
+                splicsLevel(4, splics_level_labels.hard),
+                splicsLevel(5, splics_level_labels.brain_buster)]
 
 
 if __name__ == "__main__":

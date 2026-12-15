@@ -30,7 +30,7 @@
 
 """
 
-from .level_label import splicsLevelLabel
+from .level_label import splics_level_labels
 
 # ---------------------------------------------------------------------------
 
@@ -57,35 +57,36 @@ class splicsLevel:
     another type raises TypeError, and such a value is never equal to it.
 
     :example:
-    >>> level = splicsLevel(2, splicsLevelLabel.EASY)
+    >>> level = splicsLevel(2, splics_level_labels.easy)
     >>> level.get_level()
     2
     >>> level.get_label()
-    <splicsLevelLabel.EASY: 'easy'>
-    >>> level < splicsLevel(3, splicsLevelLabel.MEDIUM)
+    'easy'
+    >>> level < splicsLevel(3, splics_level_labels.medium)
     True
 
     """
 
-    def __init__(self, level: int, label: splicsLevelLabel):
+    def __init__(self, level: int, label: str):
         """Create a difficulty level from its key and its label.
 
         Both values are checked before anything is stored: an invalid value
         is refused, and no level is created.
 
         :example:
-        >>> splicsLevel(1, splicsLevelLabel.PIECE_OF_CAKE).get_label()
-        <splicsLevelLabel.PIECE_OF_CAKE: 'piece of cake'>
-        >>> splicsLevel(-1, splicsLevelLabel.EASY)
+        >>> splicsLevel(1, splics_level_labels.piece_of_cake).get_label()
+        'piece of cake'
+        >>> splicsLevel(-1, splics_level_labels.easy)
         ValueError("Given level must be a positive or zero integer. Got '-1' instead.")
-        >>> splicsLevel(1, "easy")
-        TypeError("Given label must be a splicsLevelLabel. Got '<class 'str'>' instead.")
+        >>> splicsLevel(1, "very easy")
+        ValueError("Given label must be one of the five difficulty levels. Got 'very easy' instead.")
 
         :param level: (int) The key of the level: a positive or zero integer, which orders the levels
-        :param label: (splicsLevelLabel) The label of the level, one of the five difficulty levels
+        :param label: (str) The label of the level, one of the five difficulty levels
         :raises: TypeError: The given key is not an integer
         :raises: ValueError: The given key is negative
-        :raises: TypeError: The given label is not a splicsLevelLabel
+        :raises: TypeError: The given label is not a string
+        :raises: ValueError: The given label is not one of the five difficulty levels
 
         """
         # The type is compared exactly, so that a boolean, which Python
@@ -96,11 +97,12 @@ class splicsLevel:
         if level < 0:
             raise ValueError(f"Given level must be a positive or zero integer. "
                              f"Got '{level}' instead.")
-        # The enumeration holds the five difficulty levels and nothing else:
-        # a label of this type is always one of them.
-        if type(label) is not splicsLevelLabel:
-            raise TypeError(f"Given label must be a splicsLevelLabel. "
+        if type(label) is not str:
+            raise TypeError(f"Given label must be a string. "
                             f"Got '{type(label)}' instead.")
+        if label not in splics_level_labels:
+            raise ValueError(f"Given label must be one of the five difficulty levels. "
+                             f"Got '{label}' instead.")
 
         # The key of the level, by which the other classes refer to it, and
         # which orders the levels from the easiest to the hardest.
@@ -125,10 +127,10 @@ class splicsLevel:
 
     # -----------------------------------------------------------------------
 
-    def get_label(self) -> splicsLevelLabel:
+    def get_label(self) -> str:
         """Return the label of the level.
 
-        :return: (splicsLevelLabel) The label, one of the five difficulty levels
+        :return: (str) The label, one of the five difficulty levels
 
         """
         return self.__label

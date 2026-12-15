@@ -38,6 +38,8 @@ not the changes themselves.
 
 - Special characters like page break must be avoided.
 - Indentation must use 4 spaces everywhere.
+- Two blocks of code which do not do the same thing are separated by a blank line; a
+  check which ends a function early is such a block.
 
 ### Commenting
 
@@ -175,6 +177,150 @@ These adaptations are essential for maintaining efficient and accessible
 coding practices while adhering to the general spirit of Python's style 
 guidelines. They ensure that the code remains functional and clean, while 
 also addressing the specific needs of developers with visual impairments.
+
+
+## spli:cs specific rules
+
+The rules below complete the previous ones for the code of spli:cs. The class
+`splicsLevel`, in `splics/src/activities/level.py`, and its tests, in
+`tests/test_level.py`, follow all of them: read them before writing a class.
+
+### Files and classes
+
+- A text file of 10 lines or more starts with the license header of the project, as
+  `level.py` does: the fields `:filename:`, `:author:`, `:contact:` and `:summary:`, then
+  the notice of the GNU Affero General Public License.
+- A line of dashes separates the imports from the class.
+- Every class of spli:cs takes the prefix `splics`: `class splicsLevel:`. The test class
+  of a class takes its name without the prefix: `class TestLevel(unittest.TestCase):`.
+- Inside a class, the constructor comes first, then the public methods, then the private
+  methods, then the methods that override those of Python. Each group has a title between
+  two lines of dashes (`# Public methods`, `# Private methods`, `# Overrides`), and a line
+  of dashes separates each method from the next one.
+
+### Attributes
+
+- Every attribute is private: its name starts with two underscores (`self.__level`).
+- A caller reads an attribute through its get function (`get_level()`), never through a
+  property.
+- A mutable attribute has no get function: it is never returned.
+- An attribute which never changes after the creation of the object has no set function.
+- Every attribute is created in the constructor, under a comment which says what it is
+  for, where its value comes from, and whether it can change:
+
+```python
+>>> # The key of the level, by which the other classes refer to it, and
+>>> # which orders the levels from the easiest to the hardest.
+>>> # It is given at the creation, and never changes.
+>>> self.__level = level
+```
+
+### Checking values and raising errors
+
+- Every value that a method receives is checked before anything is stored or changed: a
+  refused value leaves the object as it was, or creates no object.
+- The type is checked first, then the value: a value of a wrong type raises `TypeError`,
+  and a value out of its domain raises `ValueError`.
+- A type is compared exactly, with `type(level) is not int`: `isinstance()` would accept a
+  boolean as an integer, since Python derives `bool` from `int`.
+- The domain of each value is stated and checked: a key is an integer, positive or zero,
+  never a negative number, a float or a boolean.
+- The message of an error says what was expected, and what was received:
+  `f"Given level must be an integer. Got '{type(level)}' instead."`.
+
+### Closed sets of values
+
+- A closed set of values is held by a frozen class, as `splicsLevelLabel` in
+  `level_label.py` and the classes of `splics/core/splicssg.py`, never by a tuple or a
+  list of strings, nor by a class which extends `Enum`: a frozen class takes less memory,
+  and its members are read faster.
+
+The two were measured with the five labels of the difficulty levels, on Python 3.14:
+
+| Measure                             | `Enum`             | Frozen class |
+|-------------------------------------|--------------------|--------------|
+| Memory, at the creation             | 4511 to 4791 bytes | 3880 bytes   |
+| Reading a member                    | 88 ns              | 23 ns        |
+| Checking that a value is a member   | 179 ns             | 161 ns       |
+
+The check is faster only if `__contains__` refuses a value which is not a string, then
+searches the values of the dictionary: a loop over the dictionary which skips
+`_is_frozen` takes 264 to 313 ns, longer than `Enum`.
+
+- Each value is a member of the frozen class, read by its name
+  (`splics_level_labels.easy`). The class refuses to set, change or delete a member once
+  it is created. Its members are constants, which the rules on attributes do not concern.
+- The file of a frozen class creates its single instance, which the other classes use:
+  `splics_level_labels = splicsLevelLabel()`.
+- The frozen class defines `__contains__`, so that a value received from a caller is
+  checked with `in`: `if label not in splics_level_labels:`.
+- A closed set of values carries no order of its own. When the objects that hold its
+  values are ordered, the order is carried by one of their attributes, and the
+  comparisons belong to their class: the levels are compared by their keys, and their
+  labels are never compared.
+
+### Comparisons
+
+- A class whose objects are ordered defines `__lt__`, `__le__`, `__gt__`, `__ge__` and
+  `__eq__`, all on the same attribute. Python derives `__ne__` from `__eq__`.
+- A class which defines `__eq__` also defines `__hash__`, on the same attribute: Python
+  removes the hash of a class that defines `__eq__`, and its objects could no longer be
+  items of a set, or keys of a dictionary.
+- A comparison with an object of another type returns `NotImplemented`. Python then
+  raises `TypeError` for an order, and answers `False` for an equality.
+
+### Documentation strings and comments
+
+- The docstring of a class says what its objects are, the role they play in the
+  application, what never changes in them, and how they are compared. It ends with an
+  example.
+- The docstring of a method gives, after its summary, a paragraph for what the summary
+  does not say, if anything: the particular cases, and the refusals. Then come, in this
+  order, the fields that apply to the method:
+  - `:example:`, with the normal case and each refusal; an error is written as
+    `ValueError("Given level must be a positive or zero integer. Got '-1' instead.")`;
+  - `:param name: (type)`, followed by the meaning of the value and its domain;
+  - `:raises:`, one line for each error that the caller can receive, even when Python
+    raises it after a `NotImplemented`;
+  - `:return: (type)`, followed by the meaning of the value returned.
+- What is not finished is said by a `# TODO:` comment, which says what remains to do,
+  and how: the code never looks finished when it is not.
+
+```python
+>>> # TODO: The name of a level is to be shown in the language of the
+>>> #       interface: it is to be taken from the translation of its value,
+>>> #       in a .po file, with gettext.
+```
+
+- A comment explains every check whose reason is not obvious when reading it:
+
+```python
+>>> # The type is compared exactly, so that a boolean, which Python
+>>> # derives from int, is refused as a key.
+>>> if type(level) is not int:
+```
+
+### Tests
+
+- The tests stand in `tests/`, at the root of the repository. They are written with the
+  standard module `unittest`, and run with `python -m unittest discover -s tests`.
+- Each class has one test class, in a file named after the file of the class:
+  `tests/test_level.py` for `level.py`.
+- Each method, the constructor, the protected methods and the methods that override those
+  of Python included, has one test method, and one only, named after it: `test_init`,
+  `test_get_level`, `test_lt`.
+- A test method checks the normal case, each refusal and the error it raises, the limits
+  of the domain (zero for a key), and the values that a careless check would accept (a
+  boolean for an integer, a string which is not one of the members of a frozen class).
+- The docstring of a test method states the behavior it checks, and a comment introduces
+  each group of assertions.
+- The data that several test methods use is built by a private method of the test class.
+- The coverage of the tests is measured with `coverage`:
+  `python -m coverage run -m unittest discover -s tests`, then
+  `python -m coverage report -m`, which lists the lines that no test runs.
+- The tests are checked with `mutmut`, which changes the code, one small change at a time,
+  and runs the tests on each changed version: a change that no test detects shows a case
+  that the tests do not check, and a test is written for it.
 
 
 ## Javascript Programming Language
