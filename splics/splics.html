@@ -2739,15 +2739,27 @@
 
 		<p>
 		<b>The client relies on JavaScript, CSS and HTML5</b>, in their modern versions, for
-		a better accessibility. Its interface is written in object-oriented JavaScript, with no
-		external dependency, to keep it light, accessible and independent, and open enough to
-		add more complex modules when needed, in particular for the teaching activities. It is
+		a better accessibility. Its interface is written in HTML and CSS. Its JavaScript is
+		object-oriented, with no external dependency, to keep it light, accessible and
+		independent, and it only routes: it sends the requests of the page to the server, and
+		relays the responses to the page. It is
 		styled by Whakerexa, a framework designed to produce accessible web content with a
 		minimum of complexity: it provides CSS components and JavaScript scripts, favors a
 		readable HTML little cluttered with classes, and holds its main properties — colors,
 		fonts, borders, and so on — in variables, which lets the graphic style be adapted
 		quickly to different needs. The navigation relies on fixed buttons of the application menu and of
 		the user menu, and on a simplified routing. The web browser keeps nothing: no cookie, no local storage (C1).
+		</p>
+
+		<p>
+		<b>The texts are translated by the server.</b> Every text that the user reads — the texts of
+		the pages, the messages, and the fixed knowledge: the modules, the activities, the pathways,
+		the skills, the levels, the requirements and the resources — is written in English in the
+		code, and translated with gettext into the language of the application when the page is
+		produced. That language is the one held by the preferences of the logged-in user, or the one
+		that the user who is not logged in set for their use [161], [165]. A text is therefore never
+		translated once and for all, when its module is imported. JavaScript holds no text. The
+		languages of the application are those whose catalog is installed.
 		</p>
 
 		<table>
@@ -2942,7 +2954,7 @@
 			<tr><td><code>pages/</code></td><td>The static pages, as in sppas: the About page, the legal notice page and the licenses page; and the dynamic pages: the login page, the pathways page, the history page, the account page and the preferences page</td></tr>
 			<tr><td><code>statics/</code></td><td>The statics of the client: the CSS, the JavaScript, the logos and the images</td></tr>
 			<tr><td><code>whakerexa/</code></td><td>Whakerexa, which styles the client, and provides the color scheme and the contrast (RO2, C21)</td></tr>
-			<tr><td><code>core/</code></td><td>All the settings of spli:cs, among them the locale</td></tr>
+			<tr><td><code>core/</code></td><td>All the settings of spli:cs, among them the locale: in <code>core/locale/</code>, the gettext catalogs of the domain <code>splics</code>, one folder per language of the application, as in sppas</td></tr>
 			<tr><td><code>bin/</code></td><td>The command-line entry points: the program that starts spli:cs, and the computation of the statistics by the administrator (T20, RO4)</td></tr>
 			<tr><td><code>etc/</code></td><td>The configuration files</td></tr>
 			<tr><td><code>resources/</code></td><td>The resources that the activities use, provided with spli:cs: for example, the file of the Cued Speech rules of a language, which Phonemi:cs uses, or what the automatic coding needs, which TextCueS, ListCueS and TwinCueS use. sppas finds them in <code>$SPPAS/resources</code>, because spli:cs defines <code>$SPPAS</code></td></tr>
@@ -3139,9 +3151,12 @@
 		<code>app_*</code> package of each activity extends with what is specific to
 		it.</p>
 
-		<p>JavaScript is interface support. Each action of the user is a request, which the
-		elements of the page carry and the server reads; JavaScript holds no business logic,
-		and takes no decision on the treatments to run. An activity adds the JavaScript it
+		<p>The interface is written in HTML and CSS, and the business logic in Python: the two
+		communicate through HTTP, and JavaScript is the tool that carries out this communication.
+		JavaScript routes: each action of the user is a request, which the elements of the page
+		carry; JavaScript sends it to the server as a POST, receives the response, and relays it
+		to the page. It has this role only, and must have no other: it holds no text, no business
+		logic, and takes no decision on the treatments to run. An activity adds the JavaScript it
 		needs, in its own package (1.12, 1.14).</p>
 
 		<p>The view carries the cross-cutting requirements: contrast, legibility, text
@@ -3191,6 +3206,7 @@
 		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07 to T11, T13, T15, T16, T19, T29</td><td>preferences, learning language, language of the application, score display, reminders</td><td>get(preference), set(preference, value)</td></tr>
 		  <tr><td><code>Session</code></td><td><code>src/accounts/</code></td><td>SESSION</td><td>T02, T05, T06, T15, T16, T19</td><td>session, last action time, /expiry</td><td>reset(), is_expired(period)</td></tr>
 		  <tr><td><code>ActivityCarriedOut</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T09 to T12, T16 to T20, T29</td><td>activity carried out, language, date, score</td><td>complete(score, level)</td></tr>
+		  <tr><td><code>Translator</code></td><td><code>core/</code></td><td>&mdash;</td><td>Every treatment that shows a page, in the language of the application that T07 and T27 set</td><td>translators</td><td>get_languages(), translate(message, language), set_sppas_language(language)</td></tr>
 		  <tr><td>none</td><td>&mdash;</td><td>LANGUAGE</td><td>T07, T08, T13, T23, T27, T29</td><td colspan="2">Read from the API of SPPAS when it is needed, and held by nobody (A5)</td></tr>
 		</tbody>
 		</table>
@@ -3232,7 +3248,12 @@
 		logged in, or who did not allow anonymous data collection (C7), and records an activity at a step of a pathway only if it is the activity of that step (C9).</p>
 
 		<p><b>What sppas already holds is not held again here.</b> The languages
-		are the API of SPPAS (A5); the Feedback page is swapp's (RO1). What spli:cs adds is the
+		are the API of SPPAS (A5); the Feedback page is swapp's (RO1). The translation is the
+		<code>TranslatorManager</code> of sppas, with two adjustments in sppas: the folder of the
+		catalogs is given to it, and the messages of sppas no longer depend on a single translator
+		for the whole process. spli:cs holds one <code>TranslatorManager</code> per language of the
+		application, and sets the language of sppas to the language of the application, so that the
+		messages of sppas that it shows are in that language. What spli:cs adds is the
 		knowledge of its activities and of its
 		pathways, and the data of its accounts.</p>
 
@@ -3300,6 +3321,7 @@
 			<tr><td><code>PathwayRequirement</code></td><td><code>PathwayRequirement(skill, minimum_level, maximum_level)</code></td><td>A <code>Skill</code>, a minimum <code>Level</code> and a maximum <code>Level</code>.</td></tr>
 			<tr><td><code>PathwayStep</code></td><td><code>PathwayStep(rank, activity, choice)</code></td><td>The choice follows its open question [322.5].</td></tr>
 			<tr><td><code>Resource</code></td><td><code>Resource(resource, title, content)</code></td><td>&mdash;</td></tr>
+			<tr><td><code>Translator</code></td><td><code>Translator()</code></td><td>Created once, when spli:cs starts. For each language whose catalog of the domain <code>splics</code> is installed in <code>core/locale/</code>, it holds one <code>TranslatorManager</code> of sppas, given that folder: these languages are the languages of the application.</td></tr>
 		</tbody>
 		</table>
 
@@ -3424,6 +3446,8 @@
 [&lt;&lt;utility&gt;&gt;;ModelHistory]-.-&gt;[OnlineServer]
 [Synchronization|-pending;-status|+synchronize()]-.-&gt;[OnlineServer]
 [Synchronization]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
+
+[Translator|-translators|+get_languages();+translate();+set_sppas_language()]-.-&gt;[TranslatorManager of sppas]
 [Synchronization]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelHistory]
 [OnlineServer]-.-&gt;[online server]</code></pre>
 
@@ -3439,7 +3463,7 @@
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Operations</th><th scope="col">What it shows</th></tr></thead>
 		<tbody>
-		  <tr><td><code>MainView</code></td><td>populate_body_nav(), #populate_head_css(), #populate_head_js(), #populate_body_header(), #populate_body_footer(), #language()</td><td>Every page, around <code>body &gt; main</code>: the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
+		  <tr><td><code>MainView</code></td><td>populate_body_nav(), #populate_head_css(), #populate_head_swapp_identity(), #populate_head_js(), #populate_body_header(), #populate_body_footer(), #language()</td><td>Every page, around <code>body &gt; main</code>: the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
 		  <tr><td><code>LoginView</code></td><td>populate_tree_content(record)</td><td>The login page, in the installed version: the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
 		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: an activity, with the choice its step names, or a pathway (D29) [322.3], [322.5]</td></tr>
 		  <tr><td><code>ModuleView</code></td><td>populate_tree_content(record)</td><td>The page of a module: its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
@@ -3465,13 +3489,15 @@
 		<code>body &gt; main</code> and the title of the page; the footer, with the dialog of the
 		exit, which <code>swappBaseResponse</code> handles: the local server of spli:cs stops as SPPAS
 		does; the head, with the CSS and the JavaScript of Whakerexa and those that the applications
-		of swapp share, what identifies SPPAS in it being replaced (Annex: What is expected of sppas, and not in its current version).
+		of swapp share, what identifies SPPAS in it being replaced.
 		<code>MainView</code> is built with the record, which the constructor of
-		<code>swappBaseView</code> keeps (Annex: What is expected of sppas, and not in its current version): its
+		<code>swappBaseView</code> keeps: its
 		operations read it there. They build: <code>#populate_head_css()</code>, in the head, the
 		CSS of spli:cs, <code>splics.css</code>, and its only theme, <code>splics_theme.css</code>,
 		declared to the head with <code>set_themes()</code> and <code>set_default_theme()</code> of
-		<code>swappHeadNode</code> (C21); <code>#populate_head_js()</code>, in the head, the
+		<code>swappHeadNode</code> (C21); <code>#populate_head_swapp_identity()</code>, in the head, in
+		place of what identifies SPPAS, the link of the theme of spli:cs, <code>splics_theme.css</code>,
+		with the identifier <code>wexa-theme</code>; <code>#populate_head_js()</code>, in the head, the
 		JavaScript of the client of spli:cs (1.12);
 		<code>#populate_body_header()</code>, the fixed buttons of the application menu and of the user
 		menu, in the header (1.12); <code>populate_body_nav()</code>, the nav, with the two
@@ -3479,7 +3505,7 @@
 		Journal of SPPAS; <code>#populate_body_footer()</code>, in the footer, the status of the
 		synchronization, in the installed version (C19), in place of the banner and the copyright of
 		SPPAS. With <code>#language()</code>, which redefines a protected operation of
-		<code>swappBaseView</code> (Annex: What is expected of sppas, and not in its current version),
+		<code>swappBaseView</code>,
 		<code>MainView</code> gives the <code>lang</code> attribute of <code>html</code> the
 		language of the application, from the record [165].</p>
 
@@ -3549,7 +3575,7 @@
 [HTMLNode]^-[PreferencesPanelNode]
 [HTMLNode]^-[ProfileNode]
 [HTMLNode]^-[HistoryTableNode]
-[swappBaseView||#language()]^-[MainView||+populate_body_nav();#populate_head_css();#populate_head_js();#populate_body_header();#populate_body_footer();#language()]
+[swappBaseView||#populate_head_swapp_identity();#language()]^-[MainView||+populate_body_nav();#populate_head_css();#populate_head_swapp_identity();#populate_head_js();#populate_body_header();#populate_body_footer();#language()]
 [MainView]^-[LoginView]
 [MainView]^-[HomeView]
 [MainView]^-[ModuleView]
@@ -3659,7 +3685,7 @@
 		swapp (RO1), are served by <code>swappPagesData</code>, which is given them.
 		<code>swappDispatcher</code>, given <code>MainWebData</code> and these pages, asks them for
 		the response of the page asked for, and answers a name that none of them knows with the page
-		not found of swapp (Annex: What is expected of sppas, and not in its current version).</p>
+		not found of swapp.</p>
 
 		<p><code>OnlineServerResponseRecipe</code> answers, on the online server, the
 		requests of the local servers: whether an identifier is free, the account and its
@@ -4569,7 +4595,12 @@
 			<tr><td><code>Session</code></td><td><code>is_expired(period)</code></td><td>Waits for the open question of the unit of the period of inactivity. Expired when the period has elapsed since the last action time [232.3]</td></tr>
 			<tr><td><code>ActivityCarriedOut</code></td><td><code>ActivityCarriedOut(activity_carried_out, account, activity, pathway_step, language)</code></td><td>The pathway step is empty outside any pathway (R21); the date is the current time; the level and the score are empty (T10)</td></tr>
 			<tr><td><code>ActivityCarriedOut</code></td><td><code>complete(score, level)</code></td><td>The score and the level are set; the level stays empty when the activity was carried out at no difficulty level (R26)</td></tr>
+			<tr><td><code>Translator</code></td><td><code>Translator()</code></td><td>One <code>TranslatorManager</code> for each catalog installed in <code>core/locale/</code>, and no other</td></tr>
+			<tr><td><code>Translator</code></td><td><code>get_languages()</code></td><td>The languages of the application are exactly those whose catalog is installed</td></tr>
+			<tr><td><code>Translator</code></td><td><code>translate(message, language)</code></td><td>A message is returned translated into the given language; a message that the catalog does not hold is returned unchanged; a language which is not a language of the application is refused</td></tr>
+			<tr><td><code>Translator</code></td><td><code>set_sppas_language(language)</code></td><td>The messages of sppas are then translated into the given language; a language which is not a language of the application is refused</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_head_css()</code></td><td>The head holds <code>splics.css</code>, and <code>splics_theme.css</code>, declared as the only theme and the default one (C21)</td></tr>
+			<tr><td><code>MainView</code></td><td><code>#populate_head_swapp_identity()</code></td><td>The head holds the link of <code>splics_theme.css</code>, with the identifier <code>wexa-theme</code>, and nothing that identifies SPPAS: neither <code>sppas5.ico</code>, nor <code>main_swapp_identity.css</code>, nor <code>main_swapp_theme.css</code>, nor <code>sppas.js</code></td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_head_js()</code></td><td>The head holds the JavaScript of the client of spli:cs (1.12)</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_body_header()</code></td><td>The header holds the fixed buttons of the application menu and of the user menu (1.12)</td></tr>
 			<tr><td><code>MainView</code></td><td><code>populate_body_nav()</code></td><td>The application menu leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu sets the color scheme and the contrast, and leads to the preferences page and, when the record says so, to the account page of a logged-in user; in the language of the application that the record carries, on a static page as on a dynamic one [151], [152], [165]</td></tr>
@@ -4761,35 +4792,19 @@
 	<!-- ------------------------------------------------------- -->
 
 	<section>
-	<h2>Annex: What is expected of sppas, and not in its current version</h2>
+	<h2>Annex: What is expected of sppas</h2>
 
 		<p>The classes of spli:cs extend those of swapp, the web application of sppas: what sppas
 		already does is not programmed again (1.17, 1.18), and what is inherited from sppas is tested
-		in sppas. This annex lists what spli:cs expects of sppas, and what the current version of sppas
-		does not provide.</p>
+		in sppas. spli:cs requires sppas from its version 5.2.1. This annex lists what spli:cs
+		expects of sppas, and what sppas does not provide yet.</p>
 
 		<ul>
-			<li><code>swappBaseView</code>: the constructor keeps what it receives, before it calls the
-			operations that build the page, which can then read it. <code>MainView</code> is built with
-			the record, and its operations read it there (1.17).</li>
-			<li><code>swappBaseView</code>: a protected operation, <code>_language()</code>, on the model
-			of <code>_home_target()</code> and <code>_form_id()</code>, which returns the language that
-			the constructor gives the <code>lang</code> attribute of <code>html</code>: by default, the
-			language that the configuration of sppas gives, as now. <code>MainView</code> redefines it,
-			and returns the language of the application, from the record [165] (1.17).</li>
-			<li><code>swappBaseView</code>: what identifies SPPAS in the head can be replaced by a
-			view that extends it: the favicon <code>sppas5.ico</code>,
-			<code>main_swapp_identity.css</code>, which holds the font and the colors of SPPAS, the theme
-			<code>main_swapp_theme.css</code>, and <code>sppas.js</code>, which loads the managers of the
-			applications of SPPAS. <code>MainView</code> replaces them with those of spli:cs
-			(1.17).</li>
-			<li>The script that starts each page, <code>JS_BOOT_PAGE</code>, registers the keys of the
-			Journal, of the Dashboard and of the theme, whose buttons the nav of spli:cs does not hold: a
-			key is registered only when the page holds its button.</li>
-			<li><code>swappDispatcher</code> serves the applications and the pages it is given: by
-			default, those of SPPAS, which <code>swapps.py</code> declares, as now. spli:cs gives it
-			<code>MainWebData</code>, and <code>swappPagesData</code> with its static pages and the
-			feedback page of swapp (1.18).</li>
+			<li><code>TranslatorManager</code>: the folder of the catalogs is given to it, in place of
+			the one of sppas, so that spli:cs loads the catalogs of its domain from
+			<code>core/locale/</code>; and the messages of sppas no longer depend on a single
+			translator for the whole process, so that each page shows the messages of sppas in the
+			language of the application of its request [165] (1.12, 1.16).</li>
 		</ul>
 
 	</section>

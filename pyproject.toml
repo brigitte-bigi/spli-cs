@@ -41,7 +41,7 @@
     # See 'sppas/etc/features.ini' for the list of features dependencies.
     dependencies = [
         "certifi",
-        "sppas >= 5.2, < 5.4",
+        "sppas >= 5.2.1, < 5.4",
     ]
 
 [project.urls]

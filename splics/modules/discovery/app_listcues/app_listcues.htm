@@ -1,0 +1,1262 @@
+<!-- ====================== USER MANUAL ============================ -->
+
+
+<section class="chapter">
+<h1>User manual</h1>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>Overview</h2>
+
+		<p>
+			ListCueS goes the other way from TextCueS: you give a sequence of Cued Speech keys,
+			and it lists the sequences of sounds these keys can code, with the words of the
+			language which are pronounced so.
+		</p>
+
+		<p>
+			It opens on a welcome page, where you choose the language. The conversion page
+			follows, where you enter the keys and see the result.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The welcome page</h2>
+
+		<p>
+			On the welcome page, YOYO says hello. Below, choose the language in the list
+			<b>I select the language:</b>, then click the button <b>Start</b>. The
+			conversion page opens.
+		</p>
+
+		<p>
+			<button type="button" tabindex="-1" aria-hidden="true">Start</button>
+		</p>
+
+		<p>
+			The language is chosen here only. To change it, come back to the welcome page.
+		</p>
+
+		<p>
+			When no language can be used, YOYO says so in place of hello, the list is not
+			shown, and the button <b>Start</b> does not answer.
+		</p>
+
+		<p>
+			The address of the conversion page is not the same each time you start. To come
+			back to ListCueS later, keep the address of the welcome page, which ends with
+			<code>listcues.html</code>.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The conversion page</h2>
+
+		<section class="subssection">
+		<h3>Entering the keys</h3>
+
+			<p>
+				Write the keys in the field <b>I enter a sequence of keys:</b>. A key is written
+				with its shape, a hyphen, and its position, for example <code>1-s</code>. The
+				keys are separated by a dot, for example <code>1-s.3-t</code>. You can enter from
+				1 to 7 keys. The spaces you type are not taken into account.
+			</p>
+
+			<p>
+				Above the field, a piano gives the keys of the language, in two groups:
+				<b>Shape</b>, with the hand of YOYO, and <b>Position</b>, with the face of YOYO.
+				Each key of the piano shows its sounds, its picture, and its code under the
+				picture. When a shape can also code no consonant, or a position no vowel, its
+				sounds end with &empty;. The piano writes the keys in the field when you click
+				them, instead of typing them.
+			</p>
+
+			<p>
+				The shape that codes no consonant and the position that codes no vowel are not on
+				the piano: you type them in the field.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The result</h3>
+
+			<p>
+				Click <b>Validate</b>. The page is loaded again, with a table of two columns:
+			</p>
+			<ul>
+				<li><b>Pronunciation</b> -- a sequence of sounds that the keys can code, the
+				sounds joined by a hyphen;</li>
+				<li><b>Words</b> -- the words of the language which are pronounced so, separated
+				by commas. The cell is empty when no word is pronounced so.</li>
+			</ul>
+
+			<p>
+				Only the sequences of sounds which could be pronounced in the language are
+				listed: every group of four sounds in a row is found in a word of the language.
+			</p>
+
+			<p>
+				When the field is empty, YOYO asks you for 1 to 7 keys. When no sequence of sounds
+				can be pronounced, YOYO says so. When the keys are not written as above, or a
+				code is not one of the language, YOYO says so, with the details.
+			</p>
+		</section>
+	</section>
+
+
+</section>
+
+
+
+
+<!-- ====================== DEVELOPER MANUAL ======================= -->
+
+
+<section class="chapter">
+<h1>Developer manual</h1>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>Organization</h2>
+
+		<p>
+			The application lives in <code>splics/modules/discovery/app_listcues/</code>, an
+			activity of the Discovery module. It follows the MVC pattern.
+		</p>
+		<ul>
+			<li><code>app_listcues.py</code> -- <code>splicsListCueSWebData</code>: the identity
+			of the application (its module, its name, its icon, its description, its theme
+			<code>splics</code>), and the pages it bakes: the welcome page
+			<code>listcues.html</code>, and every page <code>listcues_&lt;hex&gt;.html</code>
+			of the conversion.</li>
+			<li><code>listcues_maker.py</code> -- <code>splicsListCueSResponseRecipe</code>, the
+			recipe of these pages: it receives the events, and says whether the page is created
+			again.</li>
+			<li><code>listcues_controller.py</code> -- <code>splicsListCueSController</code>: it
+			sets the language in the model, converts the sequence of keys received, and fills
+			the view.</li>
+			<li><code>listcues_record.py</code> -- <code>splicsListCueSRecord</code>: the
+			language and the sequence of keys, and the extras for the views.</li>
+			<li><code>listcues_model.py</code> -- <code>splicsListCueSModel</code>: the rules of
+			Cued Speech and the pronunciation dictionary of the language, read from SPPAS, the
+			keys of the piano, and the check of the sequence of keys. It hands the conversion
+			to <code>models/keys2prons_model.py</code>,
+			<code>splicsKeys2PronsModel</code>.</li>
+			<li><code>listcues_view.py</code> -- <code>splicsListCueSView</code>: the head, the
+			header, the menu and the footer of the page, and the choice of the view of its
+			body.</li>
+			<li><code>views/</code> -- the welcome view and the view of the conversion;
+			<code>views/nodes/</code> holds the table of the result.</li>
+			<li><code>listcues_msg.py</code> -- the messages of the views.</li>
+		</ul>
+
+		<p>
+			ListCueS uses what spli:cs shares between its applications:
+			<code>splicsKeyPianoNode</code>, the piano of the keys, in
+			<code>splics/modules/nodes/cues/</code>; <code>splicsHTMLTag</code>, which creates
+			the forms and draws the names of the pages at random, in
+			<code>splics/modules/nodes/layout/</code>; the nodes of YOYO, in
+			<code>splics/modules/nodes/feedback/</code>; <code>splicsKeyPianoImagesModel</code>,
+			the pictures of the keys, and <code>build_key_candidates()</code>, the phonemes of
+			each code, in <code>splics/modules/models/</code>.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>What the page is made of</h2>
+
+		<section class="subssection">
+		<h3>One recipe, two names</h3>
+
+			<p>
+				The welcome page has a fixed name, <code>listcues.html</code>. Its form is a GET
+				which leads to a page named <code>listcues_&lt;hex&gt;.html</code>, its name drawn
+				at random, with the language in its query. The form of the conversion is a POST
+				to this same page. A language received on <code>listcues.html</code> itself is
+				ignored by the recipe: a robot which knows only the fixed name never triggers the
+				treatments of a language, which are expensive.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The record</h3>
+
+			<p>
+				The application keeps nothing of the user between two requests: no session. The
+				form of the conversion carries the language in a hidden field, and the sequence
+				of keys in its field. The record has two fields: <code>lang</code> and
+				<code>cue</code>. A record without a language is the welcome page; a record with
+				a language is the conversion page.
+			</p>
+
+			<p>
+				Its <code>extras</code> hold what the views need: the languages to choose from,
+				the keys of the piano, the result, and the message of an error or of an
+				information.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The model</h3>
+
+			<p>
+				The model holds the language it was last given. When the language changes, it
+				reads the file of the Cued Speech rules of the language and its pronunciation
+				dictionary, and builds in one pass over the dictionary:
+			</p>
+			<ul>
+				<li>the phonemes the dictionary attests;</li>
+				<li>the windows of four phonemes found in the dictionary,
+				<code>NGRAM_SIZE</code>;</li>
+				<li>the index of the words by their pronunciation.</li>
+			</ul>
+
+			<p>
+				Each shape and each position then keeps only those of its phonemes the dictionary
+				attests, and says whether it can also code no consonant, or no vowel.
+			</p>
+
+			<p>
+				The dictionary of <code>fra</code> is read from the file of <code>fre</code>. The
+				recipe is reused by the server from one request to the next: the index is built
+				again only when the language changes.
+			</p>
+
+			<p>
+				A sequence of keys is checked first: from 1 to 7 keys, <code>MAX_KEYS</code>,
+				each one <code>&lt;shape&gt;-&lt;position&gt;</code>, separated by a dot, with
+				codes of the language; the spaces are removed. <code>splicsKeys2PronsModel</code>
+				then gives, for each key, the pairs of a consonant and a vowel it can code, one of
+				the two being absent but never both, and walks through them in depth. A path is
+				cut as soon as its last four phonemes are not a window of the dictionary: it can
+				lead to no word. With three phonemes, the search on seven keys of the largest
+				ambiguity did not end. The sequences kept are given with the words which are
+				pronounced so, or none.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The views</h3>
+
+			<p>
+				The body shows the welcome view while the record has no language, and the view of
+				the conversion otherwise: the hidden language, the label, the piano, the field
+				of the sequence of keys, the button Validate, and the section
+				<code>result_section</code>. The piano is not shown when the model gave no
+				keys. The field holds at most the length of seven keys written with the longest
+				codes of the language.
+			</p>
+
+			<p>
+				<code>splicsPronsTableNode</code> builds the table of the result: a header for each
+				column, and, for each sequence, its pronunciation in the header of the row and its
+				words in the cell. The dialogs of YOYO, for an error and for an information, are
+				those of spli:cs.
+			</p>
+		</section>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The events</h2>
+
+		<p>
+			<code>_process_events()</code> of the recipe answers them, and returns whether the
+			whole page must be created again.
+		</p>
+		<ul>
+			<li><code>accessibility_color</code> and <code>accessibility_contrast</code> -- they
+			are given to the view. Received alone, the page is not created again.</li>
+			<li><code>lang</code>, on a page <code>listcues_&lt;hex&gt;.html</code> -- the GET
+			of the welcome form, or the POST of the conversion. The events are given to
+			<code>handle_convert()</code> of the controller, and the whole page is created
+			again.</li>
+			<li>anything else -- the controller is reset to the welcome page, and the whole
+			page is created again.</li>
+		</ul>
+
+		<p>
+			<code>handle_convert()</code> builds a new record from the data received, and sets
+			the language in the model. If the language cannot be set, the error is given.
+			Otherwise the keys of the piano are added, then:
+		</p>
+		<ul>
+			<li>no sequence of keys, sent by the button Validate -- the information that 1 to
+			7 keys are to be entered;</li>
+			<li>no sequence of keys, coming from the welcome page -- nothing more;</li>
+			<li>a sequence of keys -- the conversion; the information that no sequence can be
+			pronounced when none is kept; the error, when the sequence is refused.</li>
+		</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.4 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The stylesheets</h2>
+
+		<p>
+			<code>dialog.css</code> is linked by the head of the base view. Then come, in this
+			order:
+		</p>
+		<ul>
+			<li><code>css/togglegroup.css</code> and <code>css/extras/keypiano.css</code> of
+			Whakerexa -- the second one is that of the piano;</li>
+			<li><code>main_swapp.css</code> of SPPAS;</li>
+			<li><code>splics_theme.css</code> -- the theme, carrying the id
+			<code>wexa-theme</code>. The theme <code>splics</code> is the default, and the
+			button Theme goes through <code>splics</code>, <code>swapp</code>, then the themes
+			of Whakerexa;</li>
+			<li><code>splics.css</code> -- the coded keys, which the keys of the piano reuse
+			with the class <code>coded-key</code>, and the table, with the class
+			<code>sounds-table</code>.</li>
+		</ul>
+
+		<p>
+			ListCueS has no stylesheet of its own.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.5 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The scripts</h2>
+
+		<p>
+			<code>listcues_manager.js</code>, in the statics of spli:cs, holds
+			<code>ListCueSManager</code>, which extends <code>BaseCuesManager</code> of
+			<code>base_cues_manager.js</code>. The script of the body creates it and calls
+			<code>handleCuesManagerOnLoad()</code>, which attaches what the page shown needs:
+		</p>
+		<ul>
+			<li>the welcome page -- the form leads to its page with the accessibility
+			parameters, and the language chosen; the button waits;</li>
+			<li>the conversion page -- the form carries the accessibility parameters, and the
+			button Validate waits for the answer; the <code>KeyPiano</code> of Whakerexa is
+			created on the piano, and writes in the field named by its
+			<code>data-target</code>, <code>cue</code>.</li>
+		</ul>
+	</section>
+
+</section>
+
+
+
+
+<!-- ====================== MODELING ============================== -->
+
+
+<section class="chapter">
+<h1>Modeling</h1>
+
+<!-- =============================================================== -->
+
+
+<!-- ====================== PROBLEM AND SCOPE ====================== -->
+
+
+<section class="ssection">
+<h2>Problem and scope</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Description</h3>
+
+		<p>
+			A Cued Speech key is ambiguous by design: several consonants share a shape, and
+			several vowels share a position. A sequence of keys can therefore code many
+			sequences of sounds. ListCueS makes this
+			ambiguity visible: from a sequence of keys, it lists the sequences of sounds they
+			can code and which could be pronounced in the language, with the words pronounced
+			so.
+		</p>
+
+		<p>
+			ListCueS is an activity of spli:cs, in the Discovery module, beside TextCueS and
+			TwinCueS. It rests on SPPAS for the Cued Speech rules of each language, and for its
+			pronunciation dictionary. Its keys are drawn with the pictures of YOYO, as those of
+			TextCueS.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Defining the needs</h3>
+
+		<section>
+		<h4>Problem statement and objectives</h4>
+
+			<p>
+				Coding goes from sounds to keys. Decoding goes from keys to sounds, and the keys
+				alone do not decide: the user who learns Cued Speech has to know which sounds a
+				key can code, and which sequences of sounds a sequence of keys leaves open.
+			</p>
+
+			<p>The objectives follow:</p>
+			<ul>
+				<li>to enter a sequence of keys, by typing it or by clicking on the keys of the
+				language;</li>
+				<li>to show every sequence of sounds the keys can code, and which could be
+				pronounced;</li>
+				<li>to show the words of the language which are pronounced so.</li>
+			</ul>
+		</section>
+
+		<section>
+		<h4>Expressing the needs</h4>
+
+			<h5>Entering the keys</h5>
+			<p>
+				The user writes the keys, or clicks on them: each key of the piano shows the
+				sounds it codes, with its picture and its code.
+			</p>
+
+			<h5>The sequences of sounds</h5>
+			<p>
+				The sequences listed are those which could be pronounced in the language, and
+				not every combination of the sounds of the keys.
+			</p>
+
+			<h5>The words</h5>
+			<p>
+				Each sequence of sounds comes with the words pronounced so, or none.
+			</p>
+
+			<h5>Representing the sounds</h5>
+			<p>
+				The sounds are written in a notation: X-SAMPA or IPA (D4, D5 of spli:cs). The
+				choice of the notation is made once, for the whole of spli:cs, and ListCueS writes
+				the sounds in the notation chosen. The notation changes how the sounds are
+				written, never the result.
+			</p>
+		</section>
+	</section>
+</section>
+
+
+<!-- ====================== CONCEPTUAL LEVEL ======================= -->
+
+
+<section class="ssection">
+<h2>Conceptual level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Requirements</h3>
+
+		<h4>Concepts manipulated by the application</h4>
+
+			<dl>
+			<dt>Shape</dt>
+			<dd>A handshape of the language, given by its code: the consonants it codes, and
+			whether it can code no consonant.</dd>
+
+			<dt>Position</dt>
+			<dd>A position of the hand of the language, given by its code: the vowels it codes,
+			and whether it can code no vowel.</dd>
+
+			<dt>Key</dt>
+			<dd>A shape and a position, written <code>&lt;shape&gt;-&lt;position&gt;</code>.</dd>
+
+			<dt>Sequence of keys</dt>
+			<dd>From 1 to 7 keys, separated by a dot (D8 of spli:cs).</dd>
+
+			<dt>Sequence of sounds</dt>
+			<dd>A sequence of phonemes that a sequence of keys can code, and which could be
+			pronounced in the language.</dd>
+
+			<dt>Word</dt>
+			<dd>A word of the pronunciation dictionary of the language, with its
+			pronunciations.</dd>
+
+			<dt>Notation</dt>
+			<dd>How the phonemes are written: X-SAMPA or IPA (D4, D5 of spli:cs).</dd>
+			</dl>
+
+		<h4>Organizing the needs</h4>
+
+			<p>
+				A requirement marked <i>Not implemented</i> is not served by the code yet
+				(3.19).
+			</p>
+
+			<h5>[010] Starting</h5>
+			<ul class="req">
+				<li>[011] The user chooses the language among the languages which have Cued
+				Speech rules.</li>
+				<li>[012] The keys offered are those of the language.</li>
+			</ul>
+
+			<h5>[100] The sequence of keys</h5>
+			<ul class="req">
+				<li>[101] The user enters a sequence of 1 to 7 keys.</li>
+				<li>[102] A key is written <code>&lt;shape&gt;-&lt;position&gt;</code>, and the
+				keys are separated by a dot.</li>
+				<li>[103] A space carries no meaning in a sequence of keys.</li>
+				<li>[104] The user can compose the keys by clicking on a piano of the shapes and
+				of the positions of the language, instead of typing them.</li>
+				<li>[105] Each key of the piano shows the phonemes it codes, its picture and its
+				code.</li>
+			</ul>
+
+			<h5>[200] Checking</h5>
+			<ul class="req">
+				<li>[201] The system checks the sequence of keys before any treatment.</li>
+				<li>[202] The system says why a sequence of keys is refused.</li>
+			</ul>
+
+			<h5>[300] The sequences of sounds</h5>
+			<ul class="req">
+				<li>[301] The system gives the sequences of sounds that the keys can code.</li>
+				<li>[302] It gives only those which could be pronounced in the language: every
+				four phonemes in a row are found in a word of the dictionary.</li>
+				<li>[303] The system says when no sequence of sounds can be pronounced.</li>
+			</ul>
+
+			<h5>[400] The words</h5>
+			<ul class="req">
+				<li>[401] For each sequence of sounds, the system gives the words of the
+				dictionary of the language which are pronounced so.</li>
+				<li>[402] A sequence of sounds with no word is given too.</li>
+			</ul>
+
+			<h5>[500] The notation of the sounds</h5>
+			<ul class="req">
+				<li>[501] The phonemes are written in the notation chosen in spli:cs, for all its
+				activities. <i>Not implemented.</i></li>
+				<li>[502] The notation changes how the phonemes are written, never the
+				result.</li>
+			</ul>
+
+			<h5>[600] UX and accessibility</h5>
+			<ul class="req">
+				<li>[601] The display suits the visual needs: color scheme and contrast.</li>
+				<li>[602] Every key of the piano has a textual alternative: its phonemes and its
+				code.</li>
+				<li>[603] The table of the result has a header for each column and for each
+				row.</li>
+			</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.4 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Conceptual model</h3>
+
+		<h4>Conceptual model of communication</h4>
+
+			<h5>Actors</h5>
+			<ul>
+				<li><b>A1. The user</b> — a user of spli:cs who carries out the activity
+				ListCueS.</li>
+				<li><b>A2. The API of SPPAS</b> — A5 of spli:cs. It gives the languages which
+				have Cued Speech rules, the rules of each language, and its pronunciation
+				dictionary.</li>
+				<li><b>A3. spli:cs</b> — it gives the notation of the sounds chosen for all its
+				activities.</li>
+			</ul>
+
+			<h5>Flows</h5>
+			<p>From the user to ListCueS:</p>
+			<ul>
+				<li><b>F1</b> — the language chosen [011].</li>
+				<li><b>F2</b> — the sequence of keys [101] to [104].</li>
+			</ul>
+			<p>From ListCueS to the user:</p>
+			<ul>
+				<li><b>F3</b> — the keys of the piano [012], [105].</li>
+				<li><b>F4</b> — the sequences of sounds, and their words [301], [302],
+				[401], [402].</li>
+				<li><b>F5</b> — the messages: no sequence of keys, a sequence refused, no
+				sequence of sounds [202], [303].</li>
+			</ul>
+			<p>Between ListCueS and the other actors:</p>
+			<ul>
+				<li><b>F6. A2 &rarr; ListCueS</b> — the languages which have Cued Speech rules
+				[011].</li>
+				<li><b>F7. A2 &rarr; ListCueS</b> — the rules of the language, and its
+				pronunciation dictionary.</li>
+				<li><b>F8. A3 &rarr; ListCueS</b> — the notation of the sounds [501].</li>
+			</ul>
+
+		<h4>Conceptual model of data</h4>
+
+			<p>
+				Seven classes. Four are read from A2: they are the same for every user. The three
+				others make one conversion, which lasts one request (RO1).
+			</p>
+
+			<h5>The classes of entities</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">Class</th><th scope="col">Properties</th><th scope="col">What it is</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>LANGUAGE</td><td># language</td><td>A language that A2 gives with Cued Speech rules, identified by its ISO 639-3 code [011]</td></tr>
+			<tr><td>SHAPE</td><td># language, # code, consonants, no consonant</td><td>A handshape of the language. Its consonants are those of the rules which the dictionary attests; "no consonant" says whether it can code no consonant</td></tr>
+			<tr><td>POSITION</td><td># language, # code, vowels, no vowel</td><td>A position of the language. Its vowels are those of the rules which the dictionary attests; "no vowel" says whether it can code no vowel</td></tr>
+			<tr><td>WORD</td><td># language, # word, # pronunciation</td><td>A word of the pronunciation dictionary, with one of its pronunciations</td></tr>
+			<tr><td>SEQUENCE OF KEYS</td><td># sequence of keys</td><td>The sequence the user entered [101]</td></tr>
+			<tr><td>KEY</td><td># sequence of keys, # rank</td><td>A key of the sequence, in its order [102]</td></tr>
+			<tr><td>SEQUENCE OF SOUNDS</td><td># sequence of keys, # rank, phonemes</td><td>A sequence of phonemes the keys can code, and which could be pronounced [301], [302]</td></tr>
+			</tbody>
+			</table>
+
+			<h5>The relations</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">No.</th><th scope="col">Verb</th><th scope="col">Leg 1</th><th scope="col">Leg 2</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>R1</td><td>belongs to</td><td>SHAPE (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R2</td><td>belongs to</td><td>POSITION (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R3</td><td>belongs to</td><td>WORD (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R4</td><td>is written in</td><td>SEQUENCE OF KEYS (1,1)</td><td>LANGUAGE (0,n)</td></tr>
+			<tr><td>R5</td><td>belongs to</td><td>KEY (1,1)</td><td>SEQUENCE OF KEYS (1,7)</td></tr>
+			<tr><td>R6</td><td>has the shape</td><td>KEY (1,1)</td><td>SHAPE (0,n)</td></tr>
+			<tr><td>R7</td><td>has the position</td><td>KEY (1,1)</td><td>POSITION (0,n)</td></tr>
+			<tr><td>R8</td><td>is coded by</td><td>SEQUENCE OF SOUNDS (1,1)</td><td>SEQUENCE OF KEYS (0,n)</td></tr>
+			<tr><td>R9</td><td>is pronounced as</td><td>WORD (0,n)</td><td>SEQUENCE OF SOUNDS (0,n)</td></tr>
+			</tbody>
+			</table>
+
+			<h5>Computed, and never held</h5>
+			<p>
+				The phonemes the dictionary attests, its windows of four phonemes, and the words
+				of each pronunciation are computed from WORD (T01). The sequences of sounds are
+				computed from the keys, the shapes, the positions and the windows (T04).
+			</p>
+
+		<h4>Conceptual model of treatments</h4>
+
+			<p>
+				Seven treatments. Each one says on which event it runs, what it does, and under
+				which condition each of its results is emitted.
+			</p>
+
+			<h5>The events</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">No.</th><th scope="col">Event</th><th scope="col">Kind</th><th scope="col">Comes from</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>E1</td><td>The user chooses a language and starts</td><td>external</td><td>F1</td></tr>
+			<tr><td>E2</td><td>The user validates a sequence of keys</td><td>external</td><td>F2</td></tr>
+			<tr><td>E3</td><td>The user comes back to the welcome page</td><td>external</td><td>&mdash;</td></tr>
+			</tbody>
+			</table>
+
+			<h5>T01 — Set the language</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E1; E2.</li>
+				<li><strong>Purpose</strong>: set the language, and the keys it offers.</li>
+				<li><strong>Inputs</strong>: a language (F1); the rules and the dictionary of the
+				language (F7).</li>
+				<li><strong>Outputs</strong>: SHAPE, POSITION, WORD, and what is computed from
+				them.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: the keys of the piano are known (F3), and so
+				is what T03 to T05 need.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the language is one of those which have Cued Speech rules [011];</li>
+					<li>a shape or a position keeps only the phonemes the dictionary attests;</li>
+					<li>what is computed from the dictionary is computed again only when the
+					language changes (RO1).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the conversion page, with the piano; an error,
+				when the language, its rules or its dictionary cannot be read.</li>
+			</ul>
+
+			<h5>T02 — Compose the sequence of keys</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: none: the user writes or clicks, in the browser.</li>
+				<li><strong>Purpose</strong>: let the user give the keys.</li>
+				<li><strong>Inputs</strong>: the keys typed, or clicked on the piano (F2).</li>
+				<li><strong>Outputs</strong>: the sequence of keys, in the form.</li>
+				<li><strong>Preconditions</strong>: the keys of the piano are known.</li>
+				<li><strong>Postconditions</strong>: the sequence is sent to T03.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the field holds at most the length of seven keys of the language
+					(C1);</li>
+					<li>the shape that codes no consonant and the position that codes no vowel
+					are typed: they are not on the piano.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: none: the sequence leaves with E2.</li>
+			</ul>
+
+			<h5>T03 — Check the sequence of keys</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2.</li>
+				<li><strong>Purpose</strong>: read the keys of the sequence [201].</li>
+				<li><strong>Inputs</strong>: the sequence of keys.</li>
+				<li><strong>Outputs</strong>: SEQUENCE OF KEYS, KEY.</li>
+				<li><strong>Preconditions</strong>: the language is set.</li>
+				<li><strong>Postconditions</strong>: the keys are known to T04.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the spaces are removed [103];</li>
+					<li>from 1 to 7 keys, separated by a dot; each key is a shape and a position
+					of the language, separated by a hyphen (C1, C2).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the keys to T04; the information that keys are to
+				be entered, when the sequence is empty; an error, with the format expected,
+				when it is refused [202].</li>
+			</ul>
+
+			<h5>T04 — Find the sequences of sounds</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2.</li>
+				<li><strong>Purpose</strong>: give the sequences of sounds the keys can code
+				[301], [302].</li>
+				<li><strong>Inputs</strong>: KEY, SHAPE, POSITION, the windows of four
+				phonemes.</li>
+				<li><strong>Outputs</strong>: SEQUENCE OF SOUNDS.</li>
+				<li><strong>Preconditions</strong>: the keys are known.</li>
+				<li><strong>Postconditions</strong>: the sequences are known to T05.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>a key codes a consonant of its shape and a vowel of its position; one of
+					the two may be absent, never both (C3);</li>
+					<li>a sequence is kept only if each of its windows of four phonemes is found
+					in the dictionary (C4).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the sequences to T05; the information that none
+				can be pronounced, when none is kept [303].</li>
+			</ul>
+
+			<h5>T05 — Find the words</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2.</li>
+				<li><strong>Purpose</strong>: give the words of each sequence of sounds
+				[401].</li>
+				<li><strong>Inputs</strong>: SEQUENCE OF SOUNDS, WORD.</li>
+				<li><strong>Outputs</strong>: R9.</li>
+				<li><strong>Preconditions</strong>: the sequences are known.</li>
+				<li><strong>Postconditions</strong>: the result is known to T06.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>a word is given when one of its pronunciations is the sequence;</li>
+					<li>a sequence with no word is kept [402].</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the result to T06.</li>
+			</ul>
+
+			<h5>T06 — Show the result</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2.</li>
+				<li><strong>Purpose</strong>: present the sequences of sounds and their words.</li>
+				<li><strong>Inputs</strong>: the result of T05.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: the user sees the result (F4).</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>one row for each sequence of sounds: its phonemes, joined by a hyphen,
+					then its words, separated by commas [603];</li>
+					<li>the phonemes are written in the notation chosen in spli:cs (C5);</li>
+					<li>the sequence of keys entered is shown again in its field.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the conversion page, with the result.</li>
+			</ul>
+
+			<h5>T07 — Come back to the welcome page</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E3.</li>
+				<li><strong>Purpose</strong>: start again from the choice of the language.</li>
+				<li><strong>Inputs</strong>: none.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: no language is set for the user.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>nothing of the previous request is shown again.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the welcome page.</li>
+			</ul>
+	</section>
+</section>
+
+
+<!-- ====================== ORGANIZATIONAL LEVEL =================== -->
+
+
+<section class="ssection">
+<h2>Organizational level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.5 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Organizational model of treatments</h3>
+
+		<p>
+			One procedure for each event, and one in the browser. The server is the server
+			of spli:cs.
+		</p>
+
+		<table>
+		<thead>
+		<tr><th scope="col">PF</th><th scope="col">What it does</th><th scope="col">Triggered by</th><th scope="col">In charge</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nature</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>PF1 (T01)</td><td>Sets the language, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF2 (T02)</td><td>Takes the sequence of keys</td><td>the user, writing or clicking</td><td>the user</td><td>the browser</td><td>while the conversion page is shown</td><td>conversational</td></tr>
+		<tr><td>PF3 (T01, T03 to T06)</td><td>Checks the sequence of keys, finds its sequences of sounds and their words, and shows them; the page is loaded again</td><td>E2</td><td>the system</td><td>the server</td><td>when the user validates</td><td>automated</td></tr>
+		<tr><td>PF4 (T07)</td><td>Shows the welcome page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.6 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the user acts on</h3>
+
+		<h4>Client-side triggers</h4>
+		<ul>
+			<li>Choosing the language, and starting (PF1)</li>
+			<li>Typing the keys, or clicking them on the piano (PF2)</li>
+			<li>Validating the sequence of keys (PF3)</li>
+			<li>Coming back to the welcome page (PF4)</li>
+		</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.7 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Rules of organization</h3>
+		<ul>
+			<li><b>RO1</b> — ListCueS keeps nothing of the user between two requests: no
+			session. The form of the conversion sends the language with the keys. What is
+			computed from the dictionary of a language is held by the model, in the memory of
+			the server, until another language is set.</li>
+			<li><b>RO2</b> — The menu of the page is that of spli:cs, and so are the color
+			scheme and the contrast [601].</li>
+			<li><b>RO3</b> — The notation of the sounds is chosen in spli:cs, for all its
+			activities; ListCueS reads it (F8). <i>Not implemented</i> (3.19).</li>
+			<li><b>RO4</b> — The welcome page has a fixed name; the conversion page has a name
+			drawn at random. Only the form of the welcome page leads to it: a robot which knows
+			only the fixed name never triggers the treatments of a language, which are
+			expensive.</li>
+			<li><b>RO5</b> — The rules and the dictionary are those of SPPAS, for each
+			language.</li>
+		</ul>
+	</section>
+</section>
+
+
+<!-- ====================== CONSTRAINTS ============================ -->
+
+
+<section class="ssection">
+<h2>Constraints</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.8 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the code holds to</h3>
+
+		<table>
+		<thead>
+		<tr><th scope="col">No.</th><th scope="col">Constraint</th><th scope="col">Imposed by</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>C1</td><td>A sequence holds from 1 to 7 keys.</td><td>[101], T02, T03</td></tr>
+		<tr><td>C2</td><td>A key is a shape and a position of the language, separated by a hyphen; the keys are separated by a dot; a space carries no meaning.</td><td>[102], [103], T03</td></tr>
+		<tr><td>C3</td><td>A key codes a consonant, a vowel, or both, never nothing.</td><td>T04</td></tr>
+		<tr><td>C4</td><td>A sequence of sounds is kept only if each of its windows of four phonemes is found in the dictionary of the language.</td><td>[302], T04</td></tr>
+		<tr><td>C5</td><td>The notation changes how the phonemes are written, never the result.</td><td>[502], T06</td></tr>
+		<tr><td>C6</td><td>Every key of the piano has a textual alternative: its phonemes and its code.</td><td>[602]</td></tr>
+		<tr><td>C7</td><td>Nothing of the user is kept between two requests.</td><td>RO1</td></tr>
+		</tbody>
+		</table>
+	</section>
+</section>
+
+
+<!-- ====================== LOGICAL LEVEL ========================== -->
+
+
+<section class="ssection">
+<h2>Logical level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.9 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The record</h3>
+
+		<p>
+			ListCueS has no database. LANGUAGE, SHAPE, POSITION and WORD are the files of SPPAS
+			(RO5). The three other classes become the fields of one record, sent by the form of
+			the conversion.
+		</p>
+
+		<table>
+		<thead>
+		<tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Comes from</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>lang</td><td>CHAR(3), or none on the welcome page</td><td>R4</td></tr>
+		<tr><td>cue</td><td>VARCHAR, at most the length of seven keys of the language</td><td>SEQUENCE OF KEYS, KEY, and R5 to R7</td></tr>
+		</tbody>
+		</table>
+
+		<p>
+			The sequences of sounds and their words are computed at each request, and never
+			sent back (T04, T05).
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.10 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Logical model of treatments</h3>
+
+		<h4>The actions, page by page</h4>
+		<table>
+		<thead>
+		<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>the welcome page</td><td>the conversion page</td><td>chooses a language, and starts</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page</td><td>types the keys, or clicks them</td><td>none</td><td>[101] to [105]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page</td><td>validates the sequence of keys</td><td>PF3</td><td>[201], [202], [301] to [303], [401], [402]</td></tr>
+		<tr><td>the conversion page</td><td>the welcome page</td><td>comes back to the welcome page</td><td>PF4</td><td>&mdash;</td></tr>
+		</tbody>
+		</table>
+
+		<h4>Navigation</h4>
+		<p>
+			The conversion page is entered by the welcome page only, where the language is
+			chosen. It stays on itself while the user validates sequences of keys. Coming back
+			to the welcome page is the way to change the language.
+		</p>
+	</section>
+</section>
+
+
+<!-- ====================== PHYSICAL LEVEL ========================= -->
+
+
+<section class="ssection">
+<h2>Physical level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.11 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Where each table stands</h3>
+
+		<p>
+			The record stands in the form of the conversion page: the language in a hidden
+			field, the keys in their field. What the views need — the languages, the keys of
+			the piano, the result, the message — is held by the <code>extras</code> of the
+			record, built by the server for one request, and never sent.
+		</p>
+
+		<p>
+			The rules of a language are the file of the annotation CuedSpeech of SPPAS; its
+			words are the pronunciation dictionary of SPPAS, in the folder <code>dict/</code>
+			of its resources. The pictures of the keys of the piano are those of TextCueS, in
+			the folder <code>textcues/</code> of the images of spli:cs.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.12 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Implementation model: MVC</h3>
+
+		<ul>
+			<li><strong>Model</strong>: <code>splicsListCueSModel</code>. It runs T01 and T03,
+			and hands T04 and T05 to <code>splicsKeys2PronsModel</code>.</li>
+			<li><strong>Controller</strong>: <code>splicsListCueSController</code>. It builds
+			the record from the data received, sets the language in the model, converts the
+			sequence of keys, and prepares the data for display.</li>
+			<li><strong>View</strong>: <code>splicsListCueSView</code>, and one view for the
+			welcome page and one for the conversion page. It renders the state, collects the
+			decisions, and triggers the events. No business logic.</li>
+		</ul>
+
+		<p>
+			What receives a request is not the controller: it is the recipe,
+			<code>splicsListCueSResponseRecipe</code>. It handles the name of the page,
+			receives the GET or the POST and the events they carry, gives them to the
+			controller, and sends back the whole page.
+		</p>
+
+		<p>
+			JavaScript routes: it sends the requests of the page to the server, and relays
+			the responses to the page. It holds no business logic, and takes no decision on
+			the treatments to run.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.13 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the model</h3>
+
+		<p>In the diagrams, <code>-</code> marks what is private, <code>+</code> what is public,
+		and <code>#</code> what is protected.</p>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsListCueSModel</code></td><td><code>app_listcues/</code></td><td>T01, T03</td><td>MAX_KEYS, #parameters, #ann_step_idx, lang, cued_rules, valid_shapes, valid_positions, keys2prons, cons_by_shape, vow_by_pos, cons_absent, vow_absent</td><td>get_langlist(), get_lang_choices(), set_lang(lang), keys_to_prons(cue), get_shape_codes(), get_position_codes(), get_shape_keys(), get_position_keys()</td></tr>
+		<tr><td><code>splicsKeys2PronsModel</code></td><td><code>app_listcues/models/</code></td><td>T04, T05</td><td>NGRAM_SIZE, cons_by_shape, cons_absent, vow_by_pos, vow_absent, ngrams, pron_index</td><td>convert(keys)</td></tr>
+		<tr><td><code>splicsKeyPianoImagesModel</code></td><td><code>splics/modules/models/</code></td><td>T01</td><td>IMAGES_PATH, PREFIX</td><td>shape_image(code), position_image(code)</td></tr>
+		<tr><td><code>build_key_candidates()</code>, a function</td><td><code>splics/modules/models/</code></td><td>T01</td><td>&mdash;</td><td>build_key_candidates(codes, cued_rules, attested, nil_codes)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>What is tied to what</h4>
+		<table>
+		<thead><tr><th scope="col">Tie</th><th scope="col">Legs</th><th scope="col">What it is</th></tr></thead>
+		<tbody>
+		<tr><td>holds</td><td><code>splicsListCueSModel</code> 1 &mdash; 0..1 <code>splicsKeys2PronsModel</code></td><td>Built by <code>set_lang()</code> for the language set; none before</td></tr>
+		<tr><td>uses</td><td><code>splicsListCueSModel</code> &rarr; <code>sppasParam</code>, <code>CuedSpeechKeys</code>, <code>sppasDictPron</code> of SPPAS</td><td>A dependency: the languages, the rules and the dictionary (A2)</td></tr>
+		<tr><td>uses</td><td><code>splicsListCueSModel</code> &rarr; <code>build_key_candidates()</code>, <code>splicsKeyPianoImagesModel</code></td><td>A dependency: the phonemes of each code, and the pictures of the keys</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+		<p>To be read at <a href="https://yuml.me" class="external-link">yuml.me</a>,
+		class diagram.</p>
+<pre class="dark"><code>[splicsListCueSModel|+MAX_KEYS;#parameters;#ann_step_idx;-lang;-cued_rules;-valid_shapes;-valid_positions;-cons_by_shape;-vow_by_pos;-cons_absent;-vow_absent|+get_langlist();+get_lang_choices();+set_lang();+keys_to_prons();+get_shape_codes();+get_position_codes();+get_shape_keys();+get_position_keys()]++1-keys2prons 0..1&gt;[splicsKeys2PronsModel|+NGRAM_SIZE;-cons_by_shape;-cons_absent;-vow_by_pos;-vow_absent;-ngrams;-pron_index|+convert()]
+[splicsListCueSModel]-.-&gt;[sppasParam of SPPAS]
+[splicsListCueSModel]-.-&gt;[CuedSpeechKeys of SPPAS]
+[splicsListCueSModel]-.-&gt;[sppasDictPron of SPPAS]
+[splicsListCueSModel]-.-&gt;[&lt;&lt;function&gt;&gt;;build_key_candidates]
+[splicsListCueSModel]-.-&gt;[splicsKeyPianoImagesModel|+IMAGES_PATH;+PREFIX|+shape_image();+position_image()]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.14 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the view</h3>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsListCueSView</code></td><td><code>app_listcues/</code></td><td>every page</td><td>populate_head(), populate_body_header(title), populate_body_nav(), populate_body_footer(), populate_body_script(), populate_tree_content(record)</td></tr>
+		<tr><td><code>splicsListCueSWelcomeView</code></td><td><code>app_listcues/views/</code></td><td>T01</td><td>&mdash;</td></tr>
+		<tr><td><code>splicsListCueSPageView</code></td><td><code>app_listcues/views/</code></td><td>T02, T06</td><td>create(), display_result()</td></tr>
+		<tr><td><code>splicsPronsTableNode</code></td><td><code>app_listcues/views/nodes/</code></td><td>T06</td><td>&mdash;</td></tr>
+		<tr><td><code>splicsKeyPianoNode</code></td><td><code>splics/modules/nodes/cues/</code></td><td>T02</td><td>&mdash;</td></tr>
+		<tr><td><code>splicsHTMLTag</code></td><td><code>splics/modules/nodes/layout/</code></td><td>the forms</td><td>create_section(parent, h3_title), create_form(parent, identifier), page_random(prefix), append_hidden_input_in_form(form, name, value), append_submit_in_form(form, identifier, message, enabled)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappBaseView of SPPAS]^-[splicsListCueSView||+populate_head();+populate_body_header();+populate_body_nav();+populate_body_footer();+populate_body_script();+populate_tree_content()]
+[splicsListCueSView]-.-&gt;[splicsListCueSWelcomeView]
+[splicsListCueSView]-.-&gt;[splicsListCueSPageView|#parent;#record;#form|+create();+display_result()]
+[splicsListCueSWelcomeView]-.-&gt;[splicsHTMLTag||+create_section();+create_form();+page_random();+append_hidden_input_in_form();+append_submit_in_form()]
+[splicsListCueSPageView]-.-&gt;[splicsHTMLTag]
+[splicsListCueSPageView]-.-&gt;[splicsKeyPianoNode]
+[splicsListCueSPageView]-.-&gt;[splicsPronsTableNode]
+[HTMLNode of WhakerPy]^-[splicsKeyPianoNode]
+[HTMLNode of WhakerPy]^-[splicsPronsTableNode]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.15 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the controller</h3>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsListCueSWebData</code></td><td><code>app_listcues/</code></td><td>the pages</td><td>MODULE</td><td>id(), icon(), description(), name(), theme_name(), is_page(page_name), bake_response(page_name, default)</td></tr>
+		<tr><td><code>splicsListCueSResponseRecipe</code></td><td><code>app_listcues/</code></td><td>every request</td><td>model, view, controller, requested_page</td><td>page(), set_requested_page(page_name), create(), #_process_events(events), #_bake()</td></tr>
+		<tr><td><code>splicsListCueSController</code></td><td><code>app_listcues/</code></td><td>T01, T03 to T07</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_cue(record)</td></tr>
+		<tr><td><code>splicsListCueSRecord</code></td><td><code>app_listcues/</code></td><td>the record (3.9)</td><td>lang, cue, extras</td><td>serialize(), parse(data), strip_string(entry), set_extra(key, value)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappWebData of SPPAS]^-[splicsListCueSWebData|+MODULE|+id();+icon();+description();+name();+theme_name();+is_page();+bake_response()]
+[splicsListCueSWebData]-.-&gt;[splicsListCueSResponseRecipe]
+[swappBaseResponse of SPPAS]^-[splicsListCueSResponseRecipe|-model;-view;-controller;-requested_page|+page();+set_requested_page();+create();#_process_events();#_bake()]
+[splicsListCueSResponseRecipe]++1-model 1&gt;[splicsListCueSModel]
+[splicsListCueSResponseRecipe]++1-view 1&gt;[splicsListCueSView]
+[splicsListCueSResponseRecipe]++1-controller 1&gt;[splicsListCueSController|-model;-view;-record|+reset();+populate_view();+handle_convert();#_handle_cue()]
+[splicsListCueSController]1-model 1&gt;[splicsListCueSModel]
+[splicsListCueSController]1-view 1&gt;[splicsListCueSView]
+[splicsListCueSController]1-record 1&gt;[splicsListCueSRecord|-lang;-cue;-extras|+serialize();+parse();+strip_string();+set_extra()]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.16 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The states</h3>
+
+		<table>
+		<caption>The page a record shows</caption>
+		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
+		<tbody>
+		<tr><td>welcome</td><td>No language is known (T07)</td></tr>
+		<tr><td>conversion</td><td>A language is known (T01); it stays at conversion while the user validates sequences of keys (T03 to T06)</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.17 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The sequence, from the welcome page to the words</h3>
+		<ol>
+			<li>The user reaches the welcome page, which offers the languages of A2. They
+			choose one, and start: the form leads to the conversion page, whose name is drawn
+			at random (RO4).</li>
+			<li>The language is set in the model, which reads its rules and its dictionary when
+			it changes (T01); the conversion page shows the piano.</li>
+			<li>The user types the keys, or clicks them, and validates. The page is sent with
+			the language and the keys.</li>
+			<li>The keys are checked (T03), the sequences of sounds are found (T04), with their
+			words (T05), and the conversion page shows them, with the keys in their field
+			(T06).</li>
+			<li>The user enters other keys, and validates again; or comes back to the welcome
+			page to change the language (T07).</li>
+		</ol>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.18 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The error policy</h3>
+		<table>
+		<thead><tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">What is done</th></tr></thead>
+		<tbody>
+		<tr><td>1</td><td>No sequence of keys is sent by the button Validate (T03); no sequence of sounds can be pronounced (T04)</td><td>Nothing is produced, and YOYO says so, in a dialog. It is not an error</td></tr>
+		<tr><td>2</td><td>The sequence of keys is refused: no key, more than seven, a key which is not a shape and a position, a code which is not one of the language (T03)</td><td>Nothing is produced, the keys stay in their field, and YOYO gives the error with the format expected, in a dialog</td></tr>
+		<tr><td>3</td><td>The language is not one of A2, or its rules or its dictionary cannot be read (T01)</td><td>The piano is not shown, and YOYO gives the error, in a dialog</td></tr>
+		<tr><td>4</td><td>A language received on the fixed page, or a request with no language</td><td>The welcome page is shown (RO4)</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.19 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the code does not serve yet</h3>
+		<ul>
+			<li><b>The notation of the sounds</b> [501], RO3. The phonemes are written as the
+			rules and the dictionary of SPPAS write them, and the notation chosen in spli:cs is
+			not read. The choice belongs to spli:cs, for all its activities: ListCueS is to
+			read it, and to write the sounds in it, on the piano and in the result.</li>
+		</ul>
+	</section>
+</section>
+
+
+<!-- ====================== TESTS ================================== -->
+
+
+<section class="ssection">
+<h2>What is tested, and where</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.20 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The tests</h3>
+		<p>
+			No test of ListCueS is written yet.
+		</p>
+	</section>
+</section>
+
+</section>

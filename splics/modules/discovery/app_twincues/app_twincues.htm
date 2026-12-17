@@ -1,0 +1,1339 @@
+<!-- ====================== USER MANUAL ============================ -->
+
+
+<section class="chapter">
+<h1>User manual</h1>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>Overview</h2>
+
+		<p>
+			TwinCueS finds the twin words of Cued Speech: words which are coded with the same
+			keys. You give a word, and it gives its cue, with the other words coded the same
+			way. Or you give a cue, and it gives the words coded so.
+		</p>
+
+		<p>
+			It opens on a welcome page, where you choose the language. The conversion page
+			follows, where you enter a word or a cue, and see the result.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The welcome page</h2>
+
+		<p>
+			On the welcome page, YOYO says hello. Below, choose the language in the list
+			<b>I select the language:</b>, then click the button <b>Start</b>. The
+			conversion page opens.
+		</p>
+
+		<p>
+			<button type="button" tabindex="-1" aria-hidden="true">Start</button>
+		</p>
+
+		<p>
+			The language is chosen here only. To change it, come back to the welcome page.
+		</p>
+
+		<p>
+			When no language can be used, YOYO says so in place of hello, the list is not
+			shown, and the button <b>Start</b> does not answer.
+		</p>
+
+		<p>
+			The address of the conversion page is not the same each time you start. To come
+			back to TwinCueS later, keep the address of the welcome page, which ends with
+			<code>twincues.html</code>.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 1.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The conversion page</h2>
+
+		<section class="subssection">
+		<h3>A word, or a cue</h3>
+
+			<p>
+				Write one word in the field <b>I enter a word:</b>, or a cue in the field
+				<b>Or I enter a cue:</b>. When you write in one of the two fields, the other one is
+				emptied.
+			</p>
+
+			<p>
+				A cue is the sequence of the keys of a word. A key is written with its shape, a
+				hyphen, and its position, for example <code>1-s</code>. The keys are separated by
+				a dot, for example <code>1-s.3-t</code>. The spaces you type are not taken into
+				account.
+			</p>
+
+			<p>
+				Above the field of the cue, a piano gives the keys of the language, in two groups:
+				<b>Shape</b>, with the hand of YOYO, and <b>Position</b>, with the face of YOYO.
+				Each key of the piano shows its sounds, its picture, and its code under the
+				picture. When a shape can also code no consonant, or a position no vowel, its
+				sounds end with &empty;. The piano writes the keys in the field of the cue when you
+				click them, instead of typing them. The shape that codes no consonant and the
+				position that codes no vowel are not on the piano: you type them in the field.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The result</h3>
+
+			<p>
+				Click <b>Validate</b>. The page is loaded again, with the result under the form.
+			</p>
+
+			<ul>
+				<li>For a word: <b>Corresponding cue:</b> gives each pronunciation of the word,
+				then its cue. Pronunciations coded with the same cue are given together. Under
+				each cue, the twin words are listed, each one with its pronunciation. A word
+				which is not in the dictionary of the language still gets pronunciations, made
+				for it.</li>
+				<li>For a cue: <b>Corresponding word(s):</b> lists the words coded by this cue,
+				each one with its pronunciation.</li>
+			</ul>
+
+			<p>
+				When both fields are empty, YOYO asks you for a word or a cue. When a word has no
+				twin, YOYO says so, and gives the pronunciations tried. When no word is coded by
+				the cue, YOYO says so. When you entered more than one word, or when the cue is not
+				written as above, or a code is not one of the language, YOYO says so, with the
+				details.
+			</p>
+		</section>
+	</section>
+
+
+</section>
+
+
+
+
+<!-- ====================== DEVELOPER MANUAL ======================= -->
+
+
+<section class="chapter">
+<h1>Developer manual</h1>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>Organization</h2>
+
+		<p>
+			The application lives in <code>splics/modules/discovery/app_twincues/</code>, an
+			activity of the Discovery module. It follows the MVC pattern.
+		</p>
+		<ul>
+			<li><code>app_twincues.py</code> -- <code>splicsTwinCueSWebData</code>: the identity
+			of the application (its module, its name, its icon, its description, its theme
+			<code>splics</code>), and the pages it bakes: the welcome page
+			<code>twincues.html</code>, and every page <code>twincues_&lt;hex&gt;.html</code>
+			of the conversion.</li>
+			<li><code>twincues_maker.py</code> -- <code>splicsTwinCueSResponseRecipe</code>, the
+			recipe of these pages: it receives the events, and says whether the page is created
+			again.</li>
+			<li><code>twincues_controller.py</code> -- <code>splicsTwinCueSController</code>: it
+			sets the language in the model, converts the word and the cue received, and fills
+			the view.</li>
+			<li><code>twincues_record.py</code> -- <code>splicsTwinCueSRecord</code>: the
+			language, the word and the cue, and the extras for the views.</li>
+			<li><code>twincues_model.py</code> -- <code>splicsTwinCueSModel</code>: the rules of
+			Cued Speech and the pronunciation dictionary of the language, read from SPPAS, the
+			cue of each entry of the dictionary, the keys of the piano, and the check of the
+			word and of the cue. It hands the conversions to <code>models/</code>:
+				<ul>
+				<li><code>word2cues_model.py</code>, <code>splicsWord2CuesModel</code>: from a
+				word to its cues and their twins;</li>
+				<li><code>cues2words_model.py</code>, <code>splicsCues2WordsModel</code>: from a
+				cue to its words.</li>
+				</ul>
+			</li>
+			<li><code>twincues_view.py</code> -- <code>splicsTwinCueSView</code>: the head, the
+			header, the menu and the footer of the page, and the choice of the view of its
+			body.</li>
+			<li><code>views/</code> -- the welcome view and the view of the conversion.</li>
+			<li><code>twincues_msg.py</code> -- the messages of the views.</li>
+			<li><code>twincues_settings.py</code> -- the settings by default: the language
+			<code>fra</code>.</li>
+		</ul>
+
+		<p>
+			TwinCueS uses what spli:cs shares between its applications:
+			<code>splicsKeyPianoNode</code>, the piano of the keys, in
+			<code>splics/modules/nodes/cues/</code>; <code>splicsHTMLTag</code>, which creates
+			the forms and draws the names of the pages at random, in
+			<code>splics/modules/nodes/layout/</code>; the nodes of YOYO, in
+			<code>splics/modules/nodes/feedback/</code>; in
+			<code>splics/modules/models/</code>, <code>splicsCueingTextNormalizer</code>, which
+			normalizes the word, <code>splicsCueingPhonetizer</code>, which phonetizes it,
+			<code>splicsKeyPianoImagesModel</code>, the pictures of the keys, and
+			<code>build_key_candidates()</code>, the phonemes of each code.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>What the page is made of</h2>
+
+		<section class="subssection">
+		<h3>One recipe, two names</h3>
+
+			<p>
+				The welcome page has a fixed name, <code>twincues.html</code>. Its form is a GET
+				which leads to a page named <code>twincues_&lt;hex&gt;.html</code>, its name drawn
+				at random, with the language in its query. The form of the conversion is a POST
+				to this same page. A language received on <code>twincues.html</code> itself is
+				ignored by the recipe: a robot which knows only the fixed name never triggers the
+				treatments of a language, which are expensive.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The record</h3>
+
+			<p>
+				The application keeps nothing of the user between two requests: no session. The
+				form of the conversion carries the language in a hidden field, and the word and
+				the cue in their fields. The record has three fields: <code>lang</code>,
+				<code>word</code> and <code>cue</code>. A record without a language is the welcome
+				page; a record with a language is the conversion page.
+			</p>
+
+			<p>
+				Its <code>extras</code> hold what the views need: the languages to choose from,
+				the keys of the piano, the length of the longest cue, the results, and the message
+				of an error or of an information.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The model</h3>
+
+			<p>
+				The model holds the language it was last given. When the language changes, it
+				reads the file of the Cued Speech rules of the language and its pronunciation
+				dictionary, and builds, in one pass over the dictionary:
+			</p>
+			<ul>
+				<li>the index of the cues: for each pronunciation of each word, its cue, computed
+				by <code>CueingWordKeys</code> of SPPAS; an entry whose cue cannot be computed is
+				left out;</li>
+				<li>the phonemes the dictionary attests.</li>
+			</ul>
+
+			<p>
+				Each shape and each position then keeps only those of its phonemes the dictionary
+				attests, and says whether it can also code no consonant, or no vowel. The length of
+				the longest cue of the index bounds the field of the cue. The dictionary of
+				<code>fra</code> is read from the file of <code>fre</code>. The recipe is reused by
+				the server from one request to the next: the index is built again only when the
+				language changes.
+			</p>
+
+			<p>
+				A word is normalized first: it must give one token, for example
+				<code>parce que</code> gives <code>parce_que</code>. The token is phonetized: a word
+				of the dictionary gets its pronunciations, another word gets pronunciations made for
+				it. Each pronunciation is coded, the pronunciations of the same cue are grouped,
+				and the twins of a cue are the entries of the index under this cue, except the word
+				itself.
+			</p>
+
+			<p>
+				A cue is checked first: one or more keys, each one
+				<code>&lt;shape&gt;-&lt;position&gt;</code>, separated by a dot, with codes of the
+				language; the spaces are removed. Its words are the entries of the index under this
+				cue.
+			</p>
+		</section>
+
+		<section class="subssection">
+		<h3>The views</h3>
+
+			<p>
+				The body shows the welcome view while the record has no language, and the view of
+				the conversion otherwise: the hidden language, the field of the word, the label of
+				the cue, the piano, the field of the cue, the button Validate, and the section
+				<code>result_section</code>. The piano is not shown when the model gave no keys.
+			</p>
+
+			<p>
+				The result of a word is a paragraph for each cue, its pronunciations then its cue,
+				followed by the list of its twins, each one with its pronunciation. The result of a
+				cue is a paragraph, followed by the list of its words, each one with its
+				pronunciation. The dialogs of YOYO, for an error and for an information, are those
+				of spli:cs.
+			</p>
+		</section>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The events</h2>
+
+		<p>
+			<code>_process_events()</code> of the recipe answers them, and returns whether the
+			whole page must be created again.
+		</p>
+		<ul>
+			<li><code>accessibility_color</code> and <code>accessibility_contrast</code> -- they
+			are given to the view. Received alone, the page is not created again.</li>
+			<li><code>lang</code>, on a page <code>twincues_&lt;hex&gt;.html</code> -- the GET
+			of the welcome form, or the POST of the conversion. The events are given to
+			<code>handle_convert()</code> of the controller, and the whole page is created
+			again.</li>
+			<li>anything else -- the controller is reset to the welcome page, and the whole
+			page is created again.</li>
+		</ul>
+
+		<p>
+			<code>handle_convert()</code> builds a new record from the data received, and sets
+			the language in the model. If the language cannot be set, the error is given.
+			Otherwise the keys of the piano and the length of the longest cue are added, then:
+		</p>
+		<ul>
+			<li>no word and no cue, sent by the button Validate -- the information that a word
+			or a cue is to be entered;</li>
+			<li>no word and no cue, coming from the welcome page -- nothing more;</li>
+			<li>a word, a cue, or both -- each one is converted: the information that the word
+			has no twin, or that no word shares the cue; the error, when the word or the cue is
+			refused, or when a treatment is not implemented yet.</li>
+		</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.4 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The stylesheets</h2>
+
+		<p>
+			<code>dialog.css</code> is linked by the head of the base view. Then come, in this
+			order:
+		</p>
+		<ul>
+			<li><code>css/togglegroup.css</code> and <code>css/extras/keypiano.css</code> of
+			Whakerexa -- the second one is that of the piano;</li>
+			<li><code>main_swapp.css</code> of SPPAS;</li>
+			<li><code>splics_theme.css</code> -- the theme, carrying the id
+			<code>wexa-theme</code>. The theme <code>splics</code> is the default, and the
+			button Theme goes through <code>splics</code>, <code>swapp</code>, then the themes
+			of Whakerexa;</li>
+			<li><code>splics.css</code> -- the coded keys, which the keys of the piano reuse
+			with the class <code>coded-key</code>.</li>
+		</ul>
+
+		<p>
+			TwinCueS has no stylesheet of its own.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 2.5 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="ssection">
+	<h2>The scripts</h2>
+
+		<p>
+			<code>twincues_manager.js</code>, in the statics of spli:cs, holds
+			<code>TwinCueSManager</code>, which extends <code>BaseCuesManager</code> of
+			<code>base_cues_manager.js</code>. The script of the body creates it and calls
+			<code>handleCuesManagerOnLoad()</code>, which attaches what the page shown needs:
+		</p>
+		<ul>
+			<li>the welcome page -- the form leads to its page with the accessibility
+			parameters, and the language chosen; the button waits;</li>
+			<li>the conversion page -- the form carries the accessibility parameters, and the
+			button Validate waits for the answer; a field which receives an
+			<code>input</code> and is not empty empties the other one; the
+			<code>KeyPiano</code> of Whakerexa is created on the piano, and writes in the field
+			named by its <code>data-target</code>, <code>cue</code>. The <code>KeyPiano</code>
+			sends an <code>input</code> at each change it makes, so that a click on the piano
+			empties the field of the word too.</li>
+		</ul>
+	</section>
+
+</section>
+
+
+
+
+<!-- ====================== MODELING ============================== -->
+
+
+<section class="chapter">
+<h1>Modeling</h1>
+
+<!-- =============================================================== -->
+
+
+<!-- ====================== PROBLEM AND SCOPE ====================== -->
+
+
+<section class="ssection">
+<h2>Problem and scope</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.1 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Description</h3>
+
+		<p>
+			A Cued Speech key is ambiguous by design: several consonants share a shape, and
+			several vowels share a position. Two different words can therefore be coded with the
+			same keys: they are twins. TwinCueS makes these twins visible: from a word, it gives
+			its cue and its twins; from a cue, it gives the words coded so.
+		</p>
+
+		<p>
+			TwinCueS is an activity of spli:cs, in the Discovery module, beside TextCueS and
+			ListCueS. It rests on SPPAS for the Cued Speech rules of each language, for its
+			pronunciation dictionary, and for the cue of a pronunciation. Its keys are drawn with
+			the pictures of YOYO, as those of TextCueS.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.2 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Defining the needs</h3>
+
+		<section>
+		<h4>Problem statement and objectives</h4>
+
+			<p>
+				Two words coded with the same keys cannot be told apart by the keys alone. The user
+				who learns Cued Speech has to know which words share the cue of a word, and which
+				words a cue can code.
+			</p>
+
+			<p>The objectives follow:</p>
+			<ul>
+				<li>to give the cue of a word, for each of its pronunciations, and its twin
+				words;</li>
+				<li>to give the words coded by a cue, typed or composed by clicking on the keys of
+				the language.</li>
+			</ul>
+		</section>
+
+		<section>
+		<h4>Expressing the needs</h4>
+
+			<h5>From a word</h5>
+			<p>
+				The user writes a word. Each of its pronunciations is coded, and the words of the
+				language coded the same way are given. A word that the dictionary does not hold is
+				coded too.
+			</p>
+
+			<h5>From a cue</h5>
+			<p>
+				The user writes a cue, or clicks on its keys: each key of the piano shows the
+				sounds it codes, with its picture and its code. The words of the language coded by
+				this cue are given.
+			</p>
+
+			<h5>Representing the sounds</h5>
+			<p>
+				The sounds are written in a notation: X-SAMPA or IPA (D4, D5 of spli:cs). The
+				choice of the notation is made once, for the whole of spli:cs, and TwinCueS writes
+				the sounds in the notation chosen. The notation changes how the sounds are
+				written, never the result.
+			</p>
+		</section>
+	</section>
+</section>
+
+
+<!-- ====================== CONCEPTUAL LEVEL ======================= -->
+
+
+<section class="ssection">
+<h2>Conceptual level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.3 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Requirements</h3>
+
+		<h4>Concepts manipulated by the application</h4>
+
+			<dl>
+			<dt>Shape</dt>
+			<dd>A handshape of the language, given by its code: the consonants it codes, and
+			whether it can code no consonant.</dd>
+
+			<dt>Position</dt>
+			<dd>A position of the hand of the language, given by its code: the vowels it codes,
+			and whether it can code no vowel.</dd>
+
+			<dt>Key</dt>
+			<dd>A shape and a position, written <code>&lt;shape&gt;-&lt;position&gt;</code>.</dd>
+
+			<dt>Cue</dt>
+			<dd>The sequence of the keys of a pronunciation, separated by a dot (D8 of
+			spli:cs).</dd>
+
+			<dt>Word</dt>
+			<dd>A word of the pronunciation dictionary of the language, with its
+			pronunciations; or the word the user enters.</dd>
+
+			<dt>Twin</dt>
+			<dd>Another word of the dictionary, coded by the same cue as one of the
+			pronunciations of a word.</dd>
+
+			<dt>Notation</dt>
+			<dd>How the phonemes are written: X-SAMPA or IPA (D4, D5 of spli:cs).</dd>
+			</dl>
+
+		<h4>Organizing the needs</h4>
+
+			<p>
+				A requirement marked <i>Not implemented</i> is not served by the code yet
+				(3.19).
+			</p>
+
+			<h5>[010] Starting</h5>
+			<ul class="req">
+				<li>[011] The user chooses the language among the languages which have Cued
+				Speech rules.</li>
+				<li>[012] The keys offered are those of the language.</li>
+			</ul>
+
+			<h5>[100] From a word</h5>
+			<ul class="req">
+				<li>[101] The user enters one word.</li>
+				<li>[102] The system gives the cue of each pronunciation of the word; the
+				pronunciations of the same cue are given together.</li>
+				<li>[103] A word that the dictionary does not hold gets pronunciations made for
+				it.</li>
+				<li>[104] For each cue, the system gives the twins of the word, each one with its
+				pronunciation.</li>
+				<li>[105] The system says when the word has no twin, and gives the
+				pronunciations tried.</li>
+			</ul>
+
+			<h5>[200] From a cue</h5>
+			<ul class="req">
+				<li>[201] The user enters a cue of one or more keys.</li>
+				<li>[202] A key is written <code>&lt;shape&gt;-&lt;position&gt;</code>, and the
+				keys are separated by a dot; a space carries no meaning.</li>
+				<li>[203] The user can compose the cue by clicking on a piano of the shapes and of
+				the positions of the language, instead of typing it.</li>
+				<li>[204] Each key of the piano shows the phonemes it codes, its picture and its
+				code.</li>
+				<li>[205] The system gives the words of the dictionary coded by the cue, each one
+				with its pronunciation.</li>
+				<li>[206] The system says when no word is coded by the cue.</li>
+			</ul>
+
+			<h5>[300] A word or a cue</h5>
+			<ul class="req">
+				<li>[301] The user enters a word or a cue: entering one empties the other.</li>
+				<li>[302] The system says when neither is entered.</li>
+			</ul>
+
+			<h5>[400] Checking</h5>
+			<ul class="req">
+				<li>[401] The system checks the word and the cue before any treatment.</li>
+				<li>[402] The system says why a word or a cue is refused.</li>
+			</ul>
+
+			<h5>[500] The notation of the sounds</h5>
+			<ul class="req">
+				<li>[501] The phonemes are written in the notation chosen in spli:cs, for all its
+				activities. <i>Not implemented.</i></li>
+				<li>[502] The notation changes how the phonemes are written, never the
+				result.</li>
+			</ul>
+
+			<h5>[600] UX and accessibility</h5>
+			<ul class="req">
+				<li>[601] The display suits the visual needs: color scheme and contrast.</li>
+				<li>[602] Every key of the piano has a textual alternative: its phonemes and its
+				code.</li>
+			</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.4 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Conceptual model</h3>
+
+		<h4>Conceptual model of communication</h4>
+
+			<h5>Actors</h5>
+			<ul>
+				<li><b>A1. The user</b> — a user of spli:cs who carries out the activity
+				TwinCueS.</li>
+				<li><b>A2. The API of SPPAS</b> — A5 of spli:cs. It gives the languages which
+				have Cued Speech rules, the rules of each language, its pronunciation dictionary,
+				the normalization and the phonetization of a word, and the cue of a
+				pronunciation.</li>
+				<li><b>A3. spli:cs</b> — it gives the notation of the sounds chosen for all its
+				activities.</li>
+			</ul>
+
+			<h5>Flows</h5>
+			<p>From the user to TwinCueS:</p>
+			<ul>
+				<li><b>F1</b> — the language chosen [011].</li>
+				<li><b>F2</b> — the word [101].</li>
+				<li><b>F3</b> — the cue [201] to [203].</li>
+			</ul>
+			<p>From TwinCueS to the user:</p>
+			<ul>
+				<li><b>F4</b> — the keys of the piano [012], [204].</li>
+				<li><b>F5</b> — the cues of the word, and its twins [102] to [104].</li>
+				<li><b>F6</b> — the words of the cue [205].</li>
+				<li><b>F7</b> — the messages: nothing entered, a word or a cue refused, no twin,
+				no word [105], [206], [302], [402].</li>
+			</ul>
+			<p>Between TwinCueS and the other actors:</p>
+			<ul>
+				<li><b>F8. A2 &rarr; TwinCueS</b> — the languages which have Cued Speech rules
+				[011].</li>
+				<li><b>F9. A2 &rarr; TwinCueS</b> — the rules of the language, and its
+				pronunciation dictionary.</li>
+				<li><b>F10. TwinCueS &harr; A2</b> — a word, and its token and its
+				pronunciations [101], [103].</li>
+				<li><b>F11. TwinCueS &harr; A2</b> — a pronunciation, and its cue [102].</li>
+				<li><b>F12. A3 &rarr; TwinCueS</b> — the notation of the sounds [501].</li>
+			</ul>
+
+		<h4>Conceptual model of data</h4>
+
+			<p>
+				Seven classes. Five are read from A2, or computed from what A2 gives: they are the
+				same for every user. The two others make one conversion, which lasts one request
+				(RO1).
+			</p>
+
+			<h5>The classes of entities</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">Class</th><th scope="col">Properties</th><th scope="col">What it is</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>LANGUAGE</td><td># language</td><td>A language that A2 gives with Cued Speech rules, identified by its ISO 639-3 code [011]</td></tr>
+			<tr><td>SHAPE</td><td># language, # code, consonants, no consonant</td><td>A handshape of the language. Its consonants are those of the rules which the dictionary attests; "no consonant" says whether it can code no consonant</td></tr>
+			<tr><td>POSITION</td><td># language, # code, vowels, no vowel</td><td>A position of the language. Its vowels are those of the rules which the dictionary attests; "no vowel" says whether it can code no vowel</td></tr>
+			<tr><td>WORD</td><td># language, # word, # pronunciation</td><td>A word of the pronunciation dictionary, with one of its pronunciations</td></tr>
+			<tr><td>CUE</td><td># language, # cue</td><td>A cue of the language: the sequence of keys of at least one entry of the dictionary</td></tr>
+			<tr><td>REQUEST</td><td># request, word, cue</td><td>What the user entered: a word, a cue, or both [101], [201]</td></tr>
+			<tr><td>PRONUNCIATION TRIED</td><td># request, # rank, phonemes, cue</td><td>A pronunciation of the word entered, and the cue which codes it [102], [103]</td></tr>
+			</tbody>
+			</table>
+
+			<h5>The relations</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">No.</th><th scope="col">Verb</th><th scope="col">Leg 1</th><th scope="col">Leg 2</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>R1</td><td>belongs to</td><td>SHAPE (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R2</td><td>belongs to</td><td>POSITION (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R3</td><td>belongs to</td><td>WORD (1,1)</td><td>LANGUAGE (1,n)</td></tr>
+			<tr><td>R4</td><td>is coded by</td><td>WORD (0,1)</td><td>CUE (1,n)</td></tr>
+			<tr><td>R5</td><td>is written in</td><td>REQUEST (1,1)</td><td>LANGUAGE (0,n)</td></tr>
+			<tr><td>R6</td><td>belongs to</td><td>PRONUNCIATION TRIED (1,1)</td><td>REQUEST (0,n)</td></tr>
+			<tr><td>R7</td><td>is coded as</td><td>PRONUNCIATION TRIED (0,1)</td><td>CUE (0,n)</td></tr>
+			<tr><td>R8</td><td>asks for</td><td>REQUEST (0,1)</td><td>CUE (0,n)</td></tr>
+			</tbody>
+			</table>
+
+			<p>
+				The twins of a word are the WORD of the CUE reached by R7, through R4, except the
+				word itself. The words of a cue are the WORD of the CUE reached by R8, through
+				R4.
+			</p>
+
+			<h5>Computed, and never held</h5>
+			<p>
+				CUE and R4 are computed from WORD (T01), and held by the model as long as the
+				language stays the same (RO1). The cue of a PRONUNCIATION TRIED is computed
+				(T04).
+			</p>
+
+		<h4>Conceptual model of treatments</h4>
+
+			<p>
+				Nine treatments. Each one says on which event it runs, what it does, and under
+				which condition each of its results is emitted.
+			</p>
+
+			<h5>The events</h5>
+			<table>
+			<thead>
+			<tr><th scope="col">No.</th><th scope="col">Event</th><th scope="col">Kind</th><th scope="col">Comes from</th></tr>
+			</thead>
+			<tbody>
+			<tr><td>E1</td><td>The user chooses a language and starts</td><td>external</td><td>F1</td></tr>
+			<tr><td>E2</td><td>The user validates a word or a cue</td><td>external</td><td>F2, F3</td></tr>
+			<tr><td>E3</td><td>The user comes back to the welcome page</td><td>external</td><td>&mdash;</td></tr>
+			</tbody>
+			</table>
+
+			<h5>T01 — Set the language</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E1; E2.</li>
+				<li><strong>Purpose</strong>: set the language, the keys it offers, and the cues
+				of its words.</li>
+				<li><strong>Inputs</strong>: a language (F1); the rules and the dictionary of the
+				language (F9).</li>
+				<li><strong>Outputs</strong>: SHAPE, POSITION, WORD, CUE, R4.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: the keys of the piano are known (F4), and so
+				is what T03 to T07 need.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the language is one of those which have Cued Speech rules [011];</li>
+					<li>each pronunciation of each word is coded; an entry which cannot be coded
+					is left out;</li>
+					<li>a shape or a position keeps only the phonemes the dictionary attests;</li>
+					<li>what is computed from the dictionary is computed again only when the
+					language changes (RO1).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the conversion page, with the piano; an error,
+				when the language, its rules or its dictionary cannot be read.</li>
+			</ul>
+
+			<h5>T02 — Enter a word or a cue</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: none: the user writes or clicks, in the browser.</li>
+				<li><strong>Purpose</strong>: let the user give a word or a cue.</li>
+				<li><strong>Inputs</strong>: the word typed (F2); the cue typed, or clicked on the
+				piano (F3).</li>
+				<li><strong>Outputs</strong>: the word or the cue, in the form.</li>
+				<li><strong>Preconditions</strong>: the keys of the piano are known.</li>
+				<li><strong>Postconditions</strong>: the word is sent to T03, the cue to T06.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>entering one empties the other [301], C5;</li>
+					<li>the field of the cue holds at most the length of the longest cue of the
+					dictionary (C3);</li>
+					<li>the shape that codes no consonant and the position that codes no vowel
+					are typed: they are not on the piano.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: none: the word or the cue leaves with E2.</li>
+			</ul>
+
+			<h5>T03 — Check the word</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2, with a word.</li>
+				<li><strong>Purpose</strong>: read the word [401].</li>
+				<li><strong>Inputs</strong>: the word (F10).</li>
+				<li><strong>Outputs</strong>: the word of REQUEST, as a token.</li>
+				<li><strong>Preconditions</strong>: the language is set.</li>
+				<li><strong>Postconditions</strong>: the token is known to T04.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the word is normalized as the language writes its tokens: it must give one
+					token (C1).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the token to T04; an error, when the word does
+				not give one token [402].</li>
+			</ul>
+
+			<h5>T04 — Find the cues of the word</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2, with a word.</li>
+				<li><strong>Purpose</strong>: code each pronunciation of the word [102].</li>
+				<li><strong>Inputs</strong>: the token (F10, F11).</li>
+				<li><strong>Outputs</strong>: PRONUNCIATION TRIED, R7.</li>
+				<li><strong>Preconditions</strong>: the token is known.</li>
+				<li><strong>Postconditions</strong>: the cues are known to T05.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>a word of the dictionary gets its pronunciations; another word gets
+					pronunciations made for it [103];</li>
+					<li>the pronunciations coded by the same cue are grouped.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the cues to T05.</li>
+			</ul>
+
+			<h5>T05 — Find the twins</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2, with a word.</li>
+				<li><strong>Purpose</strong>: give the twins of the word [104].</li>
+				<li><strong>Inputs</strong>: the cues of the word, CUE, WORD.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: the cues are known.</li>
+				<li><strong>Postconditions</strong>: the result is known to T08.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>a twin is a word of the dictionary coded by the same cue, other than the
+					word itself (C4).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the result to T08; the information that the word
+				has no twin, with the pronunciations tried, when no cue has one [105].</li>
+			</ul>
+
+			<h5>T06 — Check the cue</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2, with a cue.</li>
+				<li><strong>Purpose</strong>: read the keys of the cue [401].</li>
+				<li><strong>Inputs</strong>: the cue (F3).</li>
+				<li><strong>Outputs</strong>: the cue of REQUEST, R8.</li>
+				<li><strong>Preconditions</strong>: the language is set.</li>
+				<li><strong>Postconditions</strong>: the cue is known to T07.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the spaces are removed [202];</li>
+					<li>one or more keys, separated by a dot; each key is a shape and a position
+					of the language, separated by a hyphen (C2).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the cue to T07; an error, with the format
+				expected, when it is refused [402].</li>
+			</ul>
+
+			<h5>T07 — Find the words of the cue</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2, with a cue.</li>
+				<li><strong>Purpose</strong>: give the words coded by the cue [205].</li>
+				<li><strong>Inputs</strong>: the cue, CUE, WORD.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: the cue is known.</li>
+				<li><strong>Postconditions</strong>: the result is known to T08.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the words are the entries of the dictionary coded by this cue.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the result to T08; the information that no word
+				shares the cue, when there is none [206].</li>
+			</ul>
+
+			<h5>T08 — Show the result</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E2.</li>
+				<li><strong>Purpose</strong>: present the cues and the twins of the word, or the
+				words of the cue.</li>
+				<li><strong>Inputs</strong>: the results of T05 and T07.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: the user sees the result (F5, F6).</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>a word: for each cue, its pronunciations then the cue, and the list of
+					its twins, each one with its pronunciation;</li>
+					<li>a cue: the list of its words, each one with its pronunciation;</li>
+					<li>the phonemes are written in the notation chosen in spli:cs (C6);</li>
+					<li>the word and the cue entered are shown again in their fields;</li>
+					<li>nothing entered gives the information that a word or a cue is to be
+					entered [302].</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the conversion page, with the result.</li>
+			</ul>
+
+			<h5>T09 — Come back to the welcome page</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E3.</li>
+				<li><strong>Purpose</strong>: start again from the choice of the language.</li>
+				<li><strong>Inputs</strong>: none.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: none.</li>
+				<li><strong>Postconditions</strong>: no language is set for the user.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>nothing of the previous request is shown again.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: the welcome page.</li>
+			</ul>
+	</section>
+</section>
+
+
+<!-- ====================== ORGANIZATIONAL LEVEL =================== -->
+
+
+<section class="ssection">
+<h2>Organizational level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.5 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Organizational model of treatments</h3>
+
+		<p>
+			One procedure for each event, and one in the browser. The server is the server
+			of spli:cs.
+		</p>
+
+		<table>
+		<thead>
+		<tr><th scope="col">PF</th><th scope="col">What it does</th><th scope="col">Triggered by</th><th scope="col">In charge</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nature</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>PF1 (T01)</td><td>Sets the language, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF2 (T02)</td><td>Takes the word or the cue</td><td>the user, writing or clicking</td><td>the user</td><td>the browser</td><td>while the conversion page is shown</td><td>conversational</td></tr>
+		<tr><td>PF3 (T01, T03 to T08)</td><td>Checks the word and the cue, finds the cues and the twins of the word, or the words of the cue, and shows them; the page is loaded again</td><td>E2</td><td>the system</td><td>the server</td><td>when the user validates</td><td>automated</td></tr>
+		<tr><td>PF4 (T09)</td><td>Shows the welcome page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.6 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the user acts on</h3>
+
+		<h4>Client-side triggers</h4>
+		<ul>
+			<li>Choosing the language, and starting (PF1)</li>
+			<li>Typing a word; typing a cue, or clicking its keys on the piano (PF2)</li>
+			<li>Validating (PF3)</li>
+			<li>Coming back to the welcome page (PF4)</li>
+		</ul>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.7 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Rules of organization</h3>
+		<ul>
+			<li><b>RO1</b> — TwinCueS keeps nothing of the user between two requests: no
+			session. The form of the conversion sends the language with the word and the cue.
+			What is computed from the dictionary of a language is held by the model, in the
+			memory of the server, until another language is set.</li>
+			<li><b>RO2</b> — The menu of the page is that of spli:cs, and so are the color
+			scheme and the contrast [601].</li>
+			<li><b>RO3</b> — The notation of the sounds is chosen in spli:cs, for all its
+			activities; TwinCueS reads it (F12). <i>Not implemented</i> (3.19).</li>
+			<li><b>RO4</b> — The welcome page has a fixed name; the conversion page has a name
+			drawn at random. Only the form of the welcome page leads to it: a robot which knows
+			only the fixed name never triggers the treatments of a language, which are
+			expensive.</li>
+			<li><b>RO5</b> — The rules, the dictionary, the normalization, the phonetization
+			and the coding of a pronunciation are those of SPPAS, for each language.</li>
+		</ul>
+	</section>
+</section>
+
+
+<!-- ====================== CONSTRAINTS ============================ -->
+
+
+<section class="ssection">
+<h2>Constraints</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.8 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the code holds to</h3>
+
+		<table>
+		<thead>
+		<tr><th scope="col">No.</th><th scope="col">Constraint</th><th scope="col">Imposed by</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>C1</td><td>A word entered gives one token, once normalized.</td><td>[101], T03</td></tr>
+		<tr><td>C2</td><td>A cue is one or more keys separated by a dot; a key is a shape and a position of the language, separated by a hyphen; a space carries no meaning.</td><td>[201], [202], T06</td></tr>
+		<tr><td>C3</td><td>The field of the cue holds at most the length of the longest cue of the dictionary of the language.</td><td>T02</td></tr>
+		<tr><td>C4</td><td>A twin is another word of the dictionary, coded by the same cue as one of the pronunciations of the word.</td><td>[104], T05</td></tr>
+		<tr><td>C5</td><td>Entering a word empties the cue, and entering a cue empties the word.</td><td>[301], T02</td></tr>
+		<tr><td>C6</td><td>The notation changes how the phonemes are written, never the result.</td><td>[502], T08</td></tr>
+		<tr><td>C7</td><td>Every key of the piano has a textual alternative: its phonemes and its code.</td><td>[602]</td></tr>
+		<tr><td>C8</td><td>Nothing of the user is kept between two requests.</td><td>RO1</td></tr>
+		</tbody>
+		</table>
+	</section>
+</section>
+
+
+<!-- ====================== LOGICAL LEVEL ========================== -->
+
+
+<section class="ssection">
+<h2>Logical level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.9 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The record</h3>
+
+		<p>
+			TwinCueS has no database. LANGUAGE, SHAPE, POSITION and WORD are the files of SPPAS
+			(RO5); CUE and R4 are the index held by the model (RO1). REQUEST becomes the fields
+			of one record, sent by the form of the conversion.
+		</p>
+
+		<table>
+		<thead>
+		<tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Comes from</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>lang</td><td>CHAR(3), or none on the welcome page</td><td>R5</td></tr>
+		<tr><td>word</td><td>VARCHAR, or none</td><td>The word of REQUEST</td></tr>
+		<tr><td>cue</td><td>VARCHAR, at most the length of the longest cue of the language, or none</td><td>The cue of REQUEST, and R8</td></tr>
+		</tbody>
+		</table>
+
+		<p>
+			PRONUNCIATION TRIED, the twins and the words of a cue are computed at each request,
+			and never sent back (T04, T05, T07).
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.10 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Logical model of treatments</h3>
+
+		<h4>The actions, page by page</h4>
+		<table>
+		<thead>
+		<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
+		</thead>
+		<tbody>
+		<tr><td>the welcome page</td><td>the conversion page</td><td>chooses a language, and starts</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page</td><td>types a word; types a cue, or clicks its keys</td><td>none</td><td>[101], [201] to [204], [301]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page</td><td>validates</td><td>PF3</td><td>[102] to [105], [205], [206], [302], [401], [402]</td></tr>
+		<tr><td>the conversion page</td><td>the welcome page</td><td>comes back to the welcome page</td><td>PF4</td><td>&mdash;</td></tr>
+		</tbody>
+		</table>
+
+		<h4>Navigation</h4>
+		<p>
+			The conversion page is entered by the welcome page only, where the language is
+			chosen. It stays on itself while the user validates words or cues. Coming back to
+			the welcome page is the way to change the language.
+		</p>
+	</section>
+</section>
+
+
+<!-- ====================== PHYSICAL LEVEL ========================= -->
+
+
+<section class="ssection">
+<h2>Physical level</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.11 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Where each table stands</h3>
+
+		<p>
+			The record stands in the form of the conversion page: the language in a hidden
+			field, the word and the cue in their fields. What the views need — the languages,
+			the keys of the piano, the length of the longest cue, the results, the message — is
+			held by the <code>extras</code> of the record, built by the server for one request,
+			and never sent.
+		</p>
+
+		<p>
+			The rules of a language are the file of the annotation CuedSpeech of SPPAS; its
+			words are the pronunciation dictionary of SPPAS, in the folder <code>dict/</code>
+			of its resources. The index of the cues stands in the memory of the server, held by
+			the model. The pictures of the keys of the piano are those of TextCueS, in the
+			folder <code>textcues/</code> of the images of spli:cs.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.12 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>Implementation model: MVC</h3>
+
+		<ul>
+			<li><strong>Model</strong>: <code>splicsTwinCueSModel</code>. It runs T01, T03 and
+			T06, and hands T04 and T05 to <code>splicsWord2CuesModel</code>, and T07 to
+			<code>splicsCues2WordsModel</code>.</li>
+			<li><strong>Controller</strong>: <code>splicsTwinCueSController</code>. It builds
+			the record from the data received, sets the language in the model, converts the
+			word and the cue, and prepares the data for display.</li>
+			<li><strong>View</strong>: <code>splicsTwinCueSView</code>, and one view for the
+			welcome page and one for the conversion page. It renders the state, collects the
+			decisions, and triggers the events. No business logic.</li>
+		</ul>
+
+		<p>
+			What receives a request is not the controller: it is the recipe,
+			<code>splicsTwinCueSResponseRecipe</code>. It handles the name of the page,
+			receives the GET or the POST and the events they carry, gives them to the
+			controller, and sends back the whole page.
+		</p>
+
+		<p>
+			JavaScript routes: it sends the requests of the page to the server, and relays
+			the responses to the page. It holds no business logic, and takes no decision on
+			the treatments to run.
+		</p>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.13 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the model</h3>
+
+		<p>In the diagrams, <code>-</code> marks what is private, <code>+</code> what is public,
+		and <code>#</code> what is protected.</p>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsTwinCueSModel</code></td><td><code>app_twincues/</code></td><td>T01, T03, T06</td><td>#parameters, #ann_step_idx, lang, word2cues, cues2words, valid_shapes, valid_positions, cued_rules, cons_by_shape, vow_by_pos, cons_absent, vow_absent, max_cue_length, normalizer</td><td>get_langlist(), get_lang_choices(), set_lang(lang), word_to_cues(word), cues_to_words(cue), get_max_cue_length(), get_shape_codes(), get_position_codes(), get_shape_keys(), get_position_keys()</td></tr>
+		<tr><td><code>splicsWord2CuesModel</code></td><td><code>app_twincues/models/</code></td><td>T04, T05</td><td>phonetizer, sound_model, cue_index</td><td>convert(word)</td></tr>
+		<tr><td><code>splicsCues2WordsModel</code></td><td><code>app_twincues/models/</code></td><td>T07</td><td>cue_index</td><td>convert(cue)</td></tr>
+		<tr><td><code>splicsCueingTextNormalizer</code></td><td><code>splics/modules/models/</code></td><td>T03</td><td>&mdash;</td><td>normalize(lang, text), with <code>TextNormalizer</code> of SPPAS</td></tr>
+		<tr><td><code>splicsCueingPhonetizer</code></td><td><code>splics/modules/models/</code></td><td>T04</td><td>&mdash;</td><td>phonetize(tokens), with <code>sppasDictPhonetizer</code> of SPPAS</td></tr>
+		<tr><td><code>splicsKeyPianoImagesModel</code></td><td><code>splics/modules/models/</code></td><td>T01</td><td>IMAGES_PATH, PREFIX</td><td>shape_image(code), position_image(code)</td></tr>
+		<tr><td><code>build_key_candidates()</code>, a function</td><td><code>splics/modules/models/</code></td><td>T01</td><td>&mdash;</td><td>build_key_candidates(codes, cued_rules, attested, nil_codes)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>What is tied to what</h4>
+		<table>
+		<thead><tr><th scope="col">Tie</th><th scope="col">Legs</th><th scope="col">What it is</th></tr></thead>
+		<tbody>
+		<tr><td>holds</td><td><code>splicsTwinCueSModel</code> 1 &mdash; 0..1 <code>splicsWord2CuesModel</code>; 1 &mdash; 0..1 <code>splicsCues2WordsModel</code></td><td>Built by <code>set_lang()</code> for the language set, with the same index; none before</td></tr>
+		<tr><td>holds</td><td><code>splicsTwinCueSModel</code> 1 &mdash; 1 <code>splicsCueingTextNormalizer</code></td><td>Created with the model</td></tr>
+		<tr><td>refers to</td><td><code>splicsWord2CuesModel</code> 0..* &mdash; 1 <code>splicsCueingPhonetizer</code>, 1 <code>CueingWordKeys</code> of SPPAS</td><td>The phonetizer of the dictionary of the language, and the coding of a pronunciation</td></tr>
+		<tr><td>uses</td><td><code>splicsTwinCueSModel</code> &rarr; <code>sppasParam</code>, <code>CuedSpeechKeys</code>, <code>CueingWordKeys</code>, <code>sppasDictPron</code> of SPPAS</td><td>A dependency: the languages, the rules, the coding and the dictionary (A2)</td></tr>
+		<tr><td>uses</td><td><code>splicsTwinCueSModel</code> &rarr; <code>build_key_candidates()</code>, <code>splicsKeyPianoImagesModel</code></td><td>A dependency: the phonemes of each code, and the pictures of the keys</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+		<p>To be read at <a href="https://yuml.me" class="external-link">yuml.me</a>,
+		class diagram.</p>
+<pre class="dark"><code>[splicsTwinCueSModel|#parameters;#ann_step_idx;-lang;-valid_shapes;-valid_positions;-cued_rules;-cons_by_shape;-vow_by_pos;-cons_absent;-vow_absent;-max_cue_length|+get_langlist();+get_lang_choices();+set_lang();+word_to_cues();+cues_to_words();+get_max_cue_length();+get_shape_codes();+get_position_codes();+get_shape_keys();+get_position_keys()]++1-word2cues 0..1&gt;[splicsWord2CuesModel|-cue_index|+convert()]
+[splicsTwinCueSModel]++1-cues2words 0..1&gt;[splicsCues2WordsModel|-cue_index|+convert()]
+[splicsTwinCueSModel]++1-normalizer 1&gt;[splicsCueingTextNormalizer||+normalize()]
+[splicsWord2CuesModel]0..*-phonetizer 1&gt;[splicsCueingPhonetizer||+phonetize()]
+[splicsWord2CuesModel]0..*-sound_model 1&gt;[CueingWordKeys of SPPAS]
+[splicsTwinCueSModel]-.-&gt;[sppasParam of SPPAS]
+[splicsTwinCueSModel]-.-&gt;[CuedSpeechKeys of SPPAS]
+[splicsTwinCueSModel]-.-&gt;[sppasDictPron of SPPAS]
+[splicsTwinCueSModel]-.-&gt;[&lt;&lt;function&gt;&gt;;build_key_candidates]
+[splicsTwinCueSModel]-.-&gt;[splicsKeyPianoImagesModel|+IMAGES_PATH;+PREFIX|+shape_image();+position_image()]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.14 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the view</h3>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsTwinCueSView</code></td><td><code>app_twincues/</code></td><td>every page</td><td>populate_head(), populate_body_header(title), populate_body_nav(), populate_body_footer(), populate_body_script(), populate_tree_content(record)</td></tr>
+		<tr><td><code>splicsTwinCueSWelcomeView</code></td><td><code>app_twincues/views/</code></td><td>T01</td><td>&mdash;</td></tr>
+		<tr><td><code>splicsTwinCueSPageView</code></td><td><code>app_twincues/views/</code></td><td>T02, T08</td><td>create(), display_result()</td></tr>
+		<tr><td><code>splicsKeyPianoNode</code></td><td><code>splics/modules/nodes/cues/</code></td><td>T02</td><td>&mdash;</td></tr>
+		<tr><td><code>splicsHTMLTag</code></td><td><code>splics/modules/nodes/layout/</code></td><td>the forms</td><td>create_section(parent, h3_title), create_form(parent, identifier), page_random(prefix), append_hidden_input_in_form(form, name, value), append_submit_in_form(form, identifier, message, enabled)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappBaseView of SPPAS]^-[splicsTwinCueSView||+populate_head();+populate_body_header();+populate_body_nav();+populate_body_footer();+populate_body_script();+populate_tree_content()]
+[splicsTwinCueSView]-.-&gt;[splicsTwinCueSWelcomeView]
+[splicsTwinCueSView]-.-&gt;[splicsTwinCueSPageView|#parent;#record;#form|+create();+display_result()]
+[splicsTwinCueSWelcomeView]-.-&gt;[splicsHTMLTag||+create_section();+create_form();+page_random();+append_hidden_input_in_form();+append_submit_in_form()]
+[splicsTwinCueSPageView]-.-&gt;[splicsHTMLTag]
+[splicsTwinCueSPageView]-.-&gt;[splicsKeyPianoNode]
+[HTMLNode of WhakerPy]^-[splicsKeyPianoNode]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.15 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The classes of the controller</h3>
+
+		<table>
+		<thead><tr><th scope="col">Class</th><th scope="col">Package</th><th scope="col">Treatments</th><th scope="col">Attributes</th><th scope="col">Operations</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsTwinCueSWebData</code></td><td><code>app_twincues/</code></td><td>the pages</td><td>MODULE</td><td>id(), icon(), description(), name(), theme_name(), is_page(page_name), bake_response(page_name, default)</td></tr>
+		<tr><td><code>splicsTwinCueSResponseRecipe</code></td><td><code>app_twincues/</code></td><td>every request</td><td>model, view, controller, requested_page</td><td>page(), set_requested_page(page_name), create(), #_process_events(events), #_bake()</td></tr>
+		<tr><td><code>splicsTwinCueSController</code></td><td><code>app_twincues/</code></td><td>T01, T03 to T09</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_word(record), #_handle_cue(record)</td></tr>
+		<tr><td><code>splicsTwinCueSRecord</code></td><td><code>app_twincues/</code></td><td>the record (3.9)</td><td>lang, word, cue, extras</td><td>serialize(), parse(data), strip_string(entry), set_extra(key, value)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappWebData of SPPAS]^-[splicsTwinCueSWebData|+MODULE|+id();+icon();+description();+name();+theme_name();+is_page();+bake_response()]
+[splicsTwinCueSWebData]-.-&gt;[splicsTwinCueSResponseRecipe]
+[swappBaseResponse of SPPAS]^-[splicsTwinCueSResponseRecipe|-model;-view;-controller;-requested_page|+page();+set_requested_page();+create();#_process_events();#_bake()]
+[splicsTwinCueSResponseRecipe]++1-model 1&gt;[splicsTwinCueSModel]
+[splicsTwinCueSResponseRecipe]++1-view 1&gt;[splicsTwinCueSView]
+[splicsTwinCueSResponseRecipe]++1-controller 1&gt;[splicsTwinCueSController|-model;-view;-record|+reset();+populate_view();+handle_convert();#_handle_word();#_handle_cue()]
+[splicsTwinCueSController]1-model 1&gt;[splicsTwinCueSModel]
+[splicsTwinCueSController]1-view 1&gt;[splicsTwinCueSView]
+[splicsTwinCueSController]1-record 1&gt;[splicsTwinCueSRecord|-lang;-word;-cue;-extras|+serialize();+parse();+strip_string();+set_extra()]</code></pre>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.16 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The states</h3>
+
+		<table>
+		<caption>The page a record shows</caption>
+		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
+		<tbody>
+		<tr><td>welcome</td><td>No language is known (T09)</td></tr>
+		<tr><td>conversion</td><td>A language is known (T01); it stays at conversion while the user validates words or cues (T03 to T08)</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.17 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The sequence, from the welcome page to the twins</h3>
+		<ol>
+			<li>The user reaches the welcome page, which offers the languages of A2. They
+			choose one, and start: the form leads to the conversion page, whose name is drawn
+			at random (RO4).</li>
+			<li>The language is set in the model, which reads its rules and its dictionary, and
+			codes every entry, when it changes (T01); the conversion page shows the
+			piano.</li>
+			<li>The user types a word, or a cue, or clicks the keys of a cue, and validates. The
+			page is sent with the language, the word and the cue.</li>
+			<li>A word is checked (T03), coded (T04), and its twins are found (T05); a cue is
+			checked (T06), and its words are found (T07). The conversion page shows them, with
+			the word and the cue in their fields (T08).</li>
+			<li>The user enters another word or another cue, and validates again; or comes
+			back to the welcome page to change the language (T09).</li>
+		</ol>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.18 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The error policy</h3>
+		<table>
+		<thead><tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">What is done</th></tr></thead>
+		<tbody>
+		<tr><td>1</td><td>Nothing is sent by the button Validate (T08); the word has no twin (T05); no word shares the cue (T07)</td><td>YOYO says so, in a dialog; the cues of the word are shown. It is not an error</td></tr>
+		<tr><td>2</td><td>The word does not give one token (T03); the cue is refused: no key, a key which is not a shape and a position, a code which is not one of the language (T06)</td><td>Nothing is produced, the word and the cue stay in their fields, and YOYO gives the error with what is expected, in a dialog</td></tr>
+		<tr><td>3</td><td>A treatment not implemented yet (T03 to T07)</td><td>Nothing is produced, and YOYO gives the error "Not yet implemented", in a dialog</td></tr>
+		<tr><td>4</td><td>The language is not one of A2, or its rules or its dictionary cannot be read (T01)</td><td>The piano is not shown, and YOYO gives the error, in a dialog</td></tr>
+		<tr><td>5</td><td>A language received on the fixed page, or a request with no language</td><td>The welcome page is shown (RO4)</td></tr>
+		</tbody>
+		</table>
+	</section>
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.19 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>What the code does not serve yet</h3>
+		<ul>
+			<li><b>The notation of the sounds</b> [501], RO3. The phonemes are written as the
+			rules and the dictionary of SPPAS write them, and the notation chosen in spli:cs is
+			not read. The choice belongs to spli:cs, for all its activities: TwinCueS is to
+			read it, and to write the sounds in it, on the piano and in the result.</li>
+		</ul>
+	</section>
+</section>
+
+
+<!-- ====================== TESTS ================================== -->
+
+
+<section class="ssection">
+<h2>What is tested, and where</h2>
+
+<!-- =============================================================== -->
+
+	<!-- ----------------------------------------------------------- -->
+	<!-- 3.20 -->
+	<!-- ----------------------------------------------------------- -->
+
+	<section class="subssection">
+	<h3>The tests</h3>
+		<p>
+			No test of TwinCueS is written yet.
+		</p>
+	</section>
+</section>
+
+</section>
