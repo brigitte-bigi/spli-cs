@@ -808,6 +808,12 @@
 			holds for the whole of spli:cs.</li>
 			</ul>
 
+			<h5>[170] Help</h5>
+			<ul class="req">
+			<li>[171] The user can consult the help of spli:cs.</li>
+			<li>[172] The user can consult the help of the application of each activity.</li>
+			</ul>
+
 		</section>
 
 		<!-- ------------------------------------------------------- -->
@@ -1454,11 +1460,13 @@
 			<ul>
 			<li>A session without an account: a session exists only with an account (D44), and
 			the use without an account (D45) records no history [212].</li>
-			<li>The language of the application, the learning language, the difficulty level and the display
-			of the scores that a user who is not logged in sets: they apply while they use the application,
-			and are not kept [161].</li>
+			<li>The language of the application, the learning language, the difficulty level, the display
+			of the scores and the representation of the phonemes that a user who is not logged in sets:
+			they apply while they use the application, and are not kept [161], [169].</li>
 			<li>The bug reports and the comments of the users, which are sent through the Feedback
 			page of swapp [141].</li>
+			<li>The help of spli:cs and that of the application of each activity, which the help of
+			swapp shows [171], [172].</li>
 			<li>What a logged-in user entered or modified in an activity: it is kept as any
 			application keeps the data of its user, in a hidden folder that spli:cs creates at its
 			first launch (T22, 1.12).</li>
@@ -2267,6 +2275,9 @@
 		random. Started from the page of a module, or from a suggestion on the home page,
 		the application opens on its welcome page, whose form alone leads to that page;
 		started at a step of a pathway, it opens without its welcome page [326].</li>
+		<li><b>RO8</b> — The help of swapp, ready to use, shows the help of each page: that of
+		spli:cs, or that of the application of the activity; its way back shows the page again as
+		it was [171], [172]: spli:cs has no view of its own for the help.</li>
 		</ul>
 
 	</section>
@@ -2332,6 +2343,7 @@
 			<tr><td>C29</td><td>The same interface serves every profile: children, parents, professionals, and any adult who learns Cued Speech; it is clear and accessible.</td><td>One interface for every profile</td></tr>
 			<tr><td>C30</td><td>The architecture is modular, so that future extensions, such as other languages, can be integrated.</td><td>Extensions</td></tr>
 			<tr><td>C31</td><td>No robot can launch the process of an application: from the page of a module or from a suggestion, only the form of its welcome page leads to the page that launches it, whose name is drawn at random.</td><td>[326], RO7</td></tr>
+			<tr><td>C32</td><td>The help is shown by the help of swapp, and changes nothing of what the page holds.</td><td>[171], [172], RO8</td></tr>
 		</tbody>
 		</table>
 
@@ -2473,6 +2485,8 @@
 			<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
+			<tr><td>the application menu</td><td>the same page, which shows its help</td><td>Show the help of the page</td><td>—</td><td>[171], [172], RO8</td></tr>
+			<tr><td>the help of the page</td><td>the same page, as it was</td><td>Go back from the help</td><td>—</td><td>[171], [172], RO8</td></tr>
 			<tr><td>the application menu</td><td>the About page</td><td>Show the About page</td><td></td><td>[110]</td></tr>
 			<tr><td>the application menu</td><td>the legal notice page</td><td>Show the legal notice</td><td></td><td>[120]</td></tr>
 			<tr><td>the application menu</td><td>the licenses page</td><td>Show the credits and the licenses</td><td></td><td>[123], [124]</td></tr>
@@ -2650,6 +2664,7 @@
 
 		<p>From the application menu:</p>
 		<ul>
+			<li>one shows the help of the page, and goes back from it to the page as it was [171], [172];</li>
 			<li>one can reach the About page, the feedback page, the legal notice page and the licenses
 			page.</li>
 		</ul>
@@ -3053,6 +3068,16 @@
 		record that of a static page, which is not signed; the setting of the use that the record
 		carries otherwise (C6); and, in the installed version, the status of the synchronization (C19).
 		It gives them to the main view and, for a dynamic page, to its controller (1.18).</p>
+
+		<p>The help of a page is that of swapp, as in SPPAS. The Help button of the nav sends
+		the form of the page with the task <code>swapp_help</code>;
+		<code>swappBaseResponse</code>, which <code>MainResponseRecipe</code> extends, answers
+		it with a view of the page, <code>swappHelpNode</code>, which shows the document that
+		<code>help_document()</code> gives, and the way back, the task <code>swapp_back</code>,
+		with which the page is shown again as it was: the help changes nothing of what the page
+		holds. <code>MainResponseRecipe</code> gives the help of spli:cs; the response of the
+		page of an application gives the help of that application, the document in its folder, such as <code>app_textcues/app_textcues.htm</code> (RO8)
+		[171], [172].</p>
 
 		<p>The task to run is carried by the request, as an event. Each action of the user
 		sends a request, and the server builds the page again from it (1.7). spli:cs has
@@ -3477,7 +3502,7 @@
 		<table>
 		<thead><tr><th scope="col">Class</th><th scope="col">Operations</th><th scope="col">What it shows</th></tr></thead>
 		<tbody>
-		  <tr><td><code>MainView</code></td><td>populate_body_nav(), #populate_head_css(), #populate_head_swapp_identity(), #populate_head_js(), #populate_body_header(), #populate_body_footer(), #language()</td><td>Every page, around <code>body &gt; main</code>: the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
+		  <tr><td><code>MainView</code></td><td>populate_body_nav(), #populate_head_css(), #populate_head_swapp_identity(), #populate_head_js(), #populate_body_header(), #populate_body_footer(), #language()</td><td>Every page, around <code>body &gt; main</code>: the application menu, which holds the Help button and leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
 		  <tr><td><code>LoginView</code></td><td>populate_tree_content(record)</td><td>The login page, in the installed version: the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
 		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: a pathway, or a mission, an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802]</td></tr>
 		  <tr><td><code>ModuleView</code></td><td>populate_tree_content(record)</td><td>The page of a module: its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
@@ -3515,8 +3540,11 @@
 		JavaScript of the client of spli:cs (1.12);
 		<code>#populate_body_header()</code>, the fixed buttons of the application menu and of the user
 		menu, in the header (1.12); <code>populate_body_nav()</code>, the nav, with the two
-		menus, in place of the nav of swapp, which holds the choice of the theme, the Dashboard and the
-		Journal of SPPAS; <code>#populate_body_footer()</code>, in the footer, the status of the
+		menus, in place of the nav of swapp, which holds the choice of the theme, the Dashboard, the
+		Journal and the Help of SPPAS; the application menu keeps the Help button of swapp,
+		which <code>append_help_button()</code> builds, in the section whose identifier is
+		<code>NAV_COMMON_ID</code>, where <code>swappBaseResponse</code> finds it to make it the
+		way back while the help is shown; <code>#populate_body_footer()</code>, in the footer, the status of the
 		synchronization, in the installed version (C19), in place of the banner and the copyright of
 		SPPAS. With <code>#language()</code>, which redefines a protected operation of
 		<code>swappBaseView</code>,
@@ -3649,7 +3677,7 @@
 		  <tr><td><code>AccountController</code></td><td>&mdash;</td><td>#show_account(), #change_password(), #log_out(), #delete_account(), #erase_history()</td></tr>
 		  <tr><td><code>HistoryController</code></td><td>&mdash;</td><td>#show_history()</td></tr>
 		  <tr><td><code>PathwaysController</code></td><td>&mdash;</td><td>#show_pathways(), #select_pathway(), #delete_pathway_history(), #consult_requirements()</td></tr>
-		  <tr><td><code>MainResponseRecipe</code></td><td>&mdash;</td><td>bake()</td></tr>
+		  <tr><td><code>MainResponseRecipe</code></td><td>&mdash;</td><td>bake(), help_document()</td></tr>
 		  <tr><td><code>MainWebData</code></td><td>&mdash;</td><td>MainWebData(), is_page(page_name), bake_response(page_name)</td></tr>
 		  <tr><td><code>LoginResponseRecipe</code>, <code>HomeResponseRecipe</code>, <code>ModuleResponseRecipe</code>, <code>ActivityResponseRecipe</code>, <code>PreferencesResponseRecipe</code>, <code>AccountResponseRecipe</code>, <code>HistoryResponseRecipe</code>, <code>PathwaysResponseRecipe</code>, <code>AboutResponseRecipe</code>, <code>LegalNoticeResponseRecipe</code>, <code>LicensesResponseRecipe</code></td><td>&mdash;</td><td>bake(), #process_events()</td></tr>
 		  <tr><td><code>OnlineServerResponseRecipe</code></td><td>&mdash;</td><td>bake(), #process_events()</td></tr>
@@ -3758,7 +3786,7 @@
 [AboutResponseRecipe||+bake();#process_events()]++1-1&gt;[AboutView]
 [LegalNoticeResponseRecipe||+bake();#process_events()]++1-1&gt;[LegalNoticeView]
 [LicensesResponseRecipe||+bake();#process_events()]++1-1&gt;[LicensesView]
-[swappBaseResponse]^-[MainResponseRecipe||+bake()]
+[swappBaseResponse||+help_document()]^-[MainResponseRecipe||+bake();+help_document()]
 [swappWebData]^-[MainWebData||+MainWebData();+is_page();+bake_response()]
 [MainWebData]-.-&gt;[LoginResponseRecipe]
 [MainWebData]-.-&gt;[HomeResponseRecipe]
@@ -4229,7 +4257,7 @@
 		<table>
 		<thead><tr><th scope="col">Page</th><th scope="col">For whom</th><th scope="col">What is drawn on it</th></tr></thead>
 		<tbody>
-			<tr><td>Every page, around <code>body &gt; main</code></td><td>every user</td><td>the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
+			<tr><td>Every page, around <code>body &gt; main</code></td><td>every user</td><td>the application menu, which holds the Help button and leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
 			<tr><td>The login page</td><td>a user of the installed version</td><td>the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
 			<tr><td>The home page</td><td>every user</td><td>the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: a pathway, or a mission, an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802]</td></tr>
 			<tr><td>The page of a module</td><td>every user</td><td>its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
@@ -4617,7 +4645,7 @@
 			<tr><td><code>MainView</code></td><td><code>#populate_head_swapp_identity()</code></td><td>The head holds the link of <code>splics_theme.css</code>, with the identifier <code>wexa-theme</code>, and nothing that identifies SPPAS: neither <code>sppas5.ico</code>, nor <code>main_swapp_identity.css</code>, nor <code>main_swapp_theme.css</code>, nor <code>sppas.js</code></td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_head_js()</code></td><td>The head holds the JavaScript of the client of spli:cs (1.12)</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_body_header()</code></td><td>The header holds the fixed buttons of the application menu and of the user menu (1.12)</td></tr>
-			<tr><td><code>MainView</code></td><td><code>populate_body_nav()</code></td><td>The application menu leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu sets the color scheme and the contrast, and leads to the preferences page and, when the record says so, to the account page of a logged-in user; in the language of the application that the record carries, on a static page as on a dynamic one [151], [152], [165]</td></tr>
+			<tr><td><code>MainView</code></td><td><code>populate_body_nav()</code></td><td>The application menu holds the Help button, in the section <code>NAV_COMMON_ID</code>, and leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu sets the color scheme and the contrast, and leads to the preferences page and, when the record says so, to the account page of a logged-in user; in the language of the application that the record carries, on a static page as on a dynamic one [151], [152], [165]</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#language()</code></td><td>The language of the application that the record carries is given, on a static page as on a dynamic one [165]</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_body_footer()</code></td><td>In the installed version, the status of the synchronization that the record carries: success, failure, pending [706], C19</td></tr>
 			<tr><td><code>LoginView</code></td><td><code>populate_tree_content(record)</code></td><td>The login, with an identifier, and a password when the account has one; the creation of an account; the use without logging in (D45); a refusal, when there is one (T01, T02) [221], [222]</td></tr>
@@ -4671,6 +4699,7 @@
 			<tr><td><code>MainWebData</code></td><td><code>is_page(page_name)</code></td><td>The name of each dynamic page of spli:cs is known; any other name is not</td></tr>
 			<tr><td><code>MainWebData</code></td><td><code>bake_response(page_name)</code></td><td>The response of the page asked for is built, named after the page; nothing is built for a name that is not the name of a dynamic page (1.15)</td></tr>
 			<tr><td><code>MainResponseRecipe</code></td><td><code>bake()</code></td><td>At each request for a page, static pages included: the record is rebuilt from what the POST carries; the preferences of the account are taken for a logged-in user, the setting of the use that the record carries otherwise (C6); in the installed version, the status of the synchronization (C19); <code>MainView</code> is given them in the record and, for a dynamic page, the controller is given the record and the preferences in effect (1.18)</td></tr>
+			<tr><td><code>MainResponseRecipe</code></td><td><code>help_document()</code></td><td>The document of the help of spli:cs is given; the help itself, its view and its way back are those of swapp, tested in SPPAS</td></tr>
 			<tr><td><code>LoginResponseRecipe</code>, <code>HomeResponseRecipe</code>, <code>ModuleResponseRecipe</code>, <code>ActivityResponseRecipe</code>, <code>PreferencesResponseRecipe</code>, <code>AccountResponseRecipe</code>, <code>HistoryResponseRecipe</code>, <code>PathwaysResponseRecipe</code></td><td><code>bake()</code></td><td>The view of its page and its controller are built, the controller is called once for the request, and the tree it was given is baked; the controller is then dropped (1.15, 1.18)</td></tr>
 			<tr><td><code>LoginResponseRecipe</code>, <code>HomeResponseRecipe</code>, <code>ModuleResponseRecipe</code>, <code>ActivityResponseRecipe</code>, <code>PreferencesResponseRecipe</code>, <code>AccountResponseRecipe</code>, <code>HistoryResponseRecipe</code>, <code>PathwaysResponseRecipe</code></td><td><code>#process_events()</code></td><td>The events that the request carries are read, and the task is handed to the controller (1.15)</td></tr>
 			<tr><td><code>AboutResponseRecipe</code>, <code>LegalNoticeResponseRecipe</code>, <code>LicensesResponseRecipe</code></td><td><code>bake()</code></td><td>The view of its page is built, with no controller, and the tree is baked (1.15)</td></tr>
@@ -4864,6 +4893,7 @@
 				<section class="flex-item width_50">
 					<h5>The application menu</h5>
 					<div class="wrap-panel">
+						<button type="button" data-icon="help" tabindex="-1">Help</button>
 						<button type="button" tabindex="-1">About</button>
 						<button type="button" data-icon="feedback" tabindex="-1">Feedback</button>
 						<button type="button" tabindex="-1">Legal notice</button>

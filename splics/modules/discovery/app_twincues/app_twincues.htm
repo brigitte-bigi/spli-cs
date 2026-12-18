@@ -1288,7 +1288,7 @@
 		<table>
 		<thead><tr><th scope="col">Class of TwinCueS</th><th scope="col">Extends now</th><th scope="col">Extends in spli:cs</th></tr></thead>
 		<tbody>
-		<tr><td><code>splicsTwinCueSResponseRecipe</code></td><td><code>swappBaseResponse</code> of SPPAS</td><td><code>MainResponseRecipe</code>: bake()</td></tr>
+		<tr><td><code>splicsTwinCueSResponseRecipe</code></td><td><code>swappBaseResponse</code> of SPPAS</td><td><code>MainResponseRecipe</code>: bake(), help_document(), which gives <code>app_twincues/app_twincues.htm</code></td></tr>
 		<tr><td><code>splicsTwinCueSController</code></td><td>nothing</td><td><code>ActivityController</code>: handle(request_data), #start_activity(), #carry_out_activity(), #complete_activity(), #consult_correction(), #leave_activity()</td></tr>
 		<tr><td><code>splicsTwinCueSView</code></td><td><code>swappBaseView</code> of SPPAS</td><td><code>ActivityView</code>: populate_tree_content(record)</td></tr>
 		<tr><td>the rules of TwinCueS</td><td>&mdash;</td><td><code>ActivityRules</code>: evaluate(what the user did)</td></tr>
@@ -1526,6 +1526,11 @@
 			<code>MainResponseRecipe</code>, <code>ActivityView</code> and
 			<code>ActivityController</code>, which records the activity carried out (T10,
 			T11 of spli:cs), and the view builds <code>body &gt; main</code> only.</li>
+			<li><b>The help</b> (3.12; [172], RO8 of spli:cs). The response of TwinCueS gives no document of its help:
+			<code>help_document()</code> of <code>swappBaseResponse</code> stays empty; and the nav
+			of its view, which replaces that of swapp, has no Help button. In spli:cs, its response
+			gives <code>app_twincues/app_twincues.htm</code> by <code>help_document()</code>, and
+			the Help button is that of the nav of <code>MainView</code> (1.15 of spli:cs).</li>
 		</ul>
 	</section>
 </section>
