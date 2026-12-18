@@ -424,6 +424,15 @@
 			pronunciation dictionary, and for the cue of a pronunciation. Its keys are drawn with
 			the pictures of YOYO, as those of TextCueS.
 		</p>
+
+		<p>
+			TwinCueS was designed as an application of its own, outside spli:cs: it opens on
+			its own welcome page, where the user chooses the language. In spli:cs, it is a
+			mission of the Discovery module, as every activity: spli:cs starts it, gives it the
+			learning language, shows its information and its score, and ends it. This chapter
+			models TwinCueS in spli:cs; what its code does not serve yet is marked <i>Not
+			implemented</i>, and gathered in 3.19.
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -464,16 +473,25 @@
 			<h5>From a cue</h5>
 			<p>
 				The user writes a cue, or clicks on its keys: each key of the piano shows the
-				sounds it codes, with its picture and its code. The words of the language coded by
+				phonemes it codes, with its picture and its code. The words of the language coded by
 				this cue are given.
 			</p>
 
-			<h5>Representing the sounds</h5>
+			<h5>Representing the phonemes</h5>
 			<p>
-				The sounds are written in a notation: X-SAMPA or IPA (D4, D5 of spli:cs). The
-				choice of the notation is made once, for the whole of spli:cs, and TwinCueS writes
-				the sounds in the notation chosen. The notation changes how the sounds are
+				The phonemes are written in a representation: X-SAMPA or IPA (D4, D5 of spli:cs). The
+				choice of the representation is made once, for the whole of spli:cs, and TwinCueS writes
+				the phonemes in the representation chosen. The representation changes how the phonemes are
 				written, never the result.
+			</p>
+
+			<h5>In spli:cs</h5>
+			<p>
+				The user finds TwinCueS among the missions of the Discovery module, or at a step of
+				a pathway, and carries it out in the language they learn, as any activity of
+				spli:cs. They can finish it, and see their score, or leave it. When they are
+				logged in and allowed anonymous data collection, spli:cs keeps what they did in
+				their history.
 			</p>
 		</section>
 	</section>
@@ -521,7 +539,11 @@
 			<dd>Another word of the dictionary, coded by the same cue as one of the
 			pronunciations of a word.</dd>
 
-			<dt>Notation</dt>
+			<dt>Learning language</dt>
+			<dd>The language that the user learns, which spli:cs gives (D26 of spli:cs): TwinCueS
+			is carried out in it.</dd>
+
+			<dt>Representation of the phonemes</dt>
 			<dd>How the phonemes are written: X-SAMPA or IPA (D4, D5 of spli:cs).</dd>
 			</dl>
 
@@ -534,8 +556,10 @@
 
 			<h5>[010] Starting</h5>
 			<ul class="req">
-				<li>[011] The user chooses the language among the languages which have Cued
-				Speech rules.</li>
+				<li>[011] The language is the learning language that spli:cs gives: that of the
+				preferences of a logged-in user, or that of the use otherwise ([161], [163] of
+				spli:cs). It is one of the languages which have Cued Speech rules. <i>Not
+				implemented.</i></li>
 				<li>[012] The keys offered are those of the language.</li>
 			</ul>
 
@@ -578,11 +602,11 @@
 				<li>[402] The system says why a word or a cue is refused.</li>
 			</ul>
 
-			<h5>[500] The notation of the sounds</h5>
+			<h5>[500] The representation of the phonemes</h5>
 			<ul class="req">
-				<li>[501] The phonemes are written in the notation chosen in spli:cs, for all its
+				<li>[501] The phonemes are written in the representation chosen in spli:cs, for all its
 				activities. <i>Not implemented.</i></li>
-				<li>[502] The notation changes how the phonemes are written, never the
+				<li>[502] The representation changes how the phonemes are written, never the
 				result.</li>
 			</ul>
 
@@ -591,6 +615,29 @@
 				<li>[601] The display suits the visual needs: color scheme and contrast.</li>
 				<li>[602] Every key of the piano has a textual alternative: its phonemes and its
 				code.</li>
+			</ul>
+
+			<h5>[700] An activity of spli:cs</h5>
+			<ul class="req">
+				<li>[701] TwinCueS is a mission of the Discovery module of spli:cs: it is started
+				from the page of the module, from a suggestion made to a logged-in user, or at a
+				step of a pathway, with the choice that the step names ([401], [402], [322.5] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[702] It comes with its information: the skills it requires, each with its
+				minimum level, its instruction, and the difficulty levels it suits ([321], [403]
+				of spli:cs). <i>Not implemented.</i></li>
+				<li>[703] Its texts are shown in the language of the application ([165] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[704] The user can finish it: spli:cs evaluates what they did, and shows the
+				score as the preferences, or the setting of the use, say ([168] of spli:cs).
+				<i>Not implemented.</i></li>
+				<li>[705] The user can leave it, and goes back to the home page of spli:cs; what
+				a logged-in user entered is kept ([232.2] of spli:cs). <i>Not
+				implemented.</i></li>
+				<li>[706] For a logged-in user who allowed anonymous data collection, spli:cs
+				records the activity carried out in the history: its language, its step of a
+				pathway, its score and its difficulty level ([311] of spli:cs). <i>Not
+				implemented.</i></li>
 			</ul>
 	</section>
 
@@ -611,16 +658,20 @@
 				have Cued Speech rules, the rules of each language, its pronunciation dictionary,
 				the normalization and the phonetization of a word, and the cue of a
 				pronunciation.</li>
-				<li><b>A3. spli:cs</b> — it gives the notation of the sounds chosen for all its
-				activities.</li>
+				<li><b>A3. spli:cs</b> — it starts TwinCueS, and ends it. It gives it the learning
+				language, the language of the application, and the representation of the phonemes chosen
+				for all its activities; it shows its information and its score. It receives what
+				the user did, which the rules of the activity evaluate, and what a logged-in user
+				entered, which it keeps.</li>
 			</ul>
 
 			<h5>Flows</h5>
 			<p>From the user to TwinCueS:</p>
 			<ul>
-				<li><b>F1</b> — the language chosen [011].</li>
+				<li><b>F1</b> — the start of TwinCueS, in spli:cs [701].</li>
 				<li><b>F2</b> — the word [101].</li>
 				<li><b>F3</b> — the cue [201] to [203].</li>
+				<li><b>F13</b> — finishing TwinCueS, or leaving it [704], [705].</li>
 			</ul>
 			<p>From TwinCueS to the user:</p>
 			<ul>
@@ -639,7 +690,13 @@
 				<li><b>F10. TwinCueS &harr; A2</b> — a word, and its token and its
 				pronunciations [101], [103].</li>
 				<li><b>F11. TwinCueS &harr; A2</b> — a pronunciation, and its cue [102].</li>
-				<li><b>F12. A3 &rarr; TwinCueS</b> — the notation of the sounds [501].</li>
+				<li><b>F12. A3 &rarr; TwinCueS</b> — the representation of the phonemes [501].</li>
+				<li><b>F14. A3 &rarr; TwinCueS</b> — the learning language [011], and the
+				language of the application [703].</li>
+				<li><b>F15. TwinCueS &rarr; A3</b> — what the user did, when they finish
+				[704]; what a logged-in user entered, when they leave [705].</li>
+				<li><b>F16. A3 &rarr; TwinCueS</b> — the information of the activity, and the
+				score [702], [704].</li>
 			</ul>
 
 		<h4>Conceptual model of data</h4>
@@ -696,10 +753,23 @@
 				(T04).
 			</p>
 
+			<h5>What the model of data of spli:cs holds of TwinCueS</h5>
+			<p>
+				TwinCueS is an ACTIVITY of spli:cs, of the MODULE Discovery; it works in the
+				LANGUAGE which have Cued Speech rules, suits one or more LEVEL, and has an
+				ACTIVITY REQUIREMENT for each skill it requires (R1, R4, R6, R8 to R10 of
+				spli:cs). Its LANGUAGE is the LANGUAGE of spli:cs, which A2 gives. Each time a
+				logged-in user who allowed anonymous data collection starts it, spli:cs creates an
+				ACTIVITY CARRIED OUT in the learning language, at the step of a pathway when there
+				is one; its score and its difficulty level are set when the user finishes it
+				(R21, R25, R26 of spli:cs). What a logged-in user entered in TwinCueS is kept by
+				spli:cs, and is not modeled.
+			</p>
+
 		<h4>Conceptual model of treatments</h4>
 
 			<p>
-				Nine treatments. Each one says on which event it runs, what it does, and under
+				Ten treatments. Each one says on which event it runs, what it does, and under
 				which condition each of its results is emitted.
 			</p>
 
@@ -709,9 +779,10 @@
 			<tr><th scope="col">No.</th><th scope="col">Event</th><th scope="col">Kind</th><th scope="col">Comes from</th></tr>
 			</thead>
 			<tbody>
-			<tr><td>E1</td><td>The user chooses a language and starts</td><td>external</td><td>F1</td></tr>
+			<tr><td>E1</td><td>The user starts TwinCueS, in spli:cs (E10 of spli:cs)</td><td>external</td><td>F1, F14</td></tr>
 			<tr><td>E2</td><td>The user validates a word or a cue</td><td>external</td><td>F2, F3</td></tr>
-			<tr><td>E3</td><td>The user comes back to the welcome page</td><td>external</td><td>&mdash;</td></tr>
+			<tr><td>E3</td><td>The user leaves TwinCueS (E22 of spli:cs)</td><td>external</td><td>F13</td></tr>
+			<tr><td>E4</td><td>The user finishes TwinCueS (E11 of spli:cs)</td><td>external</td><td>F13</td></tr>
 			</tbody>
 			</table>
 
@@ -720,7 +791,7 @@
 				<li><strong>Event</strong>: E1; E2.</li>
 				<li><strong>Purpose</strong>: set the language, the keys it offers, and the cues
 				of its words.</li>
-				<li><strong>Inputs</strong>: a language (F1); the rules and the dictionary of the
+				<li><strong>Inputs</strong>: the learning language that spli:cs gives (F14); the rules and the dictionary of the
 				language (F9).</li>
 				<li><strong>Outputs</strong>: SHAPE, POSITION, WORD, CUE, R4.</li>
 				<li><strong>Preconditions</strong>: none.</li>
@@ -728,7 +799,8 @@
 				is what T03 to T07 need.</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>the language is one of those which have Cued Speech rules [011];</li>
+					<li>the language is the learning language that spli:cs gives, one of those which have
+					Cued Speech rules [011];</li>
 					<li>each pronunciation of each word is coded; an entry which cannot be coded
 					is left out;</li>
 					<li>a shape or a position keeps only the phonemes the dictionary attests;</li>
@@ -865,7 +937,7 @@
 					<li>a word: for each cue, its pronunciations then the cue, and the list of
 					its twins, each one with its pronunciation;</li>
 					<li>a cue: the list of its words, each one with its pronunciation;</li>
-					<li>the phonemes are written in the notation chosen in spli:cs (C6);</li>
+					<li>the phonemes are written in the representation chosen in spli:cs (C6);</li>
 					<li>the word and the cue entered are shown again in their fields;</li>
 					<li>nothing entered gives the information that a word or a cue is to be
 					entered [302].</li>
@@ -874,20 +946,49 @@
 				<li><strong>Emission</strong>: the conversion page, with the result.</li>
 			</ul>
 
-			<h5>T09 — Come back to the welcome page</h5>
+			<h5>T09 — Leave TwinCueS</h5>
 			<ul class="mct">
 				<li><strong>Event</strong>: E3.</li>
-				<li><strong>Purpose</strong>: start again from the choice of the language.</li>
-				<li><strong>Inputs</strong>: none.</li>
+				<li><strong>Purpose</strong>: leave TwinCueS without finishing it (T22 of spli:cs)
+				[705].</li>
+				<li><strong>Inputs</strong>: what the user entered: the word and the cue.</li>
 				<li><strong>Outputs</strong>: none.</li>
-				<li><strong>Preconditions</strong>: none.</li>
-				<li><strong>Postconditions</strong>: no language is set for the user.</li>
+				<li><strong>Preconditions</strong>: TwinCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: TwinCueS is no longer carried out.</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>nothing of the previous request is shown again.</li>
+					<li>what a logged-in user entered is handed to spli:cs, which keeps it; that
+					of a user who is not logged in is not kept (T22 of spli:cs);</li>
+					<li>the activity carried out that spli:cs recorded stays without a score.</li>
 					</ul>
 				</li>
-				<li><strong>Emission</strong>: the welcome page.</li>
+				<li><strong>Emission</strong>: what the user entered, to spli:cs (F15); the home
+				page of spli:cs.</li>
+			</ul>
+
+			<h5>T10 — Finish TwinCueS</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E4.</li>
+				<li><strong>Purpose</strong>: end TwinCueS, and hand what the user did to spli:cs,
+				which evaluates it (T11 of spli:cs) [704].</li>
+				<li><strong>Inputs</strong>: what the user did in TwinCueS.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: TwinCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: TwinCueS is completed, and its score is
+				known.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the rules of TwinCueS evaluate what the user did, and give the score; what
+					they hold, how the score is computed, and whether an activity that measures
+					nothing gets a symbolic score, are open questions of spli:cs;</li>
+					<li>the score is shown as the preferences, or the setting of the use, say
+					([168] of spli:cs);</li>
+					<li>the score and the difficulty level are recorded for a logged-in user who
+					allowed anonymous data collection only (C7 of spli:cs).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: what the user did, to spli:cs (F15); the score,
+				on the page (F16).</li>
 			</ul>
 	</section>
 </section>
@@ -918,12 +1019,19 @@
 		<tr><th scope="col">PF</th><th scope="col">What it does</th><th scope="col">Triggered by</th><th scope="col">In charge</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nature</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>PF1 (T01)</td><td>Sets the language, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF1 (T01)</td><td>Sets the learning language that spli:cs gives, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		<tr><td>PF2 (T02)</td><td>Takes the word or the cue</td><td>the user, writing or clicking</td><td>the user</td><td>the browser</td><td>while the conversion page is shown</td><td>conversational</td></tr>
 		<tr><td>PF3 (T01, T03 to T08)</td><td>Checks the word and the cue, finds the cues and the twins of the word, or the words of the cue, and shows them; the page is loaded again</td><td>E2</td><td>the system</td><td>the server</td><td>when the user validates</td><td>automated</td></tr>
-		<tr><td>PF4 (T09)</td><td>Shows the welcome page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF4 (T09)</td><td>Hands what the user entered to spli:cs, which shows its home page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF5 (T10)</td><td>Hands what the user did to spli:cs, which evaluates it, and shows the score</td><td>E4</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, these procedures are those of the page of an activity, which
+			<code>ActivityController</code> runs: PF1 is PF10 of spli:cs; PF3, PF25; PF4, PF22; PF5, PF11 (1.15 of spli:cs). <i>Not
+			implemented</i> (3.19).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -935,10 +1043,11 @@
 
 		<h4>Client-side triggers</h4>
 		<ul>
-			<li>Choosing the language, and starting (PF1)</li>
+			<li>Starting TwinCueS, in spli:cs (PF1)</li>
 			<li>Typing a word; typing a cue, or clicking its keys on the piano (PF2)</li>
 			<li>Validating (PF3)</li>
-			<li>Coming back to the welcome page (PF4)</li>
+			<li>Leaving TwinCueS (PF4)</li>
+			<li>Finishing TwinCueS (PF5)</li>
 		</ul>
 	</section>
 
@@ -952,17 +1061,27 @@
 			<li><b>RO1</b> — TwinCueS keeps nothing of the user between two requests: no
 			session. The form of the conversion sends the language with the word and the cue.
 			What is computed from the dictionary of a language is held by the model, in the
-			memory of the server, until another language is set.</li>
+			memory of the server, until another language is set. In spli:cs, the learning language comes from the
+			preferences of the account, or travels with the page as the setting of the use (C6
+			of spli:cs).</li>
 			<li><b>RO2</b> — The menu of the page is that of spli:cs, and so are the color
 			scheme and the contrast [601].</li>
-			<li><b>RO3</b> — The notation of the sounds is chosen in spli:cs, for all its
+			<li><b>RO3</b> — The representation of the phonemes is chosen in spli:cs, for all its
 			activities; TwinCueS reads it (F12). <i>Not implemented</i> (3.19).</li>
-			<li><b>RO4</b> — The welcome page has a fixed name; the conversion page has a name
-			drawn at random. Only the form of the welcome page leads to it: a robot which knows
-			only the fixed name never triggers the treatments of a language, which are
-			expensive.</li>
+			<li><b>RO4</b> — The welcome page has a fixed name, and explains what TwinCueS does;
+			the conversion page has a name drawn at random. Only the form of the welcome page
+			leads to it: a robot which knows only the fixed name never triggers the treatments
+			of a language, which are expensive. It is a requirement of spli:cs for each of its applications ([326] of spli:cs): what
+			launches a process is protected, and no robot can launch one. At a step of a
+			pathway, TwinCueS starts without its welcome page (RO7 of spli:cs).</li>
 			<li><b>RO5</b> — The rules, the dictionary, the normalization, the phonetization
 			and the coding of a pronunciation are those of SPPAS, for each language.</li>
+			<li><b>RO6</b> — TwinCueS is an activity of spli:cs. spli:cs starts it, gives it the
+			learning language and the language of the application, shows its information and
+			its score, has what the user did evaluated by the rules of the activity, records
+			the activity carried out for a logged-in user who allowed anonymous data
+			collection, and keeps what a logged-in user entered when they leave it (T10, T11,
+			T22 and T25 of spli:cs). <i>Not implemented</i> (3.19).</li>
 		</ul>
 	</section>
 </section>
@@ -993,9 +1112,12 @@
 		<tr><td>C3</td><td>The field of the cue holds at most the length of the longest cue of the dictionary of the language.</td><td>T02</td></tr>
 		<tr><td>C4</td><td>A twin is another word of the dictionary, coded by the same cue as one of the pronunciations of the word.</td><td>[104], T05</td></tr>
 		<tr><td>C5</td><td>Entering a word empties the cue, and entering a cue empties the word.</td><td>[301], T02</td></tr>
-		<tr><td>C6</td><td>The notation changes how the phonemes are written, never the result.</td><td>[502], T08</td></tr>
+		<tr><td>C6</td><td>The representation changes how the phonemes are written, never the result.</td><td>[502], T08</td></tr>
 		<tr><td>C7</td><td>Every key of the piano has a textual alternative: its phonemes and its code.</td><td>[602]</td></tr>
 		<tr><td>C8</td><td>Nothing of the user is kept between two requests.</td><td>RO1</td></tr>
+		<tr><td>C9</td><td>TwinCueS is carried out in the learning language that spli:cs gives.</td><td>[011], RO6</td></tr>
+		<tr><td>C10</td><td>The activity carried out, its score and its difficulty level are recorded only for a logged-in user who allowed anonymous data collection.</td><td>[706], C7 of spli:cs</td></tr>
+		<tr><td>C11</td><td>What a logged-in user entered is kept by spli:cs when they leave TwinCueS; that of a user who is not logged in is not kept.</td><td>[705], T09</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -1028,7 +1150,7 @@
 		<tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Comes from</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>lang</td><td>CHAR(3), or none on the welcome page</td><td>R5</td></tr>
+		<tr><td>lang</td><td>CHAR(3)</td><td>R5: the learning language that spli:cs gives (RO6); none on the welcome page (RO4)</td></tr>
 		<tr><td>word</td><td>VARCHAR, or none</td><td>The word of REQUEST</td></tr>
 		<tr><td>cue</td><td>VARCHAR, at most the length of the longest cue of the language, or none</td><td>The cue of REQUEST, and R8</td></tr>
 		</tbody>
@@ -1053,18 +1175,26 @@
 		<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>the welcome page</td><td>the conversion page</td><td>chooses a language, and starts</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the page of the Discovery module, or a suggestion on the home page, in spli:cs</td><td>the welcome page</td><td>opens TwinCueS</td><td>&mdash;</td><td>[701]</td></tr>
+		<tr><td>the welcome page</td><td>the conversion page</td><td>starts TwinCueS</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the pathways page, in spli:cs</td><td>the conversion page</td><td>starts TwinCueS at a step of a pathway</td><td>PF1</td><td>[011], [012], [701]</td></tr>
 		<tr><td>the conversion page</td><td>the conversion page</td><td>types a word; types a cue, or clicks its keys</td><td>none</td><td>[101], [201] to [204], [301]</td></tr>
 		<tr><td>the conversion page</td><td>the conversion page</td><td>validates</td><td>PF3</td><td>[102] to [105], [205], [206], [302], [401], [402]</td></tr>
-		<tr><td>the conversion page</td><td>the welcome page</td><td>comes back to the welcome page</td><td>PF4</td><td>&mdash;</td></tr>
+		<tr><td>the conversion page</td><td>the home page of spli:cs</td><td>leaves TwinCueS</td><td>PF4</td><td>[705]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page, with the score</td><td>finishes TwinCueS</td><td>PF5</td><td>[704], [706]</td></tr>
 		</tbody>
 		</table>
 
 		<h4>Navigation</h4>
 		<p>
-			The conversion page is entered by the welcome page only, where the language is
-			chosen. It stays on itself while the user validates words or cues. Coming back to
-			the welcome page is the way to change the language.
+			In spli:cs, TwinCueS opens on its welcome page from the page of the Discovery
+			module, or from a suggestion on the home page, and the conversion page is entered by
+			the form of the welcome page only (RO4); at a step of a pathway, from the pathways
+			page, TwinCueS starts without its welcome page (RO7 of spli:cs). TwinCueS is carried
+			out in the learning language that spli:cs gives. It stays on itself while the user
+			validates words or cues. Finishing TwinCueS shows the score; leaving it leads back
+			to the home page of spli:cs. The learning language is changed in spli:cs ([163] of
+			spli:cs).
 		</p>
 	</section>
 </section>
@@ -1100,6 +1230,15 @@
 			the model. The pictures of the keys of the piano are those of TextCueS, in the
 			folder <code>textcues/</code> of the images of spli:cs.
 		</p>
+
+		<p>
+			In spli:cs, <code>MainResponseRecipe</code> rebuilds the record of spli:cs at each
+			request: the learning language comes from the preferences of the account, or from
+			the setting of the use that travels with the page (C6 of spli:cs). The activity
+			carried out stands in <code>user_&lt;pseudo&gt;.json</code>, written by
+			<code>ModelHistory</code>; what a logged-in user entered, in the hidden folder of
+			spli:cs, written by <code>ModelActivities.leave()</code>.
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1133,6 +1272,37 @@
 			the responses to the page. It holds no business logic, and takes no decision on
 			the treatments to run.
 		</p>
+
+		<h4>In spli:cs</h4>
+		<p>
+			The page of TwinCueS is a page of an activity of spli:cs (1.15 of spli:cs). Its
+			response extends <code>MainResponseRecipe</code>; its controller extends
+			<code>ActivityController</code>, whose operations <code>handle()</code> alone
+			calls; its view extends <code>ActivityView</code>, and builds only
+			<code>body &gt; main</code>: the head, the header, the nav and the footer are those
+			of <code>MainView</code>. Its rules, which evaluate what the user did, stand in
+			<code>src/activities/</code>, behind <code>ActivityRules</code>. <i>Not
+			implemented</i> (3.19).
+		</p>
+
+		<table>
+		<thead><tr><th scope="col">Class of TwinCueS</th><th scope="col">Extends now</th><th scope="col">Extends in spli:cs</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsTwinCueSResponseRecipe</code></td><td><code>swappBaseResponse</code> of SPPAS</td><td><code>MainResponseRecipe</code>: bake()</td></tr>
+		<tr><td><code>splicsTwinCueSController</code></td><td>nothing</td><td><code>ActivityController</code>: handle(request_data), #start_activity(), #carry_out_activity(), #complete_activity(), #consult_correction(), #leave_activity()</td></tr>
+		<tr><td><code>splicsTwinCueSView</code></td><td><code>swappBaseView</code> of SPPAS</td><td><code>ActivityView</code>: populate_tree_content(record)</td></tr>
+		<tr><td>the rules of TwinCueS</td><td>&mdash;</td><td><code>ActivityRules</code>: evaluate(what the user did)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappBaseResponse of SPPAS]^-[MainResponseRecipe of spli:cs||+bake()]
+[MainResponseRecipe of spli:cs]^-[splicsTwinCueSResponseRecipe]
+[MainController of spli:cs||+handle()]^-[ActivityController of spli:cs||#start_activity();#carry_out_activity();#complete_activity();#consult_correction();#leave_activity()]
+[ActivityController of spli:cs]^-[splicsTwinCueSController]
+[MainView of spli:cs]^-[ActivityView of spli:cs||+populate_tree_content()]
+[ActivityView of spli:cs]^-[splicsTwinCueSView]
+[&lt;&lt;interface&gt;&gt;;ActivityRules of spli:cs||+evaluate()]^-.-[rules of TwinCueS]</code></pre>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1225,7 +1395,7 @@
 		<tbody>
 		<tr><td><code>splicsTwinCueSWebData</code></td><td><code>app_twincues/</code></td><td>the pages</td><td>MODULE</td><td>id(), icon(), description(), name(), theme_name(), is_page(page_name), bake_response(page_name, default)</td></tr>
 		<tr><td><code>splicsTwinCueSResponseRecipe</code></td><td><code>app_twincues/</code></td><td>every request</td><td>model, view, controller, requested_page</td><td>page(), set_requested_page(page_name), create(), #_process_events(events), #_bake()</td></tr>
-		<tr><td><code>splicsTwinCueSController</code></td><td><code>app_twincues/</code></td><td>T01, T03 to T09</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_word(record), #_handle_cue(record)</td></tr>
+		<tr><td><code>splicsTwinCueSController</code></td><td><code>app_twincues/</code></td><td>T01, T03 to T08</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_word(record), #_handle_cue(record)</td></tr>
 		<tr><td><code>splicsTwinCueSRecord</code></td><td><code>app_twincues/</code></td><td>the record (3.9)</td><td>lang, word, cue, extras</td><td>serialize(), parse(data), strip_string(entry), set_extra(key, value)</td></tr>
 		</tbody>
 		</table>
@@ -1253,10 +1423,18 @@
 		<caption>The page a record shows</caption>
 		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
 		<tbody>
-		<tr><td>welcome</td><td>No language is known (T09)</td></tr>
+		<tr><td>welcome</td><td>No language is known (RO4)</td></tr>
 		<tr><td>conversion</td><td>A language is known (T01); it stays at conversion while the user validates words or cues (T03 to T08)</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, TwinCueS opens at the state welcome from the page of the Discovery
+			module, or from a suggestion on the home page, and the form of the welcome page
+			alone leads to the state conversion (RO4); at a step of a pathway, it opens at the
+			state conversion (RO7 of spli:cs). It is then finished, or left, as every activity
+			of spli:cs (T11, T22 of spli:cs).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1278,8 +1456,17 @@
 			checked (T06), and its words are found (T07). The conversion page shows them, with
 			the word and the cue in their fields (T08).</li>
 			<li>The user enters another word or another cue, and validates again; or comes
-			back to the welcome page to change the language (T09).</li>
+			back to the welcome page to change the language (RO4).</li>
 		</ol>
+
+		<p>
+			In spli:cs, the first step changes: from the page of the Discovery module, or from a
+			suggestion on the home page of spli:cs, the user reaches the welcome page of
+			TwinCueS, whose form starts TwinCueS in the learning language that spli:cs gives
+			(RO4); at a step of a pathway, TwinCueS starts without its welcome page (RO7 of
+			spli:cs). At any step, the user can finish TwinCueS, and spli:cs shows the score; or
+			leave it, and go back to the home page of spli:cs (T10, T09).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1296,6 +1483,7 @@
 		<tr><td>3</td><td>A treatment not implemented yet (T03 to T07)</td><td>Nothing is produced, and YOYO gives the error "Not yet implemented", in a dialog</td></tr>
 		<tr><td>4</td><td>The language is not one of A2, or its rules or its dictionary cannot be read (T01)</td><td>The piano is not shown, and YOYO gives the error, in a dialog</td></tr>
 		<tr><td>5</td><td>A language received on the fixed page, or a request with no language</td><td>The welcome page is shown (RO4)</td></tr>
+		<tr><td>6</td><td>In spli:cs, an action in TwinCueS which was not started (T10 of spli:cs)</td><td>Nothing runs, and what is missing is said (1.15 of spli:cs)</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -1307,10 +1495,37 @@
 	<section class="subssection">
 	<h3>What the code does not serve yet</h3>
 		<ul>
-			<li><b>The notation of the sounds</b> [501], RO3. The phonemes are written as the
-			rules and the dictionary of SPPAS write them, and the notation chosen in spli:cs is
+			<li><b>The representation of the phonemes</b> [501], RO3. The phonemes are written as the
+			rules and the dictionary of SPPAS write them, and the representation chosen in spli:cs is
 			not read. The choice belongs to spli:cs, for all its activities: TwinCueS is to
-			read it, and to write the sounds in it, on the piano and in the result.</li>
+			read it, and to write the phonemes in it, on the piano and in the result.</li>
+			<li><b>Starting in spli:cs</b> [011], [701], RO6. The user chooses the language on
+			the welcome page of TwinCueS. In spli:cs, the welcome page is reached from the page
+			of the Discovery module, or from a suggestion on the home page, and its form leads
+			to the conversion page, whose name is drawn at random (RO4); at a step of a pathway,
+			TwinCueS starts without its welcome page (RO7 of spli:cs). TwinCueS is carried out
+			in the learning language that spli:cs gives.</li>
+			<li><b>The information of the activity</b> [702]. The skills that TwinCueS
+			requires, with their minimum level, its instruction, and the difficulty levels it
+			suits are not set: they are part of the fixed knowledge of spli:cs (R6, R8 to R10
+			of spli:cs).</li>
+			<li><b>The texts</b> [703]. The texts of TwinCueS are written in English in
+			<code>twincues_msg.py</code>, and go through <code>msg()</code> of SPPAS, in the
+			domain <code>splics</code>, which translates them in the spin-off of SPPAS only. In
+			spli:cs, the server translates them into the language of the application, with
+			<code>Translator</code>.</li>
+			<li><b>Finishing, and the score</b> [704], [706], T10. No action finishes
+			TwinCueS, and nothing is handed to the rules of the activity. What the rules hold, how
+			the score is computed, and whether an activity that measures nothing gets a
+			symbolic score, are open questions of spli:cs.</li>
+			<li><b>Leaving</b> [705], T09. No action leaves TwinCueS as spli:cs asks:
+			what the user entered is not handed to spli:cs.</li>
+			<li><b>The classes</b> (3.12). The recipe extends <code>swappBaseResponse</code>,
+			the view <code>swappBaseView</code>, the controller nothing, and the view builds
+			its own head, header, nav and footer. In spli:cs, they extend
+			<code>MainResponseRecipe</code>, <code>ActivityView</code> and
+			<code>ActivityController</code>, which records the activity carried out (T10,
+			T11 of spli:cs), and the view builds <code>body &gt; main</code> only.</li>
 		</ul>
 	</section>
 </section>

@@ -537,6 +537,15 @@
 			its face for the positions, and its gloves for the handshapes. YOYO has no effect
 			on the treatments.
 		</p>
+
+		<p>
+			TextCueS was designed as an application of its own, outside spli:cs: it opens on
+			its own welcome page, where the user chooses the language. In spli:cs, it is a
+			mission of the Discovery module, as every activity: spli:cs starts it, gives it the
+			learning language, shows its information and its score, and ends it. This chapter
+			models TextCueS in spli:cs; what its code does not serve yet is marked <i>Not
+			implemented</i>, and gathered in 3.19.
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -586,7 +595,7 @@
 			<h5>Structuring the pathway</h5>
 			<p>
 				The user identifies at each moment what they are doing: working on the text,
-				examining the sounds, then observing the code. This separation answers a
+				examining the phonemes, then observing the code. This separation answers a
 				cognitive need of learning: it avoids confusing the linguistic levels, and
 				makes each transformation observable.
 			</p>
@@ -615,12 +624,12 @@
 				for beginners.
 			</p>
 
-			<h5>Representing the sounds</h5>
+			<h5>Representing the phonemes</h5>
 			<p>
-				The sounds are written in a notation: X-SAMPA or IPA (D4, D5 of spli:cs). The
-				choice of the notation is made once, for the whole of spli:cs, and TextCueS
-				writes and reads the sounds in the notation chosen. The notation changes how
-				the sounds are written, never the code.
+				The phonemes are written in a representation: X-SAMPA or IPA (D4, D5 of spli:cs). The
+				choice of the representation is made once, for the whole of spli:cs, and TextCueS
+				writes and reads the phonemes in the representation chosen. The representation changes how
+				the phonemes are written, never the code.
 			</p>
 
 			<h5>Accessibility</h5>
@@ -629,6 +638,15 @@
 				consistent terminology condition the real use of the tool by various audiences.
 				Every page, button, step, message and the navigation with the keyboard or a
 				screen reader are designed and checked accordingly.
+			</p>
+
+			<h5>In spli:cs</h5>
+			<p>
+				The user finds TextCueS among the missions of the Discovery module, or at a step of
+				a pathway, and carries it out in the language they learn, as any activity of
+				spli:cs. They can finish it, and see their score, or leave it. When they are
+				logged in and allowed anonymous data collection, spli:cs keeps what they did in
+				their history.
 			</p>
 		</section>
 	</section>
@@ -661,13 +679,17 @@
 			starts from.</dd>
 
 			<dt>Pronunciation</dt>
-			<dd>The phonemes of a word, written in a notation: proposed in several variants,
+			<dd>The phonemes of a word, written in a representation of the phonemes: proposed in several variants,
 			or written by the user.</dd>
 
 			<dt>Phoneme</dt>
 			<dd>The unit coded in Cued Speech (D3 of spli:cs).</dd>
 
-			<dt>Notation</dt>
+			<dt>Learning language</dt>
+			<dd>The language that the user learns, which spli:cs gives (D26 of spli:cs): TextCueS
+			is carried out in it.</dd>
+
+			<dt>Representation of the phonemes</dt>
 			<dd>How the phonemes are written: X-SAMPA or IPA (D4, D5 of spli:cs).</dd>
 
 			<dt>Key</dt>
@@ -695,8 +717,8 @@
 				Three explicit steps express the need of structure: <b>Text</b>, to enter the
 				text; <b>Sounds</b>, to check, select or personalize the pronunciations;
 				<b>Code</b>, to see the sequence of keys. Each step answers a distinct need —
-				writing, understanding the sounds, observing the code — and the progression is
-				controlled. The language is chosen before the pathway, on the welcome page.
+				writing, understanding the phonemes, observing the code — and the progression is
+				controlled. The language is the learning language that spli:cs gives [101].
 			</p>
 
 		<h4>A progressive representation of the result</h4>
@@ -762,8 +784,9 @@
 
 			<h5>[100] The text</h5>
 			<ul class="req">
-				<li>[101] The user chooses the language of the text among the languages
-				available.</li>
+				<li>[101] The language of the text is the learning language that spli:cs gives: that
+				of the preferences of a logged-in user, or that of the use otherwise ([161], [163]
+				of spli:cs). <i>Not implemented.</i></li>
 				<li>[102] The languages available are those which have Cued Speech rules.</li>
 				<li>[103] The user enters or edits the text to code. The text holds at most 160
 				characters.</li>
@@ -781,22 +804,22 @@
 			<h5>[300] The pronunciations</h5>
 			<ul class="req">
 				<li>[301] The user sees the pronunciations proposed for each word.</li>
-				<li>[302] The pronunciations are written in an explicit notation.</li>
+				<li>[302] The pronunciations are written in an explicit representation.</li>
 				<li>[303] The user selects one of the pronunciations proposed.</li>
 				<li>[304] The user writes a personalized pronunciation for a word.</li>
 				<li>[305] Each word has one pronunciation, checked, before it is coded.</li>
 			</ul>
 
-			<h5>[320] The notation of the sounds</h5>
+			<h5>[320] The representation of the phonemes</h5>
 			<ul class="req">
-				<li>[321] The system has a notation of reference for the pronunciations.</li>
-				<li>[322] The notation used to enter and to show the sounds is the one chosen
+				<li>[321] The system has a representation of reference for the pronunciations.</li>
+				<li>[322] The representation used to enter and to show the phonemes is the one chosen
 				in spli:cs, for all its activities. <i>Not implemented.</i></li>
-				<li>[323] The notations are X-SAMPA, a notation in ASCII, and IPA, the
-				standardized notation. <i>Not implemented.</i></li>
-				<li>[324] The pronunciations of the pathway are written in the notation chosen.
+				<li>[323] The representations are X-SAMPA, a representation in ASCII, and IPA, the
+				standardized representation. <i>Not implemented.</i></li>
+				<li>[324] The pronunciations of the pathway are written in the representation chosen.
 				<i>Not implemented.</i></li>
-				<li>[325] The notation changes how the sounds are written, never the code.</li>
+				<li>[325] The representation changes how the phonemes are written, never the code.</li>
 			</ul>
 
 			<h5>[400] Linguistic validation</h5>
@@ -852,6 +875,29 @@
 				<li>[1002] Every visual content has a textual alternative.</li>
 				<li>[1003] A concept has the same label everywhere.</li>
 			</ul>
+
+			<h5>[1100] An activity of spli:cs</h5>
+			<ul class="req">
+				<li>[1101] TextCueS is a mission of the Discovery module of spli:cs: it is started
+				from the page of the module, from a suggestion made to a logged-in user, or at a
+				step of a pathway, with the choice that the step names ([401], [402], [322.5] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[1102] It comes with its information: the skills it requires, each with its
+				minimum level, its instruction, and the difficulty levels it suits ([321], [403]
+				of spli:cs). <i>Not implemented.</i></li>
+				<li>[1103] Its texts are shown in the language of the application ([165] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[1104] The user can finish it: spli:cs evaluates what they did, and shows the
+				score as the preferences, or the setting of the use, say ([168] of spli:cs).
+				<i>Not implemented.</i></li>
+				<li>[1105] The user can leave it, and goes back to the home page of spli:cs; what
+				a logged-in user entered is kept ([232.2] of spli:cs). <i>Not
+				implemented.</i></li>
+				<li>[1106] For a logged-in user who allowed anonymous data collection, spli:cs
+				records the activity carried out in the history: its language, its step of a
+				pathway, its score and its difficulty level ([311] of spli:cs). <i>Not
+				implemented.</i></li>
+			</ul>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -870,18 +916,22 @@
 				<li><b>A2. The API of SPPAS</b> — A5 of spli:cs. It gives the languages which
 				have Cued Speech rules, normalizes and phonetizes the text, and generates the
 				keys, their pictures and the video.</li>
-				<li><b>A3. spli:cs</b> — it gives the notation of the sounds chosen for all its
-				activities.</li>
+				<li><b>A3. spli:cs</b> — it starts TextCueS, and ends it. It gives it the learning
+				language, the language of the application, and the representation of the phonemes chosen
+				for all its activities; it shows its information and its score. It receives what
+				the user did, which the rules of the activity evaluate, and what a logged-in user
+				entered, which it keeps.</li>
 			</ul>
 
 			<h5>Flows</h5>
 			<p>From the user to TextCueS:</p>
 			<ul>
-				<li><b>F1</b> — the language chosen [101].</li>
+				<li><b>F1</b> — the start of TextCueS, in spli:cs [1101].</li>
 				<li><b>F2</b> — the text [103].</li>
 				<li><b>F3</b> — the pronunciations chosen or written [303], [304].</li>
 				<li><b>F4</b> — the display mode and the models [603], [703].</li>
 				<li><b>F5</b> — the request to start again [901].</li>
+				<li><b>F14</b> — finishing TextCueS, or leaving it [1104], [1105].</li>
 			</ul>
 			<p>From TextCueS to the user:</p>
 			<ul>
@@ -900,7 +950,13 @@
 				[401], [501].</li>
 				<li><b>F12. TextCueS &harr; A2</b> — the keys and the models, and their pictures
 				or their video [702], [801] to [803].</li>
-				<li><b>F13. A3 &rarr; TextCueS</b> — the notation of the sounds [322].</li>
+				<li><b>F13. A3 &rarr; TextCueS</b> — the representation of the phonemes [322].</li>
+				<li><b>F15. A3 &rarr; TextCueS</b> — the learning language [101], and the
+				language of the application [1103].</li>
+				<li><b>F16. TextCueS &rarr; A3</b> — what the user did, when they finish
+				[1104]; what a logged-in user entered, when they leave [1105].</li>
+				<li><b>F17. A3 &rarr; TextCueS</b> — the information of the activity, and the
+				score [1102], [1104].</li>
 			</ul>
 
 		<h4>Conceptual model of data</h4>
@@ -918,7 +974,7 @@
 			</thead>
 			<tbody>
 			<tr><td>LANGUAGE</td><td># language</td><td>A language that A2 gives with Cued Speech rules, identified by its ISO 639-3 code [102]</td></tr>
-			<tr><td>CODING</td><td># coding, text, notation, display mode, position model, angle model, timing model</td><td>One coding, from the text to its representation. The notation is X-SAMPA or IPA [322]; the display mode is beginner, intermediate or advanced [703]</td></tr>
+			<tr><td>CODING</td><td># coding, text, representation of the phonemes, display mode, position model, angle model, timing model</td><td>One coding, from the text to its representation. The representation of the phonemes is X-SAMPA or IPA [322]; the display mode is beginner, intermediate or advanced [703]</td></tr>
 			<tr><td>WORD</td><td># coding, # rank, written form, pronunciation</td><td>A word of the text, as the normalization writes it [201]. Its pronunciation is the one the user chose or wrote [303] to [305]</td></tr>
 			<tr><td>PROPOSED PRONUNCIATION</td><td># coding, # word, # rank, phonemes</td><td>A pronunciation that the phonetization proposes for a word [202], [301]</td></tr>
 			<tr><td>KEY</td><td># coding, # word, # rank, phonemes, code</td><td>A key of a word, in its order: the consonant and the vowel it codes, and its handshape and position [501]</td></tr>
@@ -955,10 +1011,23 @@
 				computed from what A2 has installed and from the language (T09).
 			</p>
 
+			<h5>What the model of data of spli:cs holds of TextCueS</h5>
+			<p>
+				TextCueS is an ACTIVITY of spli:cs, of the MODULE Discovery; it works in the
+				LANGUAGE which have Cued Speech rules, suits one or more LEVEL, and has an
+				ACTIVITY REQUIREMENT for each skill it requires (R1, R4, R6, R8 to R10 of
+				spli:cs). Its LANGUAGE is the LANGUAGE of spli:cs, which A2 gives. Each time a
+				logged-in user who allowed anonymous data collection starts it, spli:cs creates an
+				ACTIVITY CARRIED OUT in the learning language, at the step of a pathway when there
+				is one; its score and its difficulty level are set when the user finishes it
+				(R21, R25, R26 of spli:cs). What a logged-in user entered in TextCueS is kept by
+				spli:cs, and is not modeled.
+			</p>
+
 		<h4>Conceptual model of treatments</h4>
 
 			<p>
-				Eleven treatments. Each one says on which event it runs, what it does, and under
+				Thirteen treatments. Each one says on which event it runs, what it does, and under
 				which condition each of its results is emitted.
 			</p>
 
@@ -968,11 +1037,13 @@
 			<tr><th scope="col">No.</th><th scope="col">Event</th><th scope="col">Kind</th><th scope="col">Comes from</th></tr>
 			</thead>
 			<tbody>
-			<tr><td>E1</td><td>The user chooses a language and starts coding</td><td>external</td><td>F1</td></tr>
+			<tr><td>E1</td><td>The user starts TextCueS, in spli:cs (E10 of spli:cs)</td><td>external</td><td>F1, F15</td></tr>
 			<tr><td>E2</td><td>The user sends the text</td><td>external</td><td>F2</td></tr>
 			<tr><td>E3</td><td>The user sends the pronunciations</td><td>external</td><td>F3</td></tr>
 			<tr><td>E4</td><td>The user applies a display mode and models</td><td>external</td><td>F4</td></tr>
 			<tr><td>E5</td><td>The user starts again</td><td>external</td><td>F5</td></tr>
+			<tr><td>E6</td><td>The user finishes TextCueS (E11 of spli:cs)</td><td>external</td><td>F14</td></tr>
+			<tr><td>E7</td><td>The user leaves TextCueS (E22 of spli:cs)</td><td>external</td><td>F14</td></tr>
 			</tbody>
 			</table>
 
@@ -980,13 +1051,14 @@
 			<ul class="mct">
 				<li><strong>Event</strong>: E1.</li>
 				<li><strong>Purpose</strong>: set the language of the linguistic treatments.</li>
-				<li><strong>Inputs</strong>: a language (F1).</li>
+				<li><strong>Inputs</strong>: the learning language that spli:cs gives (F15).</li>
 				<li><strong>Outputs</strong>: CODING, with its language.</li>
 				<li><strong>Preconditions</strong>: none.</li>
 				<li><strong>Postconditions</strong>: the language is known to T04 to T06.</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>the language is one of those which have Cued Speech rules [101],
+					<li>the language is the learning language that spli:cs gives, one of those which have
+					Cued Speech rules [101],
 					[102];</li>
 					<li>with no language, T04 to T06 do not run;</li>
 					<li>changing the language makes void what was derived from it: the
@@ -1056,7 +1128,7 @@
 			<ul class="mct">
 				<li><strong>Event</strong>: E2.</li>
 				<li><strong>Purpose</strong>: propose the pronunciations of each word.</li>
-				<li><strong>Inputs</strong>: the language, the words, the notation (F10, F13).</li>
+				<li><strong>Inputs</strong>: the language, the words, the representation (F10, F13).</li>
 				<li><strong>Outputs</strong>: PROPOSED PRONUNCIATION.</li>
 				<li><strong>Preconditions</strong>: the language and the words are known.</li>
 				<li><strong>Postconditions</strong>: the step Sounds shows the words and their
@@ -1065,8 +1137,8 @@
 					<ul>
 					<li>the phonetization follows the language [202];</li>
 					<li>each word has as many pronunciations as words exist (C3);</li>
-					<li>the pronunciations are written in the notation chosen in spli:cs; the
-					notation changes how they are written, never the phonemes [322] to [325],
+					<li>the pronunciations are written in the representation chosen in spli:cs; the
+					representation changes how they are written, never the phonemes [322] to [325],
 					C5.</li>
 					</ul>
 				</li>
@@ -1205,6 +1277,51 @@
 				</li>
 				<li><strong>Emission</strong>: the step Text, with an empty text.</li>
 			</ul>
+
+			<h5>T12 — Finish TextCueS</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E6.</li>
+				<li><strong>Purpose</strong>: end TextCueS, and hand what the user did to spli:cs,
+				which evaluates it (T11 of spli:cs) [1104].</li>
+				<li><strong>Inputs</strong>: what the user did in TextCueS.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: TextCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: TextCueS is completed, and its score is
+				known.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the rules of TextCueS evaluate what the user did, and give the score; what
+					they hold, how the score is computed, and whether an activity that measures
+					nothing gets a symbolic score, are open questions of spli:cs;</li>
+					<li>the score is shown as the preferences, or the setting of the use, say
+					([168] of spli:cs);</li>
+					<li>the score and the difficulty level are recorded for a logged-in user who
+					allowed anonymous data collection only (C7 of spli:cs).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: what the user did, to spli:cs (F16); the score,
+				on the page (F17).</li>
+			</ul>
+
+			<h5>T13 — Leave TextCueS</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E7.</li>
+				<li><strong>Purpose</strong>: leave TextCueS without finishing it (T22 of spli:cs)
+				[1105].</li>
+				<li><strong>Inputs</strong>: what the user entered: the text, and the pronunciations chosen or written.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: TextCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: TextCueS is no longer carried out.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>what a logged-in user entered is handed to spli:cs, which keeps it; that
+					of a user who is not logged in is not kept (T22 of spli:cs);</li>
+					<li>the activity carried out that spli:cs recorded stays without a score.</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: what the user entered, to spli:cs (F16); the home
+				page of spli:cs.</li>
+			</ul>
 	</section>
 </section>
 
@@ -1234,14 +1351,22 @@
 		<tr><th scope="col">PF</th><th scope="col">What it does</th><th scope="col">Triggered by</th><th scope="col">In charge</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nature</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>PF1 (T01)</td><td>Sets the language, and opens the step Text</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF1 (T01)</td><td>Sets the learning language that spli:cs gives, and opens the step Text</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		<tr><td>PF2 (T02)</td><td>Takes the text</td><td>the user, writing</td><td>the user</td><td>the browser</td><td>while the step Text is shown</td><td>conversational</td></tr>
 		<tr><td>PF3 (T03 to T05)</td><td>Cleans, normalizes and phonetizes the text, and shows the step Sounds</td><td>E2</td><td>the system</td><td>the server</td><td>when the text is sent</td><td>automated</td></tr>
 		<tr><td>PF4 (T06, T07, T09, T10)</td><td>Generates the keys, and shows the step Code in the mode beginner</td><td>E3</td><td>the system</td><td>the server</td><td>when the pronunciations are sent</td><td>automated</td></tr>
 		<tr><td>PF5 (T07 to T10)</td><td>Shows the code in the mode and with the models chosen; the page is not reloaded</td><td>E4</td><td>the system</td><td>the server</td><td>when the user applies</td><td>automated</td></tr>
 		<tr><td>PF6 (T11)</td><td>Starts again, at the step Text</td><td>E5</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF7 (T12)</td><td>Hands what the user did to spli:cs, which evaluates it, and shows the score</td><td>E6</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF8 (T13)</td><td>Hands what the user entered to spli:cs, which shows its home page</td><td>E7</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, these procedures are those of the page of an activity, which
+			<code>ActivityController</code> runs: PF1 is PF10 of spli:cs; PF3 to PF6, PF25; PF7, PF11; PF8, PF22 (1.15 of spli:cs). <i>Not
+			implemented</i> (3.19).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1253,7 +1378,7 @@
 
 		<h4>Client-side triggers</h4>
 		<ul>
-			<li>Choosing the language, and starting (PF1)</li>
+			<li>Starting TextCueS, in spli:cs (PF1)</li>
 			<li>Writing or editing the text (PF2)</li>
 			<li>Sending the step Text (PF3)</li>
 			<li>Choosing a pronunciation proposed, writing a personalized one, composing one
@@ -1261,6 +1386,8 @@
 			<li>Sending the step Sounds (PF4)</li>
 			<li>Choosing the display mode and the models, and applying them (PF5)</li>
 			<li>Starting again (PF6)</li>
+			<li>Finishing TextCueS (PF7)</li>
+			<li>Leaving TextCueS (PF8)</li>
 		</ul>
 	</section>
 
@@ -1273,17 +1400,26 @@
 		<ul>
 			<li><b>RO1</b> — TextCueS keeps nothing between two requests: no session, and
 			nothing in the memory of the server. Each step sends all that the next one
-			needs.</li>
+			needs. In spli:cs, the learning language comes from the preferences of the account,
+			or travels with the page as the setting of the use (C6 of spli:cs).</li>
 			<li><b>RO2</b> — The menu of the page is that of spli:cs, and so are the color
 			scheme and the contrast [1001].</li>
-			<li><b>RO3</b> — The notation of the sounds is chosen in spli:cs, for all its
+			<li><b>RO3</b> — The representation of the phonemes is chosen in spli:cs, for all its
 			activities; TextCueS reads it (F13). <i>Not implemented</i> (3.19).</li>
-			<li><b>RO4</b> — The welcome page has a fixed name; the page of the pathway has a
-			name drawn at random. Only the form of the welcome page leads to it: a robot
-			which knows only the fixed name never triggers the treatments of a language,
-			which are expensive.</li>
+			<li><b>RO4</b> — The welcome page has a fixed name, and explains what TextCueS does;
+			the page of the pathway has a name drawn at random. Only the form of the welcome
+			page leads to it: a robot which knows only the fixed name never triggers the
+			treatments of a language, which are expensive. It is a requirement of spli:cs for each of its applications ([326] of spli:cs): what
+			launches a process is protected, and no robot can launch one. At a step of a pathway
+			of spli:cs, TextCueS starts without its welcome page (RO7 of spli:cs).</li>
 			<li><b>RO5</b> — The intermediate and the advanced modes depend on what SPPAS has
 			installed, and on the language.</li>
+			<li><b>RO6</b> — TextCueS is an activity of spli:cs. spli:cs starts it, gives it the
+			learning language and the language of the application, shows its information and
+			its score, has what the user did evaluated by the rules of the activity, records
+			the activity carried out for a logged-in user who allowed anonymous data
+			collection, and keeps what a logged-in user entered when they leave it (T10, T11,
+			T22 and T25 of spli:cs). <i>Not implemented</i> (3.19).</li>
 		</ul>
 	</section>
 </section>
@@ -1313,11 +1449,14 @@
 		<tr><td>C2</td><td>A step is reached only once the previous one has produced its result.</td><td>[031], [032]</td></tr>
 		<tr><td>C3</td><td>Each word has one pronunciation, and there are as many pronunciations as words.</td><td>[305], T05, T06</td></tr>
 		<tr><td>C4</td><td>A pronunciation holds only phonemes which the Cued Speech rules of the language know.</td><td>[401], T06</td></tr>
-		<tr><td>C5</td><td>The notation changes how the sounds are written, never the keys.</td><td>[325], T05</td></tr>
+		<tr><td>C5</td><td>The representation changes how the phonemes are written, never the keys.</td><td>[325], T05</td></tr>
 		<tr><td>C6</td><td>Changing the language, the text or a pronunciation makes void what was derived from it: it is computed again, and never reused.</td><td>T01, T02, T06</td></tr>
 		<tr><td>C7</td><td>A display mode is offered only when SPPAS can produce it for the language.</td><td>T07, RO5</td></tr>
 		<tr><td>C8</td><td>Nothing is kept between two requests.</td><td>RO1</td></tr>
 		<tr><td>C9</td><td>Every key shown has a textual alternative: its phonemes and its code.</td><td>[1002], T10</td></tr>
+		<tr><td>C10</td><td>TextCueS is carried out in the learning language that spli:cs gives.</td><td>[101], RO6</td></tr>
+		<tr><td>C11</td><td>The activity carried out, its score and its difficulty level are recorded only for a logged-in user who allowed anonymous data collection.</td><td>[1106], C7 of spli:cs</td></tr>
+		<tr><td>C12</td><td>What a logged-in user entered is kept by spli:cs when they leave TextCueS; that of a user who is not logged in is not kept.</td><td>[1105], T13</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -1350,8 +1489,8 @@
 		</thead>
 		<tbody>
 		<tr><td>pathway</td><td>the identifier of the step sent: empty, <code>pathway_text</code>, <code>pathway_sound</code> or <code>pathway_code</code></td><td>The pathway (C2)</td></tr>
-		<tr><td>lang</td><td>CHAR(3)</td><td>R1</td></tr>
-		<tr><td>alphabet</td><td>ENUM('X-SAMPA', 'IPA')</td><td>The notation of CODING</td></tr>
+		<tr><td>lang</td><td>CHAR(3)</td><td>R1: the learning language that spli:cs gives (RO6)</td></tr>
+		<tr><td>alphabet</td><td>ENUM('X-SAMPA', 'IPA')</td><td>The representation of the phonemes of CODING</td></tr>
 		<tr><td>text</td><td>VARCHAR(160)</td><td>The text of CODING</td></tr>
 		<tr><td>mode</td><td>INTEGER: 0 beginner, 1 intermediate, 2 advanced</td><td>The display mode of CODING</td></tr>
 		<tr><td>model_pos, model_angle, model_timing</td><td>INTEGER</td><td>The models of CODING</td></tr>
@@ -1377,13 +1516,17 @@
 		<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>the welcome page</td><td>the step Text</td><td>chooses a language, and starts coding</td><td>PF1</td><td>[011], [012], [101], [102]</td></tr>
+		<tr><td>the page of the Discovery module, or a suggestion on the home page, in spli:cs</td><td>the welcome page</td><td>opens TextCueS</td><td>&mdash;</td><td>[1101]</td></tr>
+		<tr><td>the welcome page</td><td>the step Text</td><td>starts TextCueS</td><td>PF1</td><td>[011], [012], [101], [102]</td></tr>
+		<tr><td>the pathways page, in spli:cs</td><td>the step Text</td><td>starts TextCueS at a step of a pathway</td><td>PF1</td><td>[011], [012], [101], [102], [1101]</td></tr>
 		<tr><td>the step Text</td><td>the step Sounds</td><td>sends the text</td><td>PF3</td><td>[103] to [105], [201], [202]</td></tr>
 		<tr><td>the step Text</td><td>the step Text</td><td>sends an empty text</td><td>PF3</td><td>[105]</td></tr>
 		<tr><td>the step Sounds</td><td>the step Sounds</td><td>chooses, writes or composes a pronunciation</td><td>none</td><td>[301], [303], [304]</td></tr>
 		<tr><td>the step Sounds</td><td>the step Code</td><td>sends the pronunciations</td><td>PF4</td><td>[305], [401] to [403], [501], [502], [701], [702], [801]</td></tr>
 		<tr><td>the step Code</td><td>the step Code</td><td>applies a display mode and models</td><td>PF5</td><td>[601] to [604], [703], [801] to [803]</td></tr>
 		<tr><td>the step Code</td><td>the step Text</td><td>starts again</td><td>PF6</td><td>[901], [902]</td></tr>
+		<tr><td>a step</td><td>the same step, with the score</td><td>finishes TextCueS</td><td>PF7</td><td>[1104], [1106]</td></tr>
+		<tr><td>a step</td><td>the home page of spli:cs</td><td>leaves TextCueS</td><td>PF8</td><td>[1105]</td></tr>
 		</tbody>
 		</table>
 
@@ -1394,10 +1537,14 @@
 
 		<h4>Navigation</h4>
 		<p>
-			The pathway is entered by the welcome page only, where the language is chosen.
-			The steps follow each other in their order, and the step Code leads back to the
-			step Text. Going back to the welcome page is the only way to change the
-			language.
+			In spli:cs, TextCueS opens on its welcome page from the page of the Discovery
+			module, or from a suggestion on the home page, and its pathway is entered by the
+			form of the welcome page only (RO4); at a step of a pathway of spli:cs, from the
+			pathways page, TextCueS starts without its welcome page (RO7 of spli:cs). TextCueS
+			is carried out in the learning language that spli:cs gives. The steps follow each
+			other in their order, and the step Code leads back to the step Text. Finishing
+			TextCueS shows the score; leaving it leads back to the home page of spli:cs. The
+			learning language is changed in spli:cs ([163] of spli:cs).
 		</p>
 	</section>
 </section>
@@ -1433,6 +1580,15 @@
 			produce are written in its folder <code>tmp/</code>, <code>TMP_PATH</code>;
 			<code>cleanup_tmp()</code> removes those older than a given age.
 		</p>
+
+		<p>
+			In spli:cs, <code>MainResponseRecipe</code> rebuilds the record of spli:cs at each
+			request: the learning language comes from the preferences of the account, or from
+			the setting of the use that travels with the page (C6 of spli:cs). The activity
+			carried out stands in <code>user_&lt;pseudo&gt;.json</code>, written by
+			<code>ModelHistory</code>; what a logged-in user entered, in the hidden folder of
+			spli:cs, written by <code>ModelActivities.leave()</code>.
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1445,7 +1601,7 @@
 		<ul>
 			<li><strong>Model</strong>: <code>splicsTextCueSModel</code>, a façade to the
 			annotation CuedSpeech of SPPAS. It runs T04 to T06 and T09, and delegates each of
-			them to a sub-model: the text, the sounds, the pictures, the hand on the face, the
+			them to a sub-model: the text, the phonemes, the pictures, the hand on the face, the
 			video.</li>
 			<li><strong>Controller</strong>: <code>splicsTextCueSController</code>. It
 			receives each request with no state, builds the record from the data received,
@@ -1469,6 +1625,37 @@
 			the responses to the page. It holds no business logic, and takes no decision on
 			the treatments to run.
 		</p>
+
+		<h4>In spli:cs</h4>
+		<p>
+			The page of TextCueS is a page of an activity of spli:cs (1.15 of spli:cs). Its
+			response extends <code>MainResponseRecipe</code>; its controller extends
+			<code>ActivityController</code>, whose operations <code>handle()</code> alone
+			calls; its view extends <code>ActivityView</code>, and builds only
+			<code>body &gt; main</code>: the head, the header, the nav and the footer are those
+			of <code>MainView</code>. Its rules, which evaluate what the user did, stand in
+			<code>src/activities/</code>, behind <code>ActivityRules</code>. <i>Not
+			implemented</i> (3.19).
+		</p>
+
+		<table>
+		<thead><tr><th scope="col">Class of TextCueS</th><th scope="col">Extends now</th><th scope="col">Extends in spli:cs</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsTextCueSResponseRecipe</code></td><td><code>swappBaseResponse</code> of SPPAS</td><td><code>MainResponseRecipe</code>: bake()</td></tr>
+		<tr><td><code>splicsTextCueSController</code></td><td>nothing</td><td><code>ActivityController</code>: handle(request_data), #start_activity(), #carry_out_activity(), #complete_activity(), #consult_correction(), #leave_activity()</td></tr>
+		<tr><td><code>splicsTextCueSView</code></td><td><code>swappBaseView</code> of SPPAS</td><td><code>ActivityView</code>: populate_tree_content(record)</td></tr>
+		<tr><td>the rules of TextCueS</td><td>&mdash;</td><td><code>ActivityRules</code>: evaluate(what the user did)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappBaseResponse of SPPAS]^-[MainResponseRecipe of spli:cs||+bake()]
+[MainResponseRecipe of spli:cs]^-[splicsTextCueSResponseRecipe]
+[MainController of spli:cs||+handle()]^-[ActivityController of spli:cs||#start_activity();#carry_out_activity();#complete_activity();#consult_correction();#leave_activity()]
+[ActivityController of spli:cs]^-[splicsTextCueSController]
+[MainView of spli:cs]^-[ActivityView of spli:cs||+populate_tree_content()]
+[ActivityView of spli:cs]^-[splicsTextCueSView]
+[&lt;&lt;interface&gt;&gt;;ActivityRules of spli:cs||+evaluate()]^-.-[rules of TextCueS]</code></pre>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1603,12 +1790,20 @@
 		<caption>The step a record is at</caption>
 		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
 		<tbody>
-		<tr><td>welcome</td><td>No language is known: the welcome page is shown</td></tr>
+		<tr><td>welcome</td><td>No language is known: the welcome page is shown (RO4)</td></tr>
 		<tr><td>Text</td><td>A language is known, and no text is (T01, T11); or the text sent gave an information or an error</td></tr>
 		<tr><td>Sounds</td><td>The words and their pronunciations proposed are known (T05); or the pronunciations sent gave an error</td></tr>
 		<tr><td>Code</td><td>The keys are known (T06); it stays at Code while the display mode and the models change (T07 to T10)</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, TextCueS opens at the state welcome from the page of the Discovery
+			module, or from a suggestion on the home page, and the form of the welcome page
+			alone leads to the state Text (RO4); at a step of a pathway of spli:cs, it opens at
+			the state Text (RO7 of spli:cs). It is then finished, or left, as every activity of
+			spli:cs (T11, T22 of spli:cs).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1633,6 +1828,15 @@
 			<li>The user starts again: the step Text is shown, with the same language and the
 			same models (T11).</li>
 		</ol>
+
+		<p>
+			In spli:cs, the first step changes: from the page of the Discovery module, or from a
+			suggestion on the home page of spli:cs, the user reaches the welcome page of
+			TextCueS, whose form starts TextCueS in the learning language that spli:cs gives
+			(RO4); at a step of a pathway of spli:cs, TextCueS starts without its welcome page
+			(RO7 of spli:cs). At any step, the user can finish TextCueS, and spli:cs shows the
+			score; or leave it, and go back to the home page of spli:cs (T12, T13).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1649,6 +1853,7 @@
 		<tr><td>3</td><td>A treatment that SPPAS does not implement yet (T09)</td><td>Nothing is produced, and YOYO says, in a dialog, that it is not implemented yet</td></tr>
 		<tr><td>4</td><td>SPPAS cannot produce the hand on the face or the video: what it needs is not installed, or the language is not covered (T07)</td><td>The mode is not offered, and the reason is said (C7)</td></tr>
 		<tr><td>5</td><td>An event that the recipe does not know</td><td>The answer has the status 400</td></tr>
+		<tr><td>6</td><td>In spli:cs, an action in TextCueS which was not started (T10 of spli:cs)</td><td>Nothing runs, and what is missing is said (1.15 of spli:cs)</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -1660,11 +1865,38 @@
 	<section class="subssection">
 	<h3>What the code does not serve yet</h3>
 		<ul>
-			<li><b>The notation of the sounds</b> [322] to [324], RO3. The pronunciations are
+			<li><b>The representation of the phonemes</b> [322] to [324], RO3. The pronunciations are
 			written in X-SAMPA only. The record carries the field <code>alphabet</code>, set
 			to X-SAMPA by <code>splicsTextCueSSettings</code>, and no treatment uses it. The
 			choice belongs to spli:cs, for all its activities: TextCueS is to read it, and to
-			write and read the sounds in it.</li>
+			write and read the phonemes in it.</li>
+			<li><b>Starting in spli:cs</b> [101], [1101], RO6. The user chooses the language on
+			the welcome page of TextCueS. In spli:cs, the welcome page is reached from the page
+			of the Discovery module, or from a suggestion on the home page, and its form leads
+			to the step Text, whose name is drawn at random (RO4); at a step of a pathway of
+			spli:cs, TextCueS starts without its welcome page (RO7 of spli:cs). TextCueS is
+			carried out in the learning language that spli:cs gives.</li>
+			<li><b>The information of the activity</b> [1102]. The skills that TextCueS
+			requires, with their minimum level, its instruction, and the difficulty levels it
+			suits are not set: they are part of the fixed knowledge of spli:cs (R6, R8 to R10
+			of spli:cs).</li>
+			<li><b>The texts</b> [1103]. The texts of TextCueS are written in English in
+			<code>textcues_msg.py</code>, and go through <code>msg()</code> of SPPAS, in the
+			domain <code>splics</code>, which translates them in the spin-off of SPPAS only. In
+			spli:cs, the server translates them into the language of the application, with
+			<code>Translator</code>.</li>
+			<li><b>Finishing, and the score</b> [1104], [1106], T12. No action finishes
+			TextCueS, and nothing is handed to the rules of the activity. What the rules hold, how
+			the score is computed, and whether an activity that measures nothing gets a
+			symbolic score, are open questions of spli:cs.</li>
+			<li><b>Leaving</b> [1105], T13. No action leaves TextCueS as spli:cs asks:
+			what the user entered is not handed to spli:cs.</li>
+			<li><b>The classes</b> (3.12). The recipe extends <code>swappBaseResponse</code>,
+			the view <code>swappBaseView</code>, the controller nothing, and the view builds
+			its own head, header, nav and footer. In spli:cs, they extend
+			<code>MainResponseRecipe</code>, <code>ActivityView</code> and
+			<code>ActivityController</code>, which records the activity carried out (T10,
+			T11 of spli:cs), and the view builds <code>body &gt; main</code> only.</li>
 		</ul>
 	</section>
 </section>

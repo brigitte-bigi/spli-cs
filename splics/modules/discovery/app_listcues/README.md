@@ -65,5 +65,3 @@ Pages: `listcues.html` and `listcues_<hex>.html`, in two states.
 Missing assets (to be added):
 - The logo `listcues.png`, linked by the head and by the menu link of the
   application, is not in `statics/logos/`.
-- The piano keys are plain text codes for now (e.g. "1", "s"); images may
-  replace them later without changing `splicsKeyPianoNode`'s HTML contract.

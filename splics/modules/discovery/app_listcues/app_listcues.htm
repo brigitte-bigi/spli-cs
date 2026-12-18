@@ -398,8 +398,8 @@
 		<p>
 			A Cued Speech key is ambiguous by design: several consonants share a shape, and
 			several vowels share a position. A sequence of keys can therefore code many
-			sequences of sounds. ListCueS makes this
-			ambiguity visible: from a sequence of keys, it lists the sequences of sounds they
+			sequences of phonemes. ListCueS makes this
+			ambiguity visible: from a sequence of keys, it lists the sequences of phonemes they
 			can code and which could be pronounced in the language, with the words pronounced
 			so.
 		</p>
@@ -409,6 +409,15 @@
 			TwinCueS. It rests on SPPAS for the Cued Speech rules of each language, and for its
 			pronunciation dictionary. Its keys are drawn with the pictures of YOYO, as those of
 			TextCueS.
+		</p>
+
+		<p>
+			ListCueS was designed as an application of its own, outside spli:cs: it opens on
+			its own welcome page, where the user chooses the language. In spli:cs, it is a
+			mission of the Discovery module, as every activity: spli:cs starts it, gives it the
+			learning language, shows its information and its score, and ends it. This chapter
+			models ListCueS in spli:cs; what its code does not serve yet is marked <i>Not
+			implemented</i>, and gathered in 3.19.
 		</p>
 	</section>
 
@@ -423,16 +432,16 @@
 		<h4>Problem statement and objectives</h4>
 
 			<p>
-				Coding goes from sounds to keys. Decoding goes from keys to sounds, and the keys
-				alone do not decide: the user who learns Cued Speech has to know which sounds a
-				key can code, and which sequences of sounds a sequence of keys leaves open.
+				Coding goes from phonemes to keys. Decoding goes from keys to phonemes, and the keys
+				alone do not decide: the user who learns Cued Speech has to know which phonemes a
+				key can code, and which sequences of phonemes a sequence of keys leaves open.
 			</p>
 
 			<p>The objectives follow:</p>
 			<ul>
 				<li>to enter a sequence of keys, by typing it or by clicking on the keys of the
 				language;</li>
-				<li>to show every sequence of sounds the keys can code, and which could be
+				<li>to show every sequence of phonemes the keys can code, and which could be
 				pronounced;</li>
 				<li>to show the words of the language which are pronounced so.</li>
 			</ul>
@@ -444,26 +453,35 @@
 			<h5>Entering the keys</h5>
 			<p>
 				The user writes the keys, or clicks on them: each key of the piano shows the
-				sounds it codes, with its picture and its code.
+				phonemes it codes, with its picture and its code.
 			</p>
 
-			<h5>The sequences of sounds</h5>
+			<h5>The sequences of phonemes</h5>
 			<p>
 				The sequences listed are those which could be pronounced in the language, and
-				not every combination of the sounds of the keys.
+				not every combination of the phonemes of the keys.
 			</p>
 
 			<h5>The words</h5>
 			<p>
-				Each sequence of sounds comes with the words pronounced so, or none.
+				Each sequence of phonemes comes with the words pronounced so, or none.
 			</p>
 
-			<h5>Representing the sounds</h5>
+			<h5>Representing the phonemes</h5>
 			<p>
-				The sounds are written in a notation: X-SAMPA or IPA (D4, D5 of spli:cs). The
-				choice of the notation is made once, for the whole of spli:cs, and ListCueS writes
-				the sounds in the notation chosen. The notation changes how the sounds are
+				The phonemes are written in a representation: X-SAMPA or IPA (D4, D5 of spli:cs). The
+				choice of the representation is made once, for the whole of spli:cs, and ListCueS writes
+				the phonemes in the representation chosen. The representation changes how the phonemes are
 				written, never the result.
+			</p>
+
+			<h5>In spli:cs</h5>
+			<p>
+				The user finds ListCueS among the missions of the Discovery module, or at a step of
+				a pathway, and carries it out in the language they learn, as any activity of
+				spli:cs. They can finish it, and see their score, or leave it. When they are
+				logged in and allowed anonymous data collection, spli:cs keeps what they did in
+				their history.
 			</p>
 		</section>
 	</section>
@@ -502,7 +520,7 @@
 			<dt>Sequence of keys</dt>
 			<dd>From 1 to 7 keys, separated by a dot (D8 of spli:cs).</dd>
 
-			<dt>Sequence of sounds</dt>
+			<dt>Sequence of phonemes</dt>
 			<dd>A sequence of phonemes that a sequence of keys can code, and which could be
 			pronounced in the language.</dd>
 
@@ -510,7 +528,11 @@
 			<dd>A word of the pronunciation dictionary of the language, with its
 			pronunciations.</dd>
 
-			<dt>Notation</dt>
+			<dt>Learning language</dt>
+			<dd>The language that the user learns, which spli:cs gives (D26 of spli:cs): ListCueS
+			is carried out in it.</dd>
+
+			<dt>Representation of the phonemes</dt>
 			<dd>How the phonemes are written: X-SAMPA or IPA (D4, D5 of spli:cs).</dd>
 			</dl>
 
@@ -523,8 +545,10 @@
 
 			<h5>[010] Starting</h5>
 			<ul class="req">
-				<li>[011] The user chooses the language among the languages which have Cued
-				Speech rules.</li>
+				<li>[011] The language is the learning language that spli:cs gives: that of the
+				preferences of a logged-in user, or that of the use otherwise ([161], [163] of
+				spli:cs). It is one of the languages which have Cued Speech rules. <i>Not
+				implemented.</i></li>
 				<li>[012] The keys offered are those of the language.</li>
 			</ul>
 
@@ -546,26 +570,26 @@
 				<li>[202] The system says why a sequence of keys is refused.</li>
 			</ul>
 
-			<h5>[300] The sequences of sounds</h5>
+			<h5>[300] The sequences of phonemes</h5>
 			<ul class="req">
-				<li>[301] The system gives the sequences of sounds that the keys can code.</li>
+				<li>[301] The system gives the sequences of phonemes that the keys can code.</li>
 				<li>[302] It gives only those which could be pronounced in the language: every
 				four phonemes in a row are found in a word of the dictionary.</li>
-				<li>[303] The system says when no sequence of sounds can be pronounced.</li>
+				<li>[303] The system says when no sequence of phonemes can be pronounced.</li>
 			</ul>
 
 			<h5>[400] The words</h5>
 			<ul class="req">
-				<li>[401] For each sequence of sounds, the system gives the words of the
+				<li>[401] For each sequence of phonemes, the system gives the words of the
 				dictionary of the language which are pronounced so.</li>
-				<li>[402] A sequence of sounds with no word is given too.</li>
+				<li>[402] A sequence of phonemes with no word is given too.</li>
 			</ul>
 
-			<h5>[500] The notation of the sounds</h5>
+			<h5>[500] The representation of the phonemes</h5>
 			<ul class="req">
-				<li>[501] The phonemes are written in the notation chosen in spli:cs, for all its
+				<li>[501] The phonemes are written in the representation chosen in spli:cs, for all its
 				activities. <i>Not implemented.</i></li>
-				<li>[502] The notation changes how the phonemes are written, never the
+				<li>[502] The representation changes how the phonemes are written, never the
 				result.</li>
 			</ul>
 
@@ -576,6 +600,29 @@
 				code.</li>
 				<li>[603] The table of the result has a header for each column and for each
 				row.</li>
+			</ul>
+
+			<h5>[700] An activity of spli:cs</h5>
+			<ul class="req">
+				<li>[701] ListCueS is a mission of the Discovery module of spli:cs: it is started
+				from the page of the module, from a suggestion made to a logged-in user, or at a
+				step of a pathway, with the choice that the step names ([401], [402], [322.5] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[702] It comes with its information: the skills it requires, each with its
+				minimum level, its instruction, and the difficulty levels it suits ([321], [403]
+				of spli:cs). <i>Not implemented.</i></li>
+				<li>[703] Its texts are shown in the language of the application ([165] of
+				spli:cs). <i>Not implemented.</i></li>
+				<li>[704] The user can finish it: spli:cs evaluates what they did, and shows the
+				score as the preferences, or the setting of the use, say ([168] of spli:cs).
+				<i>Not implemented.</i></li>
+				<li>[705] The user can leave it, and goes back to the home page of spli:cs; what
+				a logged-in user entered is kept ([232.2] of spli:cs). <i>Not
+				implemented.</i></li>
+				<li>[706] For a logged-in user who allowed anonymous data collection, spli:cs
+				records the activity carried out in the history: its language, its step of a
+				pathway, its score and its difficulty level ([311] of spli:cs). <i>Not
+				implemented.</i></li>
 			</ul>
 	</section>
 
@@ -595,23 +642,27 @@
 				<li><b>A2. The API of SPPAS</b> — A5 of spli:cs. It gives the languages which
 				have Cued Speech rules, the rules of each language, and its pronunciation
 				dictionary.</li>
-				<li><b>A3. spli:cs</b> — it gives the notation of the sounds chosen for all its
-				activities.</li>
+				<li><b>A3. spli:cs</b> — it starts ListCueS, and ends it. It gives it the learning
+				language, the language of the application, and the representation of the phonemes chosen
+				for all its activities; it shows its information and its score. It receives what
+				the user did, which the rules of the activity evaluate, and what a logged-in user
+				entered, which it keeps.</li>
 			</ul>
 
 			<h5>Flows</h5>
 			<p>From the user to ListCueS:</p>
 			<ul>
-				<li><b>F1</b> — the language chosen [011].</li>
+				<li><b>F1</b> — the start of ListCueS, in spli:cs [701].</li>
 				<li><b>F2</b> — the sequence of keys [101] to [104].</li>
+				<li><b>F9</b> — finishing ListCueS, or leaving it [704], [705].</li>
 			</ul>
 			<p>From ListCueS to the user:</p>
 			<ul>
 				<li><b>F3</b> — the keys of the piano [012], [105].</li>
-				<li><b>F4</b> — the sequences of sounds, and their words [301], [302],
+				<li><b>F4</b> — the sequences of phonemes, and their words [301], [302],
 				[401], [402].</li>
 				<li><b>F5</b> — the messages: no sequence of keys, a sequence refused, no
-				sequence of sounds [202], [303].</li>
+				sequence of phonemes [202], [303].</li>
 			</ul>
 			<p>Between ListCueS and the other actors:</p>
 			<ul>
@@ -619,7 +670,13 @@
 				[011].</li>
 				<li><b>F7. A2 &rarr; ListCueS</b> — the rules of the language, and its
 				pronunciation dictionary.</li>
-				<li><b>F8. A3 &rarr; ListCueS</b> — the notation of the sounds [501].</li>
+				<li><b>F8. A3 &rarr; ListCueS</b> — the representation of the phonemes [501].</li>
+				<li><b>F10. A3 &rarr; ListCueS</b> — the learning language [011], and the
+				language of the application [703].</li>
+				<li><b>F11. ListCueS &rarr; A3</b> — what the user did, when they finish
+				[704]; what a logged-in user entered, when they leave [705].</li>
+				<li><b>F12. A3 &rarr; ListCueS</b> — the information of the activity, and the
+				score [702], [704].</li>
 			</ul>
 
 		<h4>Conceptual model of data</h4>
@@ -641,7 +698,7 @@
 			<tr><td>WORD</td><td># language, # word, # pronunciation</td><td>A word of the pronunciation dictionary, with one of its pronunciations</td></tr>
 			<tr><td>SEQUENCE OF KEYS</td><td># sequence of keys</td><td>The sequence the user entered [101]</td></tr>
 			<tr><td>KEY</td><td># sequence of keys, # rank</td><td>A key of the sequence, in its order [102]</td></tr>
-			<tr><td>SEQUENCE OF SOUNDS</td><td># sequence of keys, # rank, phonemes</td><td>A sequence of phonemes the keys can code, and which could be pronounced [301], [302]</td></tr>
+			<tr><td>SEQUENCE OF PHONEMES</td><td># sequence of keys, # rank, phonemes</td><td>A sequence of phonemes the keys can code, and which could be pronounced [301], [302]</td></tr>
 			</tbody>
 			</table>
 
@@ -658,22 +715,35 @@
 			<tr><td>R5</td><td>belongs to</td><td>KEY (1,1)</td><td>SEQUENCE OF KEYS (1,7)</td></tr>
 			<tr><td>R6</td><td>has the shape</td><td>KEY (1,1)</td><td>SHAPE (0,n)</td></tr>
 			<tr><td>R7</td><td>has the position</td><td>KEY (1,1)</td><td>POSITION (0,n)</td></tr>
-			<tr><td>R8</td><td>is coded by</td><td>SEQUENCE OF SOUNDS (1,1)</td><td>SEQUENCE OF KEYS (0,n)</td></tr>
-			<tr><td>R9</td><td>is pronounced as</td><td>WORD (0,n)</td><td>SEQUENCE OF SOUNDS (0,n)</td></tr>
+			<tr><td>R8</td><td>is coded by</td><td>SEQUENCE OF PHONEMES (1,1)</td><td>SEQUENCE OF KEYS (0,n)</td></tr>
+			<tr><td>R9</td><td>is pronounced as</td><td>WORD (0,n)</td><td>SEQUENCE OF PHONEMES (0,n)</td></tr>
 			</tbody>
 			</table>
 
 			<h5>Computed, and never held</h5>
 			<p>
 				The phonemes the dictionary attests, its windows of four phonemes, and the words
-				of each pronunciation are computed from WORD (T01). The sequences of sounds are
+				of each pronunciation are computed from WORD (T01). The sequences of phonemes are
 				computed from the keys, the shapes, the positions and the windows (T04).
+			</p>
+
+			<h5>What the model of data of spli:cs holds of ListCueS</h5>
+			<p>
+				ListCueS is an ACTIVITY of spli:cs, of the MODULE Discovery; it works in the
+				LANGUAGE which have Cued Speech rules, suits one or more LEVEL, and has an
+				ACTIVITY REQUIREMENT for each skill it requires (R1, R4, R6, R8 to R10 of
+				spli:cs). Its LANGUAGE is the LANGUAGE of spli:cs, which A2 gives. Each time a
+				logged-in user who allowed anonymous data collection starts it, spli:cs creates an
+				ACTIVITY CARRIED OUT in the learning language, at the step of a pathway when there
+				is one; its score and its difficulty level are set when the user finishes it
+				(R21, R25, R26 of spli:cs). What a logged-in user entered in ListCueS is kept by
+				spli:cs, and is not modeled.
 			</p>
 
 		<h4>Conceptual model of treatments</h4>
 
 			<p>
-				Seven treatments. Each one says on which event it runs, what it does, and under
+				Eight treatments. Each one says on which event it runs, what it does, and under
 				which condition each of its results is emitted.
 			</p>
 
@@ -683,9 +753,10 @@
 			<tr><th scope="col">No.</th><th scope="col">Event</th><th scope="col">Kind</th><th scope="col">Comes from</th></tr>
 			</thead>
 			<tbody>
-			<tr><td>E1</td><td>The user chooses a language and starts</td><td>external</td><td>F1</td></tr>
+			<tr><td>E1</td><td>The user starts ListCueS, in spli:cs (E10 of spli:cs)</td><td>external</td><td>F1, F10</td></tr>
 			<tr><td>E2</td><td>The user validates a sequence of keys</td><td>external</td><td>F2</td></tr>
-			<tr><td>E3</td><td>The user comes back to the welcome page</td><td>external</td><td>&mdash;</td></tr>
+			<tr><td>E3</td><td>The user leaves ListCueS (E22 of spli:cs)</td><td>external</td><td>F9</td></tr>
+			<tr><td>E4</td><td>The user finishes ListCueS (E11 of spli:cs)</td><td>external</td><td>F9</td></tr>
 			</tbody>
 			</table>
 
@@ -693,7 +764,7 @@
 			<ul class="mct">
 				<li><strong>Event</strong>: E1; E2.</li>
 				<li><strong>Purpose</strong>: set the language, and the keys it offers.</li>
-				<li><strong>Inputs</strong>: a language (F1); the rules and the dictionary of the
+				<li><strong>Inputs</strong>: the learning language that spli:cs gives (F10); the rules and the dictionary of the
 				language (F7).</li>
 				<li><strong>Outputs</strong>: SHAPE, POSITION, WORD, and what is computed from
 				them.</li>
@@ -702,7 +773,8 @@
 				is what T03 to T05 need.</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>the language is one of those which have Cued Speech rules [011];</li>
+					<li>the language is the learning language that spli:cs gives, one of those which have
+					Cued Speech rules [011];</li>
 					<li>a shape or a position keeps only the phonemes the dictionary attests;</li>
 					<li>what is computed from the dictionary is computed again only when the
 					language changes (RO1).</li>
@@ -751,14 +823,14 @@
 				when it is refused [202].</li>
 			</ul>
 
-			<h5>T04 — Find the sequences of sounds</h5>
+			<h5>T04 — Find the sequences of phonemes</h5>
 			<ul class="mct">
 				<li><strong>Event</strong>: E2.</li>
-				<li><strong>Purpose</strong>: give the sequences of sounds the keys can code
+				<li><strong>Purpose</strong>: give the sequences of phonemes the keys can code
 				[301], [302].</li>
 				<li><strong>Inputs</strong>: KEY, SHAPE, POSITION, the windows of four
 				phonemes.</li>
-				<li><strong>Outputs</strong>: SEQUENCE OF SOUNDS.</li>
+				<li><strong>Outputs</strong>: SEQUENCE OF PHONEMES.</li>
 				<li><strong>Preconditions</strong>: the keys are known.</li>
 				<li><strong>Postconditions</strong>: the sequences are known to T05.</li>
 				<li><strong>Rules</strong>:
@@ -776,9 +848,9 @@
 			<h5>T05 — Find the words</h5>
 			<ul class="mct">
 				<li><strong>Event</strong>: E2.</li>
-				<li><strong>Purpose</strong>: give the words of each sequence of sounds
+				<li><strong>Purpose</strong>: give the words of each sequence of phonemes
 				[401].</li>
-				<li><strong>Inputs</strong>: SEQUENCE OF SOUNDS, WORD.</li>
+				<li><strong>Inputs</strong>: SEQUENCE OF PHONEMES, WORD.</li>
 				<li><strong>Outputs</strong>: R9.</li>
 				<li><strong>Preconditions</strong>: the sequences are known.</li>
 				<li><strong>Postconditions</strong>: the result is known to T06.</li>
@@ -794,36 +866,65 @@
 			<h5>T06 — Show the result</h5>
 			<ul class="mct">
 				<li><strong>Event</strong>: E2.</li>
-				<li><strong>Purpose</strong>: present the sequences of sounds and their words.</li>
+				<li><strong>Purpose</strong>: present the sequences of phonemes and their words.</li>
 				<li><strong>Inputs</strong>: the result of T05.</li>
 				<li><strong>Outputs</strong>: none.</li>
 				<li><strong>Preconditions</strong>: none.</li>
 				<li><strong>Postconditions</strong>: the user sees the result (F4).</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>one row for each sequence of sounds: its phonemes, joined by a hyphen,
+					<li>one row for each sequence of phonemes: its phonemes, joined by a hyphen,
 					then its words, separated by commas [603];</li>
-					<li>the phonemes are written in the notation chosen in spli:cs (C5);</li>
+					<li>the phonemes are written in the representation chosen in spli:cs (C5);</li>
 					<li>the sequence of keys entered is shown again in its field.</li>
 					</ul>
 				</li>
 				<li><strong>Emission</strong>: the conversion page, with the result.</li>
 			</ul>
 
-			<h5>T07 — Come back to the welcome page</h5>
+			<h5>T07 — Leave ListCueS</h5>
 			<ul class="mct">
 				<li><strong>Event</strong>: E3.</li>
-				<li><strong>Purpose</strong>: start again from the choice of the language.</li>
-				<li><strong>Inputs</strong>: none.</li>
+				<li><strong>Purpose</strong>: leave ListCueS without finishing it (T22 of spli:cs)
+				[705].</li>
+				<li><strong>Inputs</strong>: what the user entered: the sequence of keys.</li>
 				<li><strong>Outputs</strong>: none.</li>
-				<li><strong>Preconditions</strong>: none.</li>
-				<li><strong>Postconditions</strong>: no language is set for the user.</li>
+				<li><strong>Preconditions</strong>: ListCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: ListCueS is no longer carried out.</li>
 				<li><strong>Rules</strong>:
 					<ul>
-					<li>nothing of the previous request is shown again.</li>
+					<li>what a logged-in user entered is handed to spli:cs, which keeps it; that
+					of a user who is not logged in is not kept (T22 of spli:cs);</li>
+					<li>the activity carried out that spli:cs recorded stays without a score.</li>
 					</ul>
 				</li>
-				<li><strong>Emission</strong>: the welcome page.</li>
+				<li><strong>Emission</strong>: what the user entered, to spli:cs (F11); the home
+				page of spli:cs.</li>
+			</ul>
+
+			<h5>T08 — Finish ListCueS</h5>
+			<ul class="mct">
+				<li><strong>Event</strong>: E4.</li>
+				<li><strong>Purpose</strong>: end ListCueS, and hand what the user did to spli:cs,
+				which evaluates it (T11 of spli:cs) [704].</li>
+				<li><strong>Inputs</strong>: what the user did in ListCueS.</li>
+				<li><strong>Outputs</strong>: none.</li>
+				<li><strong>Preconditions</strong>: ListCueS was started (T10 of spli:cs).</li>
+				<li><strong>Postconditions</strong>: ListCueS is completed, and its score is
+				known.</li>
+				<li><strong>Rules</strong>:
+					<ul>
+					<li>the rules of ListCueS evaluate what the user did, and give the score; what
+					they hold, how the score is computed, and whether an activity that measures
+					nothing gets a symbolic score, are open questions of spli:cs;</li>
+					<li>the score is shown as the preferences, or the setting of the use, say
+					([168] of spli:cs);</li>
+					<li>the score and the difficulty level are recorded for a logged-in user who
+					allowed anonymous data collection only (C7 of spli:cs).</li>
+					</ul>
+				</li>
+				<li><strong>Emission</strong>: what the user did, to spli:cs (F11); the score,
+				on the page (F12).</li>
 			</ul>
 	</section>
 </section>
@@ -854,12 +955,19 @@
 		<tr><th scope="col">PF</th><th scope="col">What it does</th><th scope="col">Triggered by</th><th scope="col">In charge</th><th scope="col">Where</th><th scope="col">When</th><th scope="col">Nature</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>PF1 (T01)</td><td>Sets the language, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF1 (T01)</td><td>Sets the learning language that spli:cs gives, and shows the conversion page</td><td>E1</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		<tr><td>PF2 (T02)</td><td>Takes the sequence of keys</td><td>the user, writing or clicking</td><td>the user</td><td>the browser</td><td>while the conversion page is shown</td><td>conversational</td></tr>
-		<tr><td>PF3 (T01, T03 to T06)</td><td>Checks the sequence of keys, finds its sequences of sounds and their words, and shows them; the page is loaded again</td><td>E2</td><td>the system</td><td>the server</td><td>when the user validates</td><td>automated</td></tr>
-		<tr><td>PF4 (T07)</td><td>Shows the welcome page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF3 (T01, T03 to T06)</td><td>Checks the sequence of keys, finds its sequences of phonemes and their words, and shows them; the page is loaded again</td><td>E2</td><td>the system</td><td>the server</td><td>when the user validates</td><td>automated</td></tr>
+		<tr><td>PF4 (T07)</td><td>Hands what the user entered to spli:cs, which shows its home page</td><td>E3</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
+		<tr><td>PF5 (T08)</td><td>Hands what the user did to spli:cs, which evaluates it, and shows the score</td><td>E4</td><td>the user</td><td>the server</td><td>whenever the user asks</td><td>conversational</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, these procedures are those of the page of an activity, which
+			<code>ActivityController</code> runs: PF1 is PF10 of spli:cs; PF3, PF25; PF4, PF22; PF5, PF11 (1.15 of spli:cs). <i>Not
+			implemented</i> (3.19).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -871,10 +979,11 @@
 
 		<h4>Client-side triggers</h4>
 		<ul>
-			<li>Choosing the language, and starting (PF1)</li>
+			<li>Starting ListCueS, in spli:cs (PF1)</li>
 			<li>Typing the keys, or clicking them on the piano (PF2)</li>
 			<li>Validating the sequence of keys (PF3)</li>
-			<li>Coming back to the welcome page (PF4)</li>
+			<li>Leaving ListCueS (PF4)</li>
+			<li>Finishing ListCueS (PF5)</li>
 		</ul>
 	</section>
 
@@ -888,17 +997,27 @@
 			<li><b>RO1</b> — ListCueS keeps nothing of the user between two requests: no
 			session. The form of the conversion sends the language with the keys. What is
 			computed from the dictionary of a language is held by the model, in the memory of
-			the server, until another language is set.</li>
+			the server, until another language is set. In spli:cs, the learning language comes from the
+			preferences of the account, or travels with the page as the setting of the use (C6
+			of spli:cs).</li>
 			<li><b>RO2</b> — The menu of the page is that of spli:cs, and so are the color
 			scheme and the contrast [601].</li>
-			<li><b>RO3</b> — The notation of the sounds is chosen in spli:cs, for all its
+			<li><b>RO3</b> — The representation of the phonemes is chosen in spli:cs, for all its
 			activities; ListCueS reads it (F8). <i>Not implemented</i> (3.19).</li>
-			<li><b>RO4</b> — The welcome page has a fixed name; the conversion page has a name
-			drawn at random. Only the form of the welcome page leads to it: a robot which knows
-			only the fixed name never triggers the treatments of a language, which are
-			expensive.</li>
+			<li><b>RO4</b> — The welcome page has a fixed name, and explains what ListCueS does;
+			the conversion page has a name drawn at random. Only the form of the welcome page
+			leads to it: a robot which knows only the fixed name never triggers the treatments
+			of a language, which are expensive. It is a requirement of spli:cs for each of its applications ([326] of spli:cs): what
+			launches a process is protected, and no robot can launch one. At a step of a
+			pathway, ListCueS starts without its welcome page (RO7 of spli:cs).</li>
 			<li><b>RO5</b> — The rules and the dictionary are those of SPPAS, for each
 			language.</li>
+			<li><b>RO6</b> — ListCueS is an activity of spli:cs. spli:cs starts it, gives it the
+			learning language and the language of the application, shows its information and
+			its score, has what the user did evaluated by the rules of the activity, records
+			the activity carried out for a logged-in user who allowed anonymous data
+			collection, and keeps what a logged-in user entered when they leave it (T10, T11,
+			T22 and T25 of spli:cs). <i>Not implemented</i> (3.19).</li>
 		</ul>
 	</section>
 </section>
@@ -927,10 +1046,13 @@
 		<tr><td>C1</td><td>A sequence holds from 1 to 7 keys.</td><td>[101], T02, T03</td></tr>
 		<tr><td>C2</td><td>A key is a shape and a position of the language, separated by a hyphen; the keys are separated by a dot; a space carries no meaning.</td><td>[102], [103], T03</td></tr>
 		<tr><td>C3</td><td>A key codes a consonant, a vowel, or both, never nothing.</td><td>T04</td></tr>
-		<tr><td>C4</td><td>A sequence of sounds is kept only if each of its windows of four phonemes is found in the dictionary of the language.</td><td>[302], T04</td></tr>
-		<tr><td>C5</td><td>The notation changes how the phonemes are written, never the result.</td><td>[502], T06</td></tr>
+		<tr><td>C4</td><td>A sequence of phonemes is kept only if each of its windows of four phonemes is found in the dictionary of the language.</td><td>[302], T04</td></tr>
+		<tr><td>C5</td><td>The representation changes how the phonemes are written, never the result.</td><td>[502], T06</td></tr>
 		<tr><td>C6</td><td>Every key of the piano has a textual alternative: its phonemes and its code.</td><td>[602]</td></tr>
 		<tr><td>C7</td><td>Nothing of the user is kept between two requests.</td><td>RO1</td></tr>
+		<tr><td>C8</td><td>ListCueS is carried out in the learning language that spli:cs gives.</td><td>[011], RO6</td></tr>
+		<tr><td>C9</td><td>The activity carried out, its score and its difficulty level are recorded only for a logged-in user who allowed anonymous data collection.</td><td>[706], C7 of spli:cs</td></tr>
+		<tr><td>C10</td><td>What a logged-in user entered is kept by spli:cs when they leave ListCueS; that of a user who is not logged in is not kept.</td><td>[705], T07</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -963,13 +1085,13 @@
 		<tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Comes from</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>lang</td><td>CHAR(3), or none on the welcome page</td><td>R4</td></tr>
+		<tr><td>lang</td><td>CHAR(3)</td><td>R4: the learning language that spli:cs gives (RO6); none on the welcome page (RO4)</td></tr>
 		<tr><td>cue</td><td>VARCHAR, at most the length of seven keys of the language</td><td>SEQUENCE OF KEYS, KEY, and R5 to R7</td></tr>
 		</tbody>
 		</table>
 
 		<p>
-			The sequences of sounds and their words are computed at each request, and never
+			The sequences of phonemes and their words are computed at each request, and never
 			sent back (T04, T05).
 		</p>
 	</section>
@@ -987,18 +1109,26 @@
 		<tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Action of the user</th><th scope="col">Procedure</th><th scope="col">Requirements</th></tr>
 		</thead>
 		<tbody>
-		<tr><td>the welcome page</td><td>the conversion page</td><td>chooses a language, and starts</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the page of the Discovery module, or a suggestion on the home page, in spli:cs</td><td>the welcome page</td><td>opens ListCueS</td><td>&mdash;</td><td>[701]</td></tr>
+		<tr><td>the welcome page</td><td>the conversion page</td><td>starts ListCueS</td><td>PF1</td><td>[011], [012]</td></tr>
+		<tr><td>the pathways page, in spli:cs</td><td>the conversion page</td><td>starts ListCueS at a step of a pathway</td><td>PF1</td><td>[011], [012], [701]</td></tr>
 		<tr><td>the conversion page</td><td>the conversion page</td><td>types the keys, or clicks them</td><td>none</td><td>[101] to [105]</td></tr>
 		<tr><td>the conversion page</td><td>the conversion page</td><td>validates the sequence of keys</td><td>PF3</td><td>[201], [202], [301] to [303], [401], [402]</td></tr>
-		<tr><td>the conversion page</td><td>the welcome page</td><td>comes back to the welcome page</td><td>PF4</td><td>&mdash;</td></tr>
+		<tr><td>the conversion page</td><td>the home page of spli:cs</td><td>leaves ListCueS</td><td>PF4</td><td>[705]</td></tr>
+		<tr><td>the conversion page</td><td>the conversion page, with the score</td><td>finishes ListCueS</td><td>PF5</td><td>[704], [706]</td></tr>
 		</tbody>
 		</table>
 
 		<h4>Navigation</h4>
 		<p>
-			The conversion page is entered by the welcome page only, where the language is
-			chosen. It stays on itself while the user validates sequences of keys. Coming back
-			to the welcome page is the way to change the language.
+			In spli:cs, ListCueS opens on its welcome page from the page of the Discovery
+			module, or from a suggestion on the home page, and the conversion page is entered by
+			the form of the welcome page only (RO4); at a step of a pathway, from the pathways
+			page, ListCueS starts without its welcome page (RO7 of spli:cs). ListCueS is carried
+			out in the learning language that spli:cs gives. It stays on itself while the user
+			validates sequences of keys. Finishing ListCueS shows the score; leaving it leads
+			back to the home page of spli:cs. The learning language is changed in spli:cs ([163]
+			of spli:cs).
 		</p>
 	</section>
 </section>
@@ -1032,6 +1162,15 @@
 			of its resources. The pictures of the keys of the piano are those of TextCueS, in
 			the folder <code>textcues/</code> of the images of spli:cs.
 		</p>
+
+		<p>
+			In spli:cs, <code>MainResponseRecipe</code> rebuilds the record of spli:cs at each
+			request: the learning language comes from the preferences of the account, or from
+			the setting of the use that travels with the page (C6 of spli:cs). The activity
+			carried out stands in <code>user_&lt;pseudo&gt;.json</code>, written by
+			<code>ModelHistory</code>; what a logged-in user entered, in the hidden folder of
+			spli:cs, written by <code>ModelActivities.leave()</code>.
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1064,6 +1203,37 @@
 			the responses to the page. It holds no business logic, and takes no decision on
 			the treatments to run.
 		</p>
+
+		<h4>In spli:cs</h4>
+		<p>
+			The page of ListCueS is a page of an activity of spli:cs (1.15 of spli:cs). Its
+			response extends <code>MainResponseRecipe</code>; its controller extends
+			<code>ActivityController</code>, whose operations <code>handle()</code> alone
+			calls; its view extends <code>ActivityView</code>, and builds only
+			<code>body &gt; main</code>: the head, the header, the nav and the footer are those
+			of <code>MainView</code>. Its rules, which evaluate what the user did, stand in
+			<code>src/activities/</code>, behind <code>ActivityRules</code>. <i>Not
+			implemented</i> (3.19).
+		</p>
+
+		<table>
+		<thead><tr><th scope="col">Class of ListCueS</th><th scope="col">Extends now</th><th scope="col">Extends in spli:cs</th></tr></thead>
+		<tbody>
+		<tr><td><code>splicsListCueSResponseRecipe</code></td><td><code>swappBaseResponse</code> of SPPAS</td><td><code>MainResponseRecipe</code>: bake()</td></tr>
+		<tr><td><code>splicsListCueSController</code></td><td>nothing</td><td><code>ActivityController</code>: handle(request_data), #start_activity(), #carry_out_activity(), #complete_activity(), #consult_correction(), #leave_activity()</td></tr>
+		<tr><td><code>splicsListCueSView</code></td><td><code>swappBaseView</code> of SPPAS</td><td><code>ActivityView</code>: populate_tree_content(record)</td></tr>
+		<tr><td>the rules of ListCueS</td><td>&mdash;</td><td><code>ActivityRules</code>: evaluate(what the user did)</td></tr>
+		</tbody>
+		</table>
+
+		<h4>In yUML</h4>
+<pre class="dark"><code>[swappBaseResponse of SPPAS]^-[MainResponseRecipe of spli:cs||+bake()]
+[MainResponseRecipe of spli:cs]^-[splicsListCueSResponseRecipe]
+[MainController of spli:cs||+handle()]^-[ActivityController of spli:cs||#start_activity();#carry_out_activity();#complete_activity();#consult_correction();#leave_activity()]
+[ActivityController of spli:cs]^-[splicsListCueSController]
+[MainView of spli:cs]^-[ActivityView of spli:cs||+populate_tree_content()]
+[ActivityView of spli:cs]^-[splicsListCueSView]
+[&lt;&lt;interface&gt;&gt;;ActivityRules of spli:cs||+evaluate()]^-.-[rules of ListCueS]</code></pre>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1150,7 +1320,7 @@
 		<tbody>
 		<tr><td><code>splicsListCueSWebData</code></td><td><code>app_listcues/</code></td><td>the pages</td><td>MODULE</td><td>id(), icon(), description(), name(), theme_name(), is_page(page_name), bake_response(page_name, default)</td></tr>
 		<tr><td><code>splicsListCueSResponseRecipe</code></td><td><code>app_listcues/</code></td><td>every request</td><td>model, view, controller, requested_page</td><td>page(), set_requested_page(page_name), create(), #_process_events(events), #_bake()</td></tr>
-		<tr><td><code>splicsListCueSController</code></td><td><code>app_listcues/</code></td><td>T01, T03 to T07</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_cue(record)</td></tr>
+		<tr><td><code>splicsListCueSController</code></td><td><code>app_listcues/</code></td><td>T01, T03 to T06</td><td>model, view, record</td><td>reset(), populate_view(), handle_convert(data), #_handle_cue(record)</td></tr>
 		<tr><td><code>splicsListCueSRecord</code></td><td><code>app_listcues/</code></td><td>the record (3.9)</td><td>lang, cue, extras</td><td>serialize(), parse(data), strip_string(entry), set_extra(key, value)</td></tr>
 		</tbody>
 		</table>
@@ -1178,10 +1348,18 @@
 		<caption>The page a record shows</caption>
 		<thead><tr><th scope="col">State</th><th scope="col">When</th></tr></thead>
 		<tbody>
-		<tr><td>welcome</td><td>No language is known (T07)</td></tr>
+		<tr><td>welcome</td><td>No language is known (RO4)</td></tr>
 		<tr><td>conversion</td><td>A language is known (T01); it stays at conversion while the user validates sequences of keys (T03 to T06)</td></tr>
 		</tbody>
 		</table>
+
+		<p>
+			In spli:cs, ListCueS opens at the state welcome from the page of the Discovery
+			module, or from a suggestion on the home page, and the form of the welcome page
+			alone leads to the state conversion (RO4); at a step of a pathway, it opens at the
+			state conversion (RO7 of spli:cs). It is then finished, or left, as every activity
+			of spli:cs (T11, T22 of spli:cs).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1198,12 +1376,21 @@
 			it changes (T01); the conversion page shows the piano.</li>
 			<li>The user types the keys, or clicks them, and validates. The page is sent with
 			the language and the keys.</li>
-			<li>The keys are checked (T03), the sequences of sounds are found (T04), with their
+			<li>The keys are checked (T03), the sequences of phonemes are found (T04), with their
 			words (T05), and the conversion page shows them, with the keys in their field
 			(T06).</li>
 			<li>The user enters other keys, and validates again; or comes back to the welcome
-			page to change the language (T07).</li>
+			page to change the language (RO4).</li>
 		</ol>
+
+		<p>
+			In spli:cs, the first step changes: from the page of the Discovery module, or from a
+			suggestion on the home page of spli:cs, the user reaches the welcome page of
+			ListCueS, whose form starts ListCueS in the learning language that spli:cs gives
+			(RO4); at a step of a pathway, ListCueS starts without its welcome page (RO7 of
+			spli:cs). At any step, the user can finish ListCueS, and spli:cs shows the score; or
+			leave it, and go back to the home page of spli:cs (T08, T07).
+		</p>
 	</section>
 
 	<!-- ----------------------------------------------------------- -->
@@ -1215,10 +1402,11 @@
 		<table>
 		<thead><tr><th scope="col">Level</th><th scope="col">What happens</th><th scope="col">What is done</th></tr></thead>
 		<tbody>
-		<tr><td>1</td><td>No sequence of keys is sent by the button Validate (T03); no sequence of sounds can be pronounced (T04)</td><td>Nothing is produced, and YOYO says so, in a dialog. It is not an error</td></tr>
+		<tr><td>1</td><td>No sequence of keys is sent by the button Validate (T03); no sequence of phonemes can be pronounced (T04)</td><td>Nothing is produced, and YOYO says so, in a dialog. It is not an error</td></tr>
 		<tr><td>2</td><td>The sequence of keys is refused: no key, more than seven, a key which is not a shape and a position, a code which is not one of the language (T03)</td><td>Nothing is produced, the keys stay in their field, and YOYO gives the error with the format expected, in a dialog</td></tr>
 		<tr><td>3</td><td>The language is not one of A2, or its rules or its dictionary cannot be read (T01)</td><td>The piano is not shown, and YOYO gives the error, in a dialog</td></tr>
 		<tr><td>4</td><td>A language received on the fixed page, or a request with no language</td><td>The welcome page is shown (RO4)</td></tr>
+		<tr><td>5</td><td>In spli:cs, an action in ListCueS which was not started (T10 of spli:cs)</td><td>Nothing runs, and what is missing is said (1.15 of spli:cs)</td></tr>
 		</tbody>
 		</table>
 	</section>
@@ -1230,10 +1418,37 @@
 	<section class="subssection">
 	<h3>What the code does not serve yet</h3>
 		<ul>
-			<li><b>The notation of the sounds</b> [501], RO3. The phonemes are written as the
-			rules and the dictionary of SPPAS write them, and the notation chosen in spli:cs is
+			<li><b>The representation of the phonemes</b> [501], RO3. The phonemes are written as the
+			rules and the dictionary of SPPAS write them, and the representation chosen in spli:cs is
 			not read. The choice belongs to spli:cs, for all its activities: ListCueS is to
-			read it, and to write the sounds in it, on the piano and in the result.</li>
+			read it, and to write the phonemes in it, on the piano and in the result.</li>
+			<li><b>Starting in spli:cs</b> [011], [701], RO6. The user chooses the language on
+			the welcome page of ListCueS. In spli:cs, the welcome page is reached from the page
+			of the Discovery module, or from a suggestion on the home page, and its form leads
+			to the conversion page, whose name is drawn at random (RO4); at a step of a pathway,
+			ListCueS starts without its welcome page (RO7 of spli:cs). ListCueS is carried out
+			in the learning language that spli:cs gives.</li>
+			<li><b>The information of the activity</b> [702]. The skills that ListCueS
+			requires, with their minimum level, its instruction, and the difficulty levels it
+			suits are not set: they are part of the fixed knowledge of spli:cs (R6, R8 to R10
+			of spli:cs).</li>
+			<li><b>The texts</b> [703]. The texts of ListCueS are written in English in
+			<code>listcues_msg.py</code>, and go through <code>msg()</code> of SPPAS, in the
+			domain <code>splics</code>, which translates them in the spin-off of SPPAS only. In
+			spli:cs, the server translates them into the language of the application, with
+			<code>Translator</code>.</li>
+			<li><b>Finishing, and the score</b> [704], [706], T08. No action finishes
+			ListCueS, and nothing is handed to the rules of the activity. What the rules hold, how
+			the score is computed, and whether an activity that measures nothing gets a
+			symbolic score, are open questions of spli:cs.</li>
+			<li><b>Leaving</b> [705], T07. No action leaves ListCueS as spli:cs asks:
+			what the user entered is not handed to spli:cs.</li>
+			<li><b>The classes</b> (3.12). The recipe extends <code>swappBaseResponse</code>,
+			the view <code>swappBaseView</code>, the controller nothing, and the view builds
+			its own head, header, nav and footer. In spli:cs, they extend
+			<code>MainResponseRecipe</code>, <code>ActivityView</code> and
+			<code>ActivityController</code>, which records the activity carried out (T10,
+			T11 of spli:cs), and the view builds <code>body &gt; main</code> only.</li>
 		</ul>
 	</section>
 </section>

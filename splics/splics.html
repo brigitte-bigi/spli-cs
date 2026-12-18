@@ -410,10 +410,10 @@
 			chain. It is the unit coded in Cued Speech.</dd>
 
 			<dt>D4. X-SAMPA</dt>
-			<dd>A representation of a sound with one or more characters.</dd>
+			<dd>A representation of a phoneme with one or more characters.</dd>
 
 			<dt>D5. IPA</dt>
-			<dd>International Phonetic Alphabet: a representation of a sound with an alphabet
+			<dd>International Phonetic Alphabet: a representation of a phoneme with an alphabet
 			made of characters and symbols.</dd>
 
 			<dt>D6. Handshape</dt>
@@ -793,8 +793,8 @@
 			<ul class="req">
 			<li>[161] Modified preferences are kept, and applied persistently, for logged-in users.
 			A user who is not logged in has no preferences: the language of the application, the learning
-			language, the difficulty level and the display of the scores they set apply while they use the
-			application, and are not kept.</li>
+			language, the difficulty level, the display of the scores and the representation of the phonemes they set apply
+			while they use the application, and are not kept.</li>
 			<li>[162] The user can choose the default difficulty level of the activities.</li>
 			<li>[163] The user can choose the learning language.</li>
 			<li>[164] The logged-in user can choose the pathway they want to follow, according
@@ -804,6 +804,8 @@
 			<li>[167] The logged-in user can enable or disable reminders.</li>
 			<li>[168] The user can choose how the scores obtained in the activities are
 			displayed: numerical value, progress bar, smiley.</li>
+			<li>[169] The user can choose the representation of the phonemes: X-SAMPA or IPA. It
+			holds for the whole of spli:cs.</li>
 			</ul>
 
 		</section>
@@ -1015,6 +1017,8 @@
 			<li>[325] Activities differ in how they relate to difficulty levels: some are
 			suited to every level, some offer a choice of levels, and some are meant for one
 			level only.</li>
+			<li>[326] An application of spli:cs that launches a process is protected: no robot can
+			launch it.</li>
 			</ul>
 
 			<h5>[330] Statistics</h5>
@@ -1197,7 +1201,7 @@
 
 			<ul>
 			<li><b>Accounts and sessions</b> — the anonymous accounts, the login, the session and
-			the user preferences of the account [161] to [168], [211] to [235].</li>
+			the user preferences of the account [161] to [169], [211] to [235].</li>
 			<li><b>Activities</b> — the missions, the adventures, the games and the nuggets, with
 			the skills they require [321], [324], [325], [401] to [603], [801] to [803].</li>
 			<li><b>Resources</b> — the resources that the activities use, and the
@@ -1215,17 +1219,16 @@
 			<li><b>F2. A2, A3 &rarr; Accounts and sessions</b> — the anonymous account creation,
 			the login with an identifier, and a password when the account has one, the logout,
 			the consultation of the account, the password change, the data erasure, the account
-			deletion, and the preferences to change or to consult; each action of the user [161] to
-			[168], [221], [222], [232.1], [233], [234].</li>
+			deletion, and the preferences to change or to consult; each action of the user [161] to [169], [221], [222], [232.1], [233], [234].</li>
 			<li><b>F3. A2 &rarr; Activities</b> — when A2 is not logged in, the language of the application,
-			the learning language, the difficulty level and the display of the scores of the use; the module to open; the difficulty level and the
+			the learning language, the difficulty level, the display of the scores and the representation of the phonemes of the use; the module to open; the difficulty level and the
 			language by which to filter the adventures; the mission, the adventure, the game or the
-			nugget to start, chosen from the list or suggested, then what they do in it [161], [165], [168],
+			nugget to start, chosen from the list or suggested, then what they do in it [161], [165], [168], [169],
 			[401], [402], [501], [502], [504], [601], [602], [801], [802].</li>
 			<li><b>F4. A3, A4 &rarr; Activities</b> — from A3, when they are not logged in, the language of the
-			application, the learning language, the difficulty level and the display of the scores of the use; from A3, the module to open, and the
+			application, the learning language, the difficulty level, the display of the scores and the representation of the phonemes of the use; from A3, the module to open, and the
 			mission, the adventure, the game or the nugget to start for the child;
-			from A4, what they do in it [161], [165], [168], [401], [501], [601], [801].</li>
+			from A4, what they do in it [161], [165], [168], [169], [401], [501], [601], [801].</li>
 			<li><b>F5. A2, A3 &rarr; Resources</b> — the correction or the solution of an
 			activity to consult [323].</li>
 			<li><b>F6. A2, A3 &rarr; History</b> — the filters of the history: date, module,
@@ -1245,8 +1248,8 @@
 			<li><b>F10. Activities &rarr; History</b> — the activity carried out, with its date, its score once it is completed, its difficulty level when it has one, the language in which it
 			is carried out, and the step of the pathway at which it was carried out [311], [322.1].</li>
 			<li><b>F12. Pathways &rarr; Activities</b> — the steps of the pathway, each with its activity and the
-			choice it names,
-			and the one suggested [322.3], [322.5], [402], [502], [602], [802].</li>
+			choice it names; the mission, the adventure, the game or the nugget suggested [322.3],
+			[322.5], [402], [502], [602], [802].</li>
 			<li><b>F23. Resources &rarr; Activities</b> — the resources the activity
 			uses.</li>
 			<li><b>F24. History &rarr; Pathways</b> — the activities carried out by the account, with the step of
@@ -1254,8 +1257,8 @@
 			<li><b>F25. Pathways &rarr; History</b> — the deletion of the history of a pathway
 			[322.2].</li>
 			<li><b>F28. Accounts and sessions &rarr; Activities</b> — the logged-in user, whether they allowed
-			anonymous data collection, the learning language, the default difficulty level and the
-			display of the scores [311], [162], [163], [168].</li>
+			anonymous data collection, the learning language, the default difficulty level, the
+			display of the scores and the representation of the phonemes [311], [162], [163], [168], [169].</li>
 			<li><b>F29. Pathways &rarr; Accounts and sessions</b> — the pathway followed [164].</li>
 			</ul>
 
@@ -1267,7 +1270,7 @@
 			[222]; the end of the session, and a reminder when the session expires [232.3], [232.4], [233];
 			the information of the account; the password changed, or the change refused [234.1]; the
 			warning before a deletion, and the deletion refused [234.2.1], [234.3.1]; the current
-			preferences [161] to [168], [222.4], [222.5], [234].</li>
+			preferences [161] to [169], [222.4], [222.5], [234].</li>
 			<li><b>F15. Activities &rarr; A2, A3, A4</b> — the activities of a module, or those of
 			Exploration that suit one difficulty level and work in one language; the activity, with
 			the information
@@ -1313,7 +1316,7 @@
 				<tr><td>PATHWAY STEP</td><td># pathway, # rank, choice</td><td>A step of a pathway: the activity it names, at its rank in the sequence, with the choice to make when the activity offers choices [322.5]</td></tr>
 				<tr><td>LANGUAGE</td><td># language</td><td>A language A5 supports, identified by its ISO 639-3 code</td></tr>
 				<tr><td>ACCOUNT</td><td># account, identifier, password, creation date, last connection date, consent</td><td>An anonymous account (D40). The identifier is a nickname [221.1], and the password is optional [221.2]. The consent to anonymous data collection is permanent, and belongs to the account [166]</td></tr>
-				<tr><td>PREFERENCES</td><td># preferences, language of the application, score display, reminders</td><td>The user preferences of an account (D38) [161] to [165], [167], [168]</td></tr>
+				<tr><td>PREFERENCES</td><td># preferences, language of the application, score display, representation of the phonemes, reminders</td><td>The user preferences of an account (D38) [161] to [165], [167] to [169]</td></tr>
 				<tr><td>SESSION</td><td># session, last action time</td><td>The period during which a user uses the application with their account (D44). Each action resets its last action time [222.4], [232.1]</td></tr>
 				<tr><td>ACTIVITY CARRIED OUT</td><td># activity carried out, date, score</td><td>An activity carried out by an account (D27) [311], [322.1]. The score (D25) is set when the activity is completed; how it is computed is an open question</td></tr>
 			</tbody>
@@ -1505,7 +1508,7 @@
 				<tr><td>E23</td><td>The user filters the activities of Exploration</td><td>external</td><td>F3</td></tr>
 				<tr><td>E24</td><td>The user consults the requirements of a pathway</td><td>external</td><td>F7</td></tr>
 				<tr><td>E25</td><td>The user acts in an activity</td><td>external</td><td>F3, F4</td></tr>
-				<tr><td>E27</td><td>The user who is not logged in sets the language of the application, the learning language, the difficulty level or the display of the scores of the use</td><td>external</td><td>F3, F4</td></tr>
+				<tr><td>E27</td><td>The user who is not logged in sets the language of the application, the learning language, the difficulty level, the display of the scores or the representation of the phonemes of the use</td><td>external</td><td>F3, F4</td></tr>
 				<tr><td>E29</td><td>The user consults the pathways</td><td>external</td><td>F7</td></tr>
 			</tbody>
 			</table>
@@ -1541,8 +1544,8 @@
 
 			<blockquote role="region" aria-label="Open question" class="info">
 				<p><b>Open question — the preferences of a new account</b></p>
-				<p>Which values do the preferences of a new account take: the score display and
-				the reminders? The default level is piece of cake; the learning language and
+				<p>Which values do the preferences of a new account take: the score display,
+				the representation of the phonemes and the reminders? The default level is piece of cake; the learning language and
 				the language of the application depend on the languages installed (A5).</p>
 			</blockquote>
 
@@ -1637,7 +1640,7 @@
 			<h5>T07 — Set a preference</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E7.</li>
-			<li><strong>Purpose</strong>: change one preference of the user [161] to [168].</li>
+			<li><strong>Purpose</strong>: change one preference of the user [161] to [169].</li>
 			<li><strong>Inputs</strong>: one preference, and its new value; for the learning
 			language, the languages A5 supports [163].</li>
 			<li><strong>Outputs</strong>: PREFERENCES; ACCOUNT, for the consent [166].</li>
@@ -1680,7 +1683,7 @@
 			<h5>T09 — Make a suggestion</h5>
 			<ul class="mct">
 			<li><strong>Event</strong>: E9.</li>
-			<li><strong>Purpose</strong>: propose to the user what to do next [322.3].</li>
+			<li><strong>Purpose</strong>: propose to the user what to do next [322.3], [402], [502], [602], [802].</li>
 			<li><strong>Inputs</strong>: the logged-in user, and the language they selected, by F9; the
 			pathways of that language [322]; the activities carried out by the account, by F24.</li>
 			<li><strong>Outputs</strong>: none.</li>
@@ -1691,8 +1694,8 @@
 				<ul>
 				<li>a suggestion is a pathway to resume or to continue, or a mission, an adventure, a
 				game or a nugget to start (D29);</li>
-				<li>an activity of a pathway is suggested with the choice that its step names [322.5];</li>
-				<li>the suggestion is made by analyzing the pathways;</li>
+				<li>the suggestion is made by an artificial intelligence, to be defined, from the pathways
+				and from the activities carried out by the account [322.3];</li>
 				<li>a pathway to resume is one whose activities were not carried out correctly
 				[322.3.1].</li>
 				</ul>
@@ -1705,9 +1708,10 @@
 			<li><strong>Event</strong>: E10.</li>
 			<li><strong>Purpose</strong>: present the activity chosen or suggested.</li>
 			<li><strong>Inputs</strong>: a mission, an adventure, a game or a nugget [401], [402],
-			[501], [502], [601], [602], [801], [802]; the logged-in user, their consent, the learning language and
-			the default difficulty level, by F28; for a user who is not logged in, the learning language and the
-			difficulty level of the use, by F3 or F4 [161];
+			[501], [502], [601], [602], [801], [802]; the logged-in user, their consent, the learning language,
+			the default difficulty level and the representation of the phonemes, by F28; for a user who is not logged in,
+			the learning language, the difficulty level and the representation of the phonemes of the use, by F3 or
+			F4 [161], [169];
 			the resources the activity uses, by F23 (R15); in a pathway, the choice
 			that its step names, by F12 [322.5].</li>
 			<li><strong>Outputs</strong>: ACTIVITY CARRIED OUT.</li>
@@ -1726,6 +1730,8 @@
 				a user who is not logged in [161];</li>
 				<li>an activity that offers a choice of difficulty levels starts at the default difficulty level
 				[162], [325], or at the level of the use for a user who is not logged in [161];</li>
+				<li>the phonemes are written in the representation of the phonemes of the preferences, or of the use for a
+				user who is not logged in [161], [169];</li>
 				<li>the activity started is recorded in the history: an ACTIVITY CARRIED OUT is created,
 				with its date, with the language in which the
 				activity is carried out (R25), and with the step of the pathway at which the activity is started (R21); its score is set when the activity is completed (T11);</li>
@@ -2026,10 +2032,11 @@
 			<ul class="mct">
 			<li><strong>Event</strong>: E27.</li>
 			<li><strong>Purpose</strong>: set the language of the application, the learning language, the
-			difficulty level or the display of the scores of the use, for a user who is not logged in [161],
-			[165], [168].</li>
+			difficulty level, the display of the scores or the representation of the phonemes of the use, for a user who is not
+			logged in [161], [165], [168], [169].</li>
 			<li><strong>Inputs</strong>: the language of the application, the learning language among the
-			languages A5 supports, the difficulty level, or the display of the scores, by F3 or F4.</li>
+			languages A5 supports, the difficulty level, the display of the scores, or the representation of the phonemes, by F3
+			or F4.</li>
 			<li><strong>Outputs</strong>: none.</li>
 			<li><strong>Preconditions</strong>: the user is not logged in.</li>
 			<li><strong>Postconditions</strong>: the setting applies while the user uses the application.</li>
@@ -2209,8 +2216,8 @@
 		<li>Consulting the account, changing the password (PF3, PF4)</li>
 		<li>Deleting the account, erasing the history (PF16, PF17)</li>
 		<li>Changing or consulting a preference (PF7, PF13)</li>
-		<li>Setting the language of the application, the learning language, the difficulty level or the
-		display of the scores of the use (PF27)</li>
+		<li>Setting the language of the application, the learning language, the difficulty level, the
+		display of the scores or the representation of the phonemes of the use (PF27)</li>
 		<li>Consulting the pathways, selecting a pathway, asking for a suggestion, deleting the history of a
 		pathway, consulting the requirements of a pathway (PF29, PF8, PF9, PF18, PF24)</li>
 		<li>Opening a module, filtering the activities of Exploration (PF21, PF23)</li>
@@ -2255,6 +2262,11 @@
 		data of the user with the online server. An account is created when the network is
 		open; once it is created, the login works without the network, except the first login
 		on a machine that does not hold it yet.</li>
+		<li><b>RO7</b> — The welcome page of an application has a fixed name, and explains
+		what the application does; the page that launches its process has a name drawn at
+		random. Started from the page of a module, or from a suggestion on the home page,
+		the application opens on its welcome page, whose form alone leads to that page;
+		started at a step of a pathway, it opens without its welcome page [326].</li>
 		</ul>
 
 	</section>
@@ -2295,7 +2307,7 @@
 			<tr><td>C3</td><td>The password is optional, and it is asked only when the account has one.</td><td>[221.2], [222.2], T02, T04, T16</td></tr>
 			<tr><td>C4</td><td>A session exists only with an account.</td><td>D44</td></tr>
 			<tr><td>C5</td><td>Each action of the user resets the last action time of the session, and a session expires after the period of inactivity.</td><td>[232.1], [232.3], T06, T15</td></tr>
-			<tr><td>C6</td><td>The preferences of a logged-in user are held with their account, and applied at each of their sessions. A user who is not logged in has no preferences: the language of the application, the learning language, the difficulty level and the display of the scores they set apply while they use the application, and are not kept.</td><td>[161], [168], [222.5], T02, T07, T13, T27</td></tr>
+			<tr><td>C6</td><td>The preferences of a logged-in user are held with their account, and applied at each of their sessions. A user who is not logged in has no preferences: the language of the application, the learning language, the difficulty level, the display of the scores and the representation of the phonemes they set apply while they use the application, and are not kept.</td><td>[161], [168], [169], [222.5], T02, T07, T13, T27</td></tr>
 			<tr><td>C7</td><td>An activity carried out is recorded only for a logged-in user who allowed anonymous data collection.</td><td>[311], T10, T11</td></tr>
 			<tr><td>C8</td><td>The history, the pathways and the suggestions are offered to a logged-in user only.</td><td>[212], [213], [402], [502], [602], [802], D29, T08, T09, T12, T24, T29</td></tr>
 			<tr><td>C9</td><td>An activity carried out at a step is the activity of that step.</td><td>R20, R21, R27</td></tr>
@@ -2319,6 +2331,7 @@
 			<tr><td>C28</td><td>In the installed version, the activities that need resources it does not hold are used when the network is open; an account is created when the network is open; once it is created, the login works without the network, except the first login on a machine that does not hold it yet.</td><td>On every device, RO6, PF1, PF2</td></tr>
 			<tr><td>C29</td><td>The same interface serves every profile: children, parents, professionals, and any adult who learns Cued Speech; it is clear and accessible.</td><td>One interface for every profile</td></tr>
 			<tr><td>C30</td><td>The architecture is modular, so that future extensions, such as other languages, can be integrated.</td><td>Extensions</td></tr>
+			<tr><td>C31</td><td>No robot can launch the process of an application: from the page of a module or from a suggestion, only the form of its welcome page leads to the page that launches it, whose name is drawn at random.</td><td>[326], RO7</td></tr>
 		</tbody>
 		</table>
 
@@ -2376,7 +2389,7 @@
 			<tr><td>PATHWAY REQUIREMENT</td><td><u>pathway</u>: INTEGER, <u>skill</u>: INTEGER, minimum level: INTEGER, maximum level: INTEGER</td><td>The class PATHWAY REQUIREMENT, and R11 to R14</td></tr>
 			<tr><td>LANGUAGE</td><td><u>language</u>: CHAR(3), its ISO 639-3 code</td><td>The class LANGUAGE</td></tr>
 			<tr><td>ACCOUNT</td><td><u>account</u>: INTEGER, identifier: VARCHAR(255), password: VARCHAR(255), creation date: DATE, last connection date: DATE, consent: BOOLEAN</td><td>The class ACCOUNT</td></tr>
-			<tr><td>PREFERENCES</td><td><u>preferences</u>: INTEGER, account: INTEGER, learning language: CHAR(3), language of the application: VARCHAR(50), score display: ENUM('numerical value', 'progress bar', 'smiley'), default level: INTEGER, reminders: BOOLEAN, pathway: INTEGER</td><td>The class PREFERENCES, and R16, R17, R23, R24</td></tr>
+			<tr><td>PREFERENCES</td><td><u>preferences</u>: INTEGER, account: INTEGER, learning language: CHAR(3), language of the application: VARCHAR(50), score display: ENUM('numerical value', 'progress bar', 'smiley'), representation of the phonemes: ENUM('X-SAMPA', 'IPA'), default level: INTEGER, reminders: BOOLEAN, pathway: INTEGER</td><td>The class PREFERENCES, and R16, R17, R23, R24</td></tr>
 			<tr><td>SESSION</td><td><u>session</u>: INTEGER, account: INTEGER, last action time: TIMESTAMP</td><td>The class SESSION, and R18</td></tr>
 			<tr><td>ACTIVITY CARRIED OUT</td><td><u>activity carried out</u>: INTEGER, account: INTEGER, activity: INTEGER, pathway: INTEGER, rank: INTEGER, language: CHAR(3), level: INTEGER, date: TIMESTAMP, score: INTEGER</td><td>The class ACTIVITY CARRIED OUT, and R19 to R21, R25, R26</td></tr>
 		</tbody>
@@ -2495,12 +2508,13 @@
 			<tr><td>the preferences page</td><td>the preferences page</td><td>Allow or refuse anonymous data collection</td><td>PF7, for a logged-in user</td><td>[166]</td></tr>
 			<tr><td>the preferences page</td><td>the preferences page</td><td>Turn the reminders on or off</td><td>PF7, for a logged-in user</td><td>[167]</td></tr>
 			<tr><td>the preferences page</td><td>the preferences page</td><td>Change how the scores are displayed</td><td>PF7; PF27 for a user who is not logged in</td><td>[168], [161]</td></tr>
+			<tr><td>the preferences page</td><td>the preferences page</td><td>Change the representation of the phonemes</td><td>PF7; PF27 for a user who is not logged in</td><td>[169], [161]</td></tr>
 		</tbody>
 		</table>
 
 		<p>
 		For a user who is not logged in, the preferences page sets the language of the application, the learning
-		language, the difficulty level and the display of the scores of the use: these settings are local, apply while the user uses
+		language, the difficulty level, the display of the scores and the representation of the phonemes of the use: these settings are local, apply while the user uses
 		the application, and are not kept (PF27) [161].
 		</p>
 
@@ -2550,7 +2564,7 @@
 			<tr><td>the pathways page</td><td>the pathways page</td><td>Show the requirements of a pathway</td><td>PF24</td><td>[322.4]</td></tr>
 			<tr><td>the pathways page</td><td>the pathways page</td><td>Delete the history of a pathway</td><td>PF18</td><td>[322.2]</td></tr>
 			<tr><td>the home page</td><td>the home page</td><td>Ask for a suggestion</td><td>PF9</td><td>[322.3]</td></tr>
-			<tr><td>the home page</td><td>the page of the activity</td><td>Start a suggested activity</td><td>PF10</td><td>[322.5], [402], [502], [602], [802]</td></tr>
+			<tr><td>the home page</td><td>the page of the activity</td><td>Start a suggested activity</td><td>PF10</td><td>[402], [502], [602], [802]</td></tr>
 			<tr><td>the home page</td><td>the pathways page</td><td>Select a suggested pathway</td><td>PF8</td><td>[322.3], [164]</td></tr>
 			<tr><td>the pathways page</td><td>the page of the activity</td><td>Start an activity of the pathway followed</td><td>PF10</td><td>[164], [322.5]</td></tr>
 		</tbody>
@@ -2889,7 +2903,7 @@
 		  <tr><td>PF6</td><td>At each action of the user: reset the last action time of the session</td><td>Nothing: one value is written</td></tr>
 		  <tr><td>PF7</td><td>Change the value; write it in the preferences, or in the account for the consent</td><td>One preference: changed, or left as it was</td></tr>
 		  <tr><td>PF8</td><td>Load the pathway chosen, with its activities; write it in the preferences (R24)</td><td>The pathway followed: written in the preferences, or left as it was</td></tr>
-		  <tr><td>PF9</td><td>Read the pathways and the activities carried out by the account; analyze them; propose a pathway to resume or to continue, or an activity to start, with the choice that its step names in a pathway [322.5]</td><td>Nothing: nothing is written</td></tr>
+		  <tr><td>PF9</td><td>Read the pathways and the activities carried out by the account; analyze them, with an artificial intelligence to be defined; propose a pathway to resume or to continue, or a mission, an adventure, a game or a nugget to start (D29) [322.3], [402], [502], [602], [802]</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF10</td><td>Read the learning language and the default difficulty level of the preferences, or the setting of the use that travels with the page; show the activity with its skills, its instruction or its rules, and its difficulty levels; in a pathway, with the choice that its step names [322.5]. For a logged-in user who allowed anonymous data collection: create the activity carried out, with its date, with the language in which it is carried out, and with the step of the pathway at which it is started</td><td>The activity carried out: created whole, or not created</td></tr>
 		  <tr><td>PF11</td><td>Evaluate what the user did; for a logged-in user who allowed anonymous data collection, set the score of the activity carried out, and the difficulty level at which it was carried out, when there is one (R26); show the score as the preferences say, or the setting of the use for a user who is not logged in</td><td>The score and the difficulty level: set on the activity carried out, or not set</td></tr>
 		  <tr><td>PF12</td><td>Read the activities carried out by the account, keep those the filters select, and show them</td><td>Nothing: nothing is written</td></tr>
@@ -2907,7 +2921,7 @@
 		  <tr><td>PF24</td><td>Read the requirements of the pathway: for each skill, its minimum and its maximum level; show them</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF25</td><td>Take what the user does in the activity, which travels with the page at each exchange: the server keeps nothing between two exchanges; show the activity</td><td>Nothing: what the user entered in the activity travels with the page</td></tr>
 		  <tr><td>PF26</td><td>On the local server: rank the data to send by criticality [708]; when the user sends data, and at the next session when data is pending, and when the connection allows it, send them; receive the answers of the online server, among them the accounts deleted by PF19, and delete each of them with all its data, unless it was used there after its deletion (C18); resolve a conflict by keeping the most recent data (C18); log the attempt; show the status of the synchronization (C19)</td><td>The sending of one piece of data: acknowledged by the online server, or left pending and tried again (C19)</td></tr>
-		  <tr><td>PF27</td><td>Take the language of the application, the learning language, the difficulty level or the display of the scores of the use; send it back in the page, which carries it with each request (C6)</td><td>Nothing: nothing is written</td></tr>
+		  <tr><td>PF27</td><td>Take the language of the application, the learning language, the difficulty level, the display of the scores or the representation of the phonemes of the use; send it back in the page, which carries it with each request (C6)</td><td>Nothing: nothing is written</td></tr>
 		  <tr><td>PF29</td><td>Read the pathways of the learning language, and the activities carried out by the account at the steps of each (R21); show them</td><td>Nothing: nothing is written</td></tr>
 		</tbody>
 		</table>
@@ -3203,7 +3217,7 @@
 		  <tr><td><code>Resource</code></td><td><code>src/teaching/</code></td><td>RESOURCE</td><td>T10, T14</td><td>resource, title, content</td><td>&mdash;</td></tr>
 		  <tr><td><code>Account</code></td><td><code>src/accounts/</code></td><td>ACCOUNT</td><td>T01 to T05, T07, T10, T11, T16, T19, T20</td><td>account, identifier, creation date, last connection date, consent</td><td>has_password(), matches(password), set_password(password), set_last_connection_date(date), set_consent(consent), get_preference(preference), set_preference(preference, value)</td></tr>
 		  <tr><td><code>PasswordHash</code></td><td><code>src/accounts/</code></td><td>ACCOUNT, its password</td><td>T01, T02, T04, T16</td><td>salt, digest</td><td>matches(password)</td></tr>
-		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07 to T11, T13, T15, T16, T19, T29</td><td>preferences, learning language, language of the application, score display, reminders</td><td>get(preference), set(preference, value)</td></tr>
+		  <tr><td><code>Preferences</code></td><td><code>src/accounts/</code></td><td>PREFERENCES</td><td>T01, T02, T07 to T11, T13, T15, T16, T19, T29</td><td>preferences, learning language, language of the application, score display, representation of the phonemes, reminders</td><td>get(preference), set(preference, value)</td></tr>
 		  <tr><td><code>Session</code></td><td><code>src/accounts/</code></td><td>SESSION</td><td>T02, T05, T06, T15, T16, T19</td><td>session, last action time, /expiry</td><td>reset(), is_expired(period)</td></tr>
 		  <tr><td><code>ActivityCarriedOut</code></td><td><code>src/history/</code></td><td>ACTIVITY CARRIED OUT</td><td>T09 to T12, T16 to T20, T29</td><td>activity carried out, language, date, score</td><td>complete(score, level)</td></tr>
 		  <tr><td><code>Translator</code></td><td><code>core/</code></td><td>&mdash;</td><td>Every treatment that shows a page, in the language of the application that T07 and T27 set</td><td>translators</td><td>get_languages(), translate(message, language), set_sppas_language(language)</td></tr>
@@ -3397,7 +3411,7 @@
 
 		<pre class="dark"><code>[&lt;&lt;utility&gt;&gt;;ModelAccounts||+create();+log_in();+account_of();+change_password();+log_out();+reset();+set_preference();+follow();+expire();+delete();+erase_history();+delete_inactive();+apply_online_deletion()]-.-&gt;[Account|-account;-identifier;-creation_date;-last_connection_date;-consent|+has_password();+matches();+set_password();+set_last_connection_date();+set_consent();+get_preference();+set_preference()]
 [&lt;&lt;utility&gt;&gt;;ModelAccounts]-.-&gt;[Session|-session;-last_action_time;-/expiry|+reset();+is_expired()]
-[Account]++1-preferences 1&gt;[Preferences|-preferences;-learning_language;-application_language;-score_display;-reminders|+get();+set()]
+[Account]++1-preferences 1&gt;[Preferences|-preferences;-learning_language;-application_language;-score_display;-phonemes_representation;-reminders|+get();+set()]
 [Account]++1-password 0..1&gt;[PasswordHash|-salt;-digest|+matches()]
 [Session]0..*-account 1&gt;[Account]
 [Preferences]0..*-pathway 0..1&gt;[Pathway]
@@ -3465,10 +3479,10 @@
 		<tbody>
 		  <tr><td><code>MainView</code></td><td>populate_body_nav(), #populate_head_css(), #populate_head_swapp_identity(), #populate_head_js(), #populate_body_header(), #populate_body_footer(), #language()</td><td>Every page, around <code>body &gt; main</code>: the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
 		  <tr><td><code>LoginView</code></td><td>populate_tree_content(record)</td><td>The login page, in the installed version: the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
-		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: an activity, with the choice its step names, or a pathway (D29) [322.3], [322.5]</td></tr>
+		  <tr><td><code>HomeView</code></td><td>populate_tree_content(record)</td><td>The home page: the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: a pathway, or a mission, an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802]</td></tr>
 		  <tr><td><code>ModuleView</code></td><td>populate_tree_content(record)</td><td>The page of a module: its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
 		  <tr><td><code>ActivityView</code></td><td>populate_tree_content(record)</td><td>The page of an activity: the activity, with its skills, its instruction or its rules, and its difficulty levels [403], [503], [603], [803]; in a pathway, with the choice that its step names [322.5]; then its score [168]; the correction or the solution, when it has one [323]. Extended by the <code>app_*</code> package of each activity</td></tr>
-		  <tr><td><code>PreferencesView</code></td><td>populate_tree_content(record)</td><td>The preferences page: for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language, the difficulty level and the score display, which are not kept (PF27) [161], [168]. The consent and the reminders are offered to a logged-in user only [166], [167]</td></tr>
+		  <tr><td><code>PreferencesView</code></td><td>populate_tree_content(record)</td><td>The preferences page: for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language, the difficulty level, the score display and the representation of the phonemes, which are not kept (PF27) [161], [168], [169]. The consent and the reminders are offered to a logged-in user only [166], [167]</td></tr>
 		  <tr><td><code>AccountView</code></td><td>populate_tree_content(record)</td><td>The account page: the account, logging out [233], the change of the password, the deletion of the account and the erasure of the history, each deletion announced as irreversible before it is confirmed (C14) [234]</td></tr>
 		  <tr><td><code>HistoryView</code></td><td>populate_tree_content(record)</td><td>The history page: the activities carried out, for each language, and the filters by date, module, activity and skill [312]</td></tr>
 		  <tr><td><code>PathwaysView</code></td><td>populate_tree_content(record)</td><td>The pathways page: the pathways of the learning language, the selection of the pathway to follow [164], the activities carried out in each, the requirements of each, the start of an activity of the pathway followed [164], [322.5], and the deletion of the history of a pathway, taking effect once the user confirms (C14) [322.2]</td></tr>
@@ -3526,7 +3540,7 @@
 		<tbody>
 		  <tr><td><code>ActivityNode</code></td><td>ActivityNode(parent, activity)</td><td>An activity, with its requirements: skill, level</td></tr>
 		  <tr><td><code>ScoreDisplayNode</code></td><td>ScoreDisplayNode(parent, score, score display)</td><td>A score, in the display chosen in the preferences, or in the setting of the use (C6): value, progress bar, smiley [168]</td></tr>
-		  <tr><td><code>PreferencesPanelNode</code></td><td>PreferencesPanelNode(parent, preferences, consent, languages, levels)</td><td>The editing of the user preferences: the learning language, the language of the application, the default difficulty level, the score display, the reminders, and the consent; for a user who is not logged in, the first four only, as the setting of the use (PF27) [161]</td></tr>
+		  <tr><td><code>PreferencesPanelNode</code></td><td>PreferencesPanelNode(parent, preferences, consent, languages, levels)</td><td>The editing of the user preferences: the learning language, the language of the application, the default difficulty level, the score display, the representation of the phonemes, the reminders, and the consent; for a user who is not logged in, the first five only, as the setting of the use (PF27) [161]</td></tr>
 		  <tr><td><code>ProfileNode</code></td><td>ProfileNode(parent, account)</td><td>The information of the logged-in account</td></tr>
 		  <tr><td><code>HistoryTableNode</code></td><td>HistoryTableNode(parent, activities carried out, score display)</td><td>The history of the activities carried out</td></tr>
 		</tbody>
@@ -3626,7 +3640,7 @@
 		<tbody>
 		  <tr><td><code>MainController</code></td><td>session, /preferences</td><td>handle(request_data), #say_what_is_missing(), #populate_view()</td></tr>
 		  <tr><td><code>Record</code></td><td>task, session, to_be_shown</td><td>serialize(), parse(data), show(key, value)</td></tr>
-		  <tr><td><code>UseSetting</code></td><td>language of the application, learning language, difficulty level, score display</td><td>get(setting), set(setting, value)</td></tr>
+		  <tr><td><code>UseSetting</code></td><td>language of the application, learning language, difficulty level, score display, representation of the phonemes</td><td>get(setting), set(setting, value)</td></tr>
 		  <tr><td><code>LoginController</code></td><td>&mdash;</td><td>#create_account(), #log_in()</td></tr>
 		  <tr><td><code>HomeController</code></td><td>&mdash;</td><td>#make_suggestion()</td></tr>
 		  <tr><td><code>ModuleController</code></td><td>&mdash;</td><td>#open_module(), #filter_activities()</td></tr>
@@ -3783,7 +3797,7 @@
 [MainController]^-[PathwaysController]
 [ActivityController]^-[controller of an activity]
 [MainController]0..1-record 1&gt;[Record]
-[Record]++0..1-use 0..1&gt;[UseSetting|-application_language;-learning_language;-difficulty_level;-score_display|+get();+set()]
+[Record]++0..1-use 0..1&gt;[UseSetting|-application_language;-learning_language;-difficulty_level;-score_display;-phonemes_representation|+get();+set()]
 
 [MainController]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
 [MainResponseRecipe]-.-&gt;[&lt;&lt;utility&gt;&gt;;ModelAccounts]
@@ -4217,10 +4231,10 @@
 		<tbody>
 			<tr><td>Every page, around <code>body &gt; main</code></td><td>every user</td><td>the application menu, which leads to the About page, the feedback page, the legal notice page and the licenses page; the user menu, which sets the color scheme and the contrast [151], [152], and leads to the preferences page and, for a logged-in user, to the account page; in the installed version, the status of the synchronization [706], C19; in the language of the application [165]</td></tr>
 			<tr><td>The login page</td><td>a user of the installed version</td><td>the login, with an identifier, and a password when the account has one, and the creation of an account [221], [222], or the use without logging in (D45); a refusal is said (T01, T02)</td></tr>
-			<tr><td>The home page</td><td>every user</td><td>the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: an activity, with the choice its step names, or a pathway (D29) [322.3], [322.5]</td></tr>
+			<tr><td>The home page</td><td>every user</td><td>the four modules [211]; for a logged-in user, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion: a pathway, or a mission, an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802]</td></tr>
 			<tr><td>The page of a module</td><td>every user</td><td>its activities, as the list from which one is started [401], [501], [601], [801]; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
 			<tr><td>The page of an activity</td><td>every user</td><td>the activity, with its skills, its instruction or its rules, and its difficulty levels [403], [503], [603], [803]; in a pathway, with the choice that its step names [322.5]; then its score [168]; the correction or the solution, when it has one [323]</td></tr>
-			<tr><td>The preferences page</td><td>every user</td><td>for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language, the difficulty level and the score display, which are not kept (PF27) [161], [168]. The consent and the reminders are offered to a logged-in user only [166], [167]</td></tr>
+			<tr><td>The preferences page</td><td>every user</td><td>for a logged-in user, the preferences of the account [160]; for a user who is not logged in, the setting of the use: the language of the application, the learning language, the difficulty level, the score display and the representation of the phonemes, which are not kept (PF27) [161], [168], [169]. The consent and the reminders are offered to a logged-in user only [166], [167]</td></tr>
 			<tr><td>The account page</td><td>a logged-in user</td><td>the account, logging out [233], the change of the password, the deletion of the account and the erasure of the history, each deletion announced as irreversible before it is confirmed (C14) [234]</td></tr>
 			<tr><td>The history page</td><td>a logged-in user</td><td>the activities carried out, for each language, and the filters by date, module, activity and skill [312]</td></tr>
 			<tr><td>The pathways page</td><td>a logged-in user</td><td>the pathways of the learning language, the selection of the pathway to follow [164], the activities carried out in each, the requirements of each, the start of an activity of the pathway followed [164], [322.5], and the deletion of the history of a pathway, taking effect once the user confirms (C14) [322.2]</td></tr>
@@ -4434,7 +4448,7 @@
 		<li>the status of the synchronization, on every page of the installed version: success, failure, pending [706], C19;</li>
 		<li>the application menu and the user menu, on a phone as on a computer;</li>
 		<li>the login page: log in, create an account, use spli:cs without logging in;</li>
-		<li>the suggestion: an activity, with the choice its step names, or a pathway [322.3];</li>
+		<li>the suggestion: a pathway, or a mission, an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802];</li>
 		<li>a pathway: its steps, the activities carried out in it, and the minimum and maximum level of each skill [322.1], [322.4];</li>
 		<li>the history, with its filters by date, module, activity and skill [312];</li>
 		<li>the announcement of an irreversible deletion, and its confirmation, or the password when the account has one (C14);</li>
@@ -4548,7 +4562,7 @@
 			<tr><td><code>ModelStatistics</code></td><td><code>compute()</code></td><td>Only the activities carried out by the accounts that allowed anonymous data collection are counted, no individual account is shown, and nothing is written (PF20, C17)</td></tr>
 			<tr><td><code>ModelPathways</code></td><td><code>pathways_of(language)</code></td><td>The pathways given are those of the language given (C13)</td></tr>
 			<tr><td><code>ModelPathways</code></td><td><code>pathway(pathway)</code></td><td>The pathway is given with its steps, in their rank, and its requirements (PF8, PF24)</td></tr>
-			<tr><td><code>ModelPathways</code></td><td><code>suggest(account)</code></td><td>The suggestion is a pathway to resume or to continue, or an activity to start, with the choice that its step names (T09, D29) [322.5]; a pathway to resume is one whose activities were not carried out correctly [322.3.1]; nothing is written (PF9)</td></tr>
+			<tr><td><code>ModelPathways</code></td><td><code>suggest(account)</code></td><td>The suggestion is a pathway to resume or to continue, or a mission, an adventure, a game or a nugget to start (T09, D29); a pathway to resume is one whose activities were not carried out correctly [322.3.1]; nothing is written (PF9)</td></tr>
 			<tr><td><code>ModelPathways</code></td><td><code>delete_history(account, pathway)</code></td><td>The activities carried out in that pathway, and those only, are deleted, on the local server, then on the online server: the whole history of that pathway, or none (PF18, C15); when the online server cannot be reached, nothing is deleted (1.21)</td></tr>
 			<tr><td><code>OnlineServer</code></td><td><code>is_free(identifier)</code></td><td>An identifier used by another account is not free (C2)</td></tr>
 			<tr><td><code>OnlineServer</code></td><td><code>add(account)</code></td><td>The account and its preferences are written on the online server (PF1)</td></tr>
@@ -4607,10 +4621,10 @@
 			<tr><td><code>MainView</code></td><td><code>#language()</code></td><td>The language of the application that the record carries is given, on a static page as on a dynamic one [165]</td></tr>
 			<tr><td><code>MainView</code></td><td><code>#populate_body_footer()</code></td><td>In the installed version, the status of the synchronization that the record carries: success, failure, pending [706], C19</td></tr>
 			<tr><td><code>LoginView</code></td><td><code>populate_tree_content(record)</code></td><td>The login, with an identifier, and a password when the account has one; the creation of an account; the use without logging in (D45); a refusal, when there is one (T01, T02) [221], [222]</td></tr>
-			<tr><td><code>HomeView</code></td><td><code>populate_tree_content(record)</code></td><td>The four modules [211]; for a logged-in user only, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion (C8, D29) [322.3], [322.5]</td></tr>
+			<tr><td><code>HomeView</code></td><td><code>populate_tree_content(record)</code></td><td>The four modules [211]; for a logged-in user only, the access to the pathways page and to the history page, the request for a suggestion, and the suggestion (C8, D29) [322.3], [402], [502], [602], [802]</td></tr>
 			<tr><td><code>ModuleView</code></td><td><code>populate_tree_content(record)</code></td><td>The activities of the module, as the list from which one is started; on the page of Exploration, the filter by difficulty level and by language [504]</td></tr>
 			<tr><td><code>ActivityView</code></td><td><code>populate_tree_content(record)</code></td><td>The activity, with its skills, its instruction or its rules, and its difficulty levels; in a pathway, the choice that its step names [322.5]; the score, as the preferences or the setting of the use say [168]; the correction or the solution, when it has one [323]</td></tr>
-			<tr><td><code>PreferencesView</code></td><td><code>populate_tree_content(record)</code></td><td>For a logged-in user, the preferences of the account [160]; for a user who is not logged in, the language of the application, the learning language, the difficulty level and the score display only [161], [168]; the consent and the reminders, for a logged-in user only [166], [167]</td></tr>
+			<tr><td><code>PreferencesView</code></td><td><code>populate_tree_content(record)</code></td><td>For a logged-in user, the preferences of the account [160]; for a user who is not logged in, the language of the application, the learning language, the difficulty level, the score display and the representation of the phonemes only [161], [168], [169]; the consent and the reminders, for a logged-in user only [166], [167]</td></tr>
 			<tr><td><code>AccountView</code></td><td><code>populate_tree_content(record)</code></td><td>The account, logging out, the change of the password, the deletion of the account and the erasure of the history, each deletion announced as irreversible before it is confirmed (C14) [233], [234]</td></tr>
 			<tr><td><code>HistoryView</code></td><td><code>populate_tree_content(record)</code></td><td>The activities carried out, for each language, and the filters by date, module, activity and skill [312]</td></tr>
 			<tr><td><code>PathwaysView</code></td><td><code>populate_tree_content(record)</code></td><td>The pathways of the learning language (C13), the selection of the pathway to follow, the activities carried out in each, the requirements of each, the start of an activity of the pathway followed, and the deletion of the history of a pathway, once the user confirms (C14) [164], [322]</td></tr>
@@ -4619,7 +4633,7 @@
 			<tr><td><code>LicensesView</code></td><td><code>populate_tree_content()</code></td><td>The information about licenses, and how to credit spli:cs, in the language of the application [123], [124], [165]</td></tr>
 			<tr><td><code>ActivityNode</code></td><td><code>ActivityNode(parent, activity)</code></td><td>The activity is shown with its requirements: skill, level</td></tr>
 			<tr><td><code>ScoreDisplayNode</code></td><td><code>ScoreDisplayNode(parent, score, score display)</code></td><td>The score is shown in the score display given: value, progress bar or smiley [168]</td></tr>
-			<tr><td><code>PreferencesPanelNode</code></td><td><code>PreferencesPanelNode(parent, preferences, consent, languages, levels)</code></td><td>For a logged-in user, the learning language, the language of the application, the default difficulty level, the score display, the reminders and the consent; for a user who is not logged in, the first four only, as the setting of the use (PF27) [161]; the languages and the levels offered are those given</td></tr>
+			<tr><td><code>PreferencesPanelNode</code></td><td><code>PreferencesPanelNode(parent, preferences, consent, languages, levels)</code></td><td>For a logged-in user, the learning language, the language of the application, the default difficulty level, the score display, the representation of the phonemes, the reminders and the consent; for a user who is not logged in, the first five only, as the setting of the use (PF27) [161]; the languages and the levels offered are those given</td></tr>
 			<tr><td><code>ProfileNode</code></td><td><code>ProfileNode(parent, account)</code></td><td>The information of the account is shown</td></tr>
 			<tr><td><code>HistoryTableNode</code></td><td><code>HistoryTableNode(parent, activities carried out, score display)</code></td><td>Each activity carried out is shown, and its score by a <code>ScoreDisplayNode</code>, in the score display given [168]</td></tr>
 			<tr><td><code>MainController</code></td><td><code>handle(request_data)</code></td><td>The session is found from the address; it is ended when the period of inactivity has elapsed since its last action time (PF15), and its last action time is reset otherwise (PF6); the record and the preferences in effect are received from <code>MainResponseRecipe</code> (C6, PF27, 1.18); what is offered to a logged-in user only is refused to a user who is not (C8); the operation named after the task that the request carries is called (1.18)</td></tr>
@@ -4628,8 +4642,8 @@
 			<tr><td><code>Record</code></td><td><code>serialize()</code></td><td>The task, the session that it carries to a static page, the setting of the use and what is to be shown are serialized, and <code>parse()</code> gives them back as they were (C6)</td></tr>
 			<tr><td><code>Record</code></td><td><code>parse(data)</code></td><td>The record is rebuilt from what the page transmitted: the task, which the request carries; on a static page, the session of a logged-in user; for a user who is not logged in, the setting of the use (C6, 1.18)</td></tr>
 			<tr><td><code>Record</code></td><td><code>show(key, value)</code></td><td>The value is added to what is to be shown, under its key</td></tr>
-			<tr><td><code>UseSetting</code></td><td><code>get(setting)</code></td><td>The value of the setting is given: the language of the application, the learning language, the difficulty level or the score display (PF27)</td></tr>
-			<tr><td><code>UseSetting</code></td><td><code>set(setting, value)</code></td><td>One setting is set at a time: the language of the application, the learning language, the difficulty level or the score display; it is not kept (C6, PF27)</td></tr>
+			<tr><td><code>UseSetting</code></td><td><code>get(setting)</code></td><td>The value of the setting is given: the language of the application, the learning language, the difficulty level, the score display or the representation of the phonemes (PF27)</td></tr>
+			<tr><td><code>UseSetting</code></td><td><code>set(setting, value)</code></td><td>One setting is set at a time: the language of the application, the learning language, the difficulty level, the score display or the representation of the phonemes; it is not kept (C6, PF27)</td></tr>
 			<tr><td><code>LoginController</code></td><td><code>#create_account()</code></td><td>PF1 is run; a refusal is said (T01)</td></tr>
 			<tr><td><code>LoginController</code></td><td><code>#log_in()</code></td><td>PF2 is run; a refusal is said (T02)</td></tr>
 			<tr><td><code>HomeController</code></td><td><code>#make_suggestion()</code></td><td>PF9 is run, for a logged-in user only (C8)</td></tr>
@@ -4725,7 +4739,8 @@
 			licenses pages, and the Feedback page of swapp (RO1);</li>
 			<li>the use without an account only (D45);</li>
 			<li>the setting of the use: the language of the application, the learning language,
-			the difficulty level and the display of the scores (PF27) [161], [168];</li>
+			the difficulty level, the display of the scores and the representation of the phonemes (PF27) [161], [168],
+			[169];</li>
 			<li>the existing activities: ListCueS, TextCueS and TwinCueS;</li>
 			<li>the nav;</li>
 			<li>accessibility: the color scheme and the contrast (C21), the navigation with the
@@ -4931,8 +4946,8 @@
 	<h3>The home page</h3>
 
 		<p>The four modules [211]; for a logged-in user, the access to the pathways page and to the
-		history page, the request for a suggestion, and the suggestion: an activity, with the
-		choice its step names, or a pathway (D29) [322.3], [322.5].</p>
+		history page, the request for a suggestion, and the suggestion: a pathway, or a mission,
+		an adventure, a game or a nugget (D29) [322.3], [402], [502], [602], [802].</p>
 
 		<!-- ============ BEGIN MOCKUP ============ -->
 
@@ -4966,8 +4981,7 @@
 				<button type="button" tabindex="-1">My history</button>
 				<button type="button" tabindex="-1">Ask for a suggestion</button>
 			</div>
-			<p>Suggested: TextCueS, at the second step of the pathway "All in a Sentence", to code
-			a text. <button type="button" tabindex="-1">Start</button></p>
+			<p>Suggested: the mission TextCueS, to code a text. <button type="button" tabindex="-1">Start</button></p>
 			<p>Or suggested: the pathway "First Steps".
 			<button type="button" tabindex="-1">Follow this pathway</button></p>
 		</section>
@@ -5082,9 +5096,9 @@
 	<h3>The preferences page</h3>
 
 		<p>For every user, the learning language, the language of the application, the
-		difficulty level and the score display: the preferences of a logged-in user, the setting
-		of the use otherwise, which is not kept (C6); then, for a logged-in user only, the
-		consent and the reminders [161] to [168].</p>
+		difficulty level, the score display and the representation of the phonemes: the preferences of a logged-in
+		user, the setting of the use otherwise, which is not kept (C6); then, for a logged-in user
+		only, the consent and the reminders [161] to [169].</p>
 
 		<!-- ============ BEGIN MOCKUP ============ -->
 
@@ -5116,6 +5130,11 @@
 						<label><input type="radio" name="mk-score" tabindex="-1" checked> numerical value</label>
 						<label><input type="radio" name="mk-score" tabindex="-1"> progress bar</label>
 						<label><input type="radio" name="mk-score" tabindex="-1"> smiley</label>
+					</span>
+					<label for="mk-phonemes-representation">Representation of the phonemes</label>
+					<span id="mk-phonemes-representation">
+						<label><input type="radio" name="mk-phonemes" tabindex="-1" checked> X-SAMPA</label>
+						<label><input type="radio" name="mk-phonemes" tabindex="-1"> IPA</label>
 					</span>
 				</fieldset>
 				<fieldset>
